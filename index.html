@@ -293,6 +293,29 @@ body.sheet-open{overflow:hidden}
 .quick-btn{padding:12px 9px;font-size:10px}
 .page-heading{align-items:flex-start}
 }
+.menu-actions{
+display:flex;
+justify-content:flex-start;
+align-items:center;
+gap:8px;
+direction:rtl;
+margin-top:14px;
+}
+
+.menu-actions button{
+background:#74142620;
+border:1px solid #741426;
+color:#d58b98;
+border-radius:30px;
+padding:8px 16px;
+font-size:11px;
+font-weight:600;
+}
+
+.menu-actions button:hover{
+background:#741426;
+color:white;
+}
 </style>
 </head>
 
@@ -312,8 +335,6 @@ body.sheet-open{overflow:hidden}
 <div class="tag">We make happiness</div>
 <div class="kicker">
 <span>منوی دیجیتال کافه</span>
-<button class="header-review-btn" type="button" onclick="openReviewSheet()">ثبت نظر</button>
-<button class="header-review-btn" type="button" onclick="openReservationSheet()">رزرو میز</button>
 </div>
 </header>
 
@@ -321,6 +342,10 @@ body.sheet-open{overflow:hidden}
 <div class="top">
 <h1>منوی ما</h1>
 <button class="admin" onclick="openAdmin()">مدیریت منو</button>
+</div>
+<div class="menu-actions">
+<button onclick="openReviewSheet()">ثبت نظر</button>
+<button onclick="openReservationSheet()">رزرو میز</button>
 </div>
 <div class="menu-search">
 <span class="search-icon">⌕</span>
