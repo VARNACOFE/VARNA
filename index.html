@@ -61,21 +61,21 @@ const initial=[{"id": 1, "name": "اسپرسو اسپشیال", "category": "ب�
 const SUPABASE_URL="https://fzqvbzjqpwopjwdkqevs.supabase.co";
 const SUPABASE_KEY="sb_publishable_FXey6QnBEMCOryKNkeEcgg_5oKhcxrO";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let products=[]; let active="همه"; let currentUser=null;
-const categories=()=>["",...new Set(products.map(p=>p.category).filter(Boolean))];
+let products=[]; let active=""; let currentUser=null;
+const categories=()=>[...new Set(products.map(p=>p.category).filter(Boolean))];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
 const money=n=>Number(n||0).toLocaleString("fa-IR")+" تومان";
 function status(t){document.getElementById('adminStatus').textContent=t||''}
 function render(){
  document.getElementById("categories").innerHTML=categories().map(c=>`<button class="${c===active?'active':''}" onclick="choose('${esc(c)}')">${esc(c)}</button>`).join("");
- document.getElementById("sectionTitle").textContent=active==="همه"?"همه محصولات":active;
- let list=active==="همه"?products:products.filter(p=>p.category===active);
+ document.getElementById("sectionTitle").textContent=active;
+ let list=products.filter(p=>p.category===active);
  document.getElementById("items").innerHTML=list.length?list.map(p=>`<article class="item"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`:"تصویر محصول"}</div><div class="info"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||'')}</div><div class="price">${money(p.price)}</div></div></article>`).join(""):'<div class="empty">محصولی در این دسته نیست.</div>';
  document.getElementById("pCategory").innerHTML=[...new Set([...categories().filter(c=>c!=="همه"),"دسته جدید"])].map(c=>`<option>${esc(c)}</option>`).join("");
  renderAdmin();
 }
 function choose(c){active=c;render()}
-async function loadProducts(){const {data,error}=await db.from('products').select('*').eq('is_available',true).order('created_at',{ascending:true});if(error){console.error(error);document.getElementById('items').innerHTML='<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';return}products=data||[];render()}
+async function loadProducts(){const {data,error}=await db.from('products').select('*').eq('is_available',true).order('created_at',{ascending:true});if(error){console.error(error);document.getElementById('items').innerHTML='<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';return}products=data||[]; active=categories()[0]||""; render()}
 async function openAdmin(){document.getElementById("modal").classList.add("show");const {data}=await db.auth.getSession();currentUser=data.session?.user||null;showAdminState()}
 function closeAdmin(){document.getElementById("modal").classList.remove("show")}
 function showAdminState(){document.getElementById('loginBox').style.display=currentUser?'none':'block';document.getElementById('manageBox').style.display=currentUser?'block':'none';if(currentUser){status('وارد شده‌اید: '+currentUser.email);renderAdmin()}}
