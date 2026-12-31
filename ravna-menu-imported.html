@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c2e"><title>Ravna | We make happiness</title>
+<style>
+:root{--g:#123c2e;--g2:#1b4c39;--y:#f2ce52;--cream:#f6f1df;--muted:#e1d8b9}
+*{box-sizing:border-box}body{margin:0;background:var(--g);color:var(--y);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(145deg,#0c2c22,#1b513d);padding:30px 16px 25px;text-align:center;border-bottom:1px solid #f2ce5244}
+.brand{font:700 46px Georgia,serif;letter-spacing:5px}.tag{font:italic 14px Georgia,serif;margin-top:7px}.kicker{font-size:11px;color:#f6e6a3;margin-top:15px}
+main{max-width:900px;margin:auto;padding:20px 14px 75px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:19px;margin:0}.admin{border:1px solid var(--y);background:transparent;color:var(--y);border-radius:22px;padding:9px 14px;font:12px Tahoma;cursor:pointer}
+.categories{display:flex;gap:8px;overflow:auto;padding:19px 0 13px;scrollbar-width:none}
+.categories button{white-space:nowrap;border:1px solid #d9b94488;background:transparent;color:var(--y);border-radius:22px;padding:9px 14px;font:12px Tahoma;cursor:pointer}
+.categories button.active{background:var(--y);color:var(--g);font-weight:bold}
+.heading{font-size:13px;color:#f8e7a1;margin:14px 2px}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.item{background:var(--g2);border:1px solid #eac64c44;border-radius:14px;overflow:hidden}
+.photo{height:118px;background:#244f3d;display:flex;align-items:center;justify-content:center;color:#e8d78d;font-size:11px}
+.photo img{width:100%;height:100%;object-fit:cover}.info{padding:11px}.info h3{font-size:13px;margin:0 0 7px;color:var(--y)}
+.desc{font-size:10px;color:#e0d9bd;line-height:1.8;min-height:12px}.price{font-weight:bold;color:var(--y);font-size:12px;margin-top:9px}
+.empty{grid-column:1/-1;border:1px dashed #eac64c88;border-radius:13px;padding:25px;text-align:center;color:#e8dcae;font-size:12px}
+footer{text-align:center;color:#d6c47e;font-size:10px;padding:25px}
+.modal{display:none;position:fixed;inset:0;background:#06140fc9;z-index:5;padding:12px;overflow:auto}.modal.show{display:block}
+.panel{max-width:550px;margin:20px auto;background:var(--cream);color:#173b2e;border-radius:17px;padding:17px}
+.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:17px;margin:0}.close{border:0;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.note{background:#eee5c9;border-radius:9px;padding:10px;font-size:10px;line-height:1.9;margin:12px 0;color:#5b543d}
+.field{display:grid;gap:6px;margin:9px 0}label{font-size:11px}input,select{width:100%;padding:10px;border:1px solid #d7ceb1;border-radius:8px;background:#fffdf5;font:12px Tahoma}
+.actions{display:flex;gap:8px;margin-top:11px}.primary,.secondary,.danger{border:0;border-radius:9px;padding:10px 12px;font:12px Tahoma;cursor:pointer}
+.primary{background:#173b2e;color:#f2ce52;flex:1}.secondary{background:#e5dec8;color:#173b2e}.danger{background:#f2d8ce;color:#8b3325}
+.admin-list{border-top:1px solid #ddd2b4;margin-top:16px;padding-top:10px}.admin-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid #e5ddc8;padding:8px 0;font-size:10px}.admin-row span{flex:1}.tiny{font-size:10px;padding:7px}
+@media(min-width:620px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:145px}}
+</style></head>
+<body>
+<header><div class="brand">RAVNA</div><div class="tag">We make happiness</div><div class="kicker">منوی دیجیتال کافه</div></header>
+<main><div class="top"><h1>منوی ما</h1><button class="admin" onclick="openAdmin()">مدیریت منو</button></div>
+<nav class="categories" id="categories"></nav><div class="heading" id="sectionTitle">همه محصولات</div>
+<section class="items" id="items"></section><footer>RAVNA · لحظه‌های خوش‌طعم</footer></main>
+<div class="modal" id="modal"><div class="panel">
+<div class="panel-head"><h2>مدیریت محصولات Ravna</h2><button class="close" onclick="closeAdmin()">×</button></div>
+<div class="note">این نسخه برای پیش‌نمایش است. محصولات اولیه از منوی ارسالی وارد شده‌اند. تغییرات فعلاً فقط در همین مرورگر ذخیره می‌شوند؛ برای انتشار عمومی و پنل امن آنلاین باید در مرحله بعد اتصال آنلاین و رمز مدیریت اضافه شود.</div>
+<input id="editId" type="hidden">
+<div class="field"><label>نام محصول</label><input id="pName" placeholder="نام محصول"></div>
+<div class="field"><label>دسته‌بندی</label><select id="pCategory"></select></div>
+<div class="field"><label>قیمت (تومان)</label><input id="pPrice" type="number" min="0"></div>
+<div class="field"><label>توضیح</label><input id="pDesc" placeholder="اختیاری"></div>
+<div class="field"><label>لینک عکس</label><input id="pImage" type="url" placeholder="https://..."></div>
+<div class="actions"><button class="primary" onclick="saveProduct()">ذخیره محصول</button><button class="secondary" onclick="resetForm()">فرم جدید</button></div>
+<div class="admin-list" id="adminList"></div>
+</div></div>
+<script>
+const initial=[{"id": 1, "name": "اسپرسو اسپشیال", "category": "بار اسپرسو", "price": 255000, "desc": "", "image": ""}, {"id": 2, "name": "اسپرسو کامرشیال", "category": "بار اسپرسو", "price": 165000, "desc": "", "image": ""}, {"id": 3, "name": "آمریکانو", "category": "بار اسپرسو", "price": 185000, "desc": "", "image": ""}, {"id": 4, "name": "کاپوچینو", "category": "بار اسپرسو", "price": 265000, "desc": "", "image": ""}, {"id": 5, "name": "لاته", "category": "بار اسپرسو", "price": 295000, "desc": "", "image": ""}, {"id": 6, "name": "لاته با سیروپ", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 7, "name": "موکا", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 8, "name": "کارامل ماکیاتو", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 9, "name": "آفوگاتو", "category": "بار اسپرسو", "price": 325000, "desc": "", "image": ""}, {"id": 10, "name": "هات چاکلت", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 11, "name": "هات پینات", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 12, "name": "هات مارشمالو", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 13, "name": "هات چی‌پف", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 14, "name": "هات پسته", "category": "بار گرم", "price": 365000, "desc": "", "image": ""}, {"id": 15, "name": "شیر بیسکوییت", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 16, "name": "چای ماسالا", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 17, "name": "ماچا لاته", "category": "ماچا و اسپیرولینا", "price": 335000, "desc": "", "image": ""}, {"id": 18, "name": "آیس لاته ماچا", "category": "ماچا و اسپیرولینا", "price": 345000, "desc": "", "image": ""}, {"id": 19, "name": "آیس ماچا با سیروپ", "category": "ماچا و اسپیرولینا", "price": 355000, "desc": "", "image": ""}, {"id": 20, "name": "اسپیرولینا لاته", "category": "ماچا و اسپیرولینا", "price": 335000, "desc": "", "image": ""}, {"id": 21, "name": "آیس اسپیرولینا لاته", "category": "ماچا و اسپیرولینا", "price": 355000, "desc": "", "image": ""}, {"id": 22, "name": "آیس اسپیرولینا با سیروپ", "category": "ماچا و اسپیرولینا", "price": 375000, "desc": "", "image": ""}, {"id": 23, "name": "آیس لاته", "category": "بار سرد", "price": 305000, "desc": "", "image": ""}, {"id": 24, "name": "آیس لاته با سیروپ", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 25, "name": "آیس کارامل ماکیاتو", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 26, "name": "آیس موکا", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 27, "name": "آیس آمریکانو", "category": "بار سرد", "price": 205000, "desc": "", "image": ""}, {"id": 28, "name": "آیس آمریکانو اورنج", "category": "بار سرد", "price": 225000, "desc": "", "image": ""}, {"id": 29, "name": "آیس آمریکانو لمون", "category": "بار سرد", "price": 225000, "desc": "", "image": ""}, {"id": 30, "name": "شیک نوتلا", "category": "بار شیک", "price": 380000, "desc": "", "image": ""}, {"id": 31, "name": "شیک کره بیسکوییت", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 32, "name": "شیک کهکشانی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 33, "name": "شیک وانیل", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 34, "name": "شیک پسته", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 35, "name": "شیک بادام‌زمینی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 36, "name": "شیک توت‌فرنگی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 37, "name": "شیک اسپرسو", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 38, "name": "شیک پروتئین", "category": "بار شیک", "price": 400000, "desc": "", "image": ""}, {"id": 39, "name": "شیک لوتوس", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 40, "name": "شیک اورئو", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 41, "name": "شیک ترش", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 42, "name": "پنینی هات‌داگ", "category": "پنینی و غذا", "price": 465000, "desc": "", "image": ""}, {"id": 43, "name": "پنینی چیکن", "category": "پنینی و غذا", "price": 495000, "desc": "", "image": ""}, {"id": 44, "name": "پنینی رست‌بیف", "category": "پنینی و غذا", "price": 550000, "desc": "", "image": ""}, {"id": 45, "name": "سیب‌زمینی سرخ‌کرده", "category": "پنینی و غذا", "price": 285000, "desc": "", "image": ""}, {"id": 46, "name": "سیب‌زمینی با سس دیپ", "category": "پنینی و غذا", "price": 335000, "desc": "", "image": ""}, {"id": 47, "name": "سیب‌زمینی مخصوص وارنا", "category": "پنینی و غذا", "price": 550000, "desc": "", "image": ""}, {"id": 48, "name": "چیزکیک", "category": "کیک و دسر", "price": 225000, "desc": "", "image": ""}, {"id": 49, "name": "چیزکیک سن سباستین", "category": "کیک و دسر", "price": 255000, "desc": "", "image": ""}, {"id": 50, "name": "چیزکیک اورئو", "category": "کیک و دسر", "price": 275000, "desc": "", "image": ""}, {"id": 51, "name": "رول نیویورکی", "category": "کیک و دسر", "price": 300000, "desc": "", "image": ""}, {"id": 52, "name": "کروسان", "category": "کیک و دسر", "price": 200000, "desc": "", "image": ""}, {"id": 53, "name": "تیرامیسو", "category": "کیک و دسر", "price": 280000, "desc": "", "image": ""}, {"id": 54, "name": "دنیش کرم‌دار", "category": "کیک و دسر", "price": 280000, "desc": "", "image": ""}, {"id": 55, "name": "تارت توت‌فرنگی", "category": "کیک و دسر", "price": 305000, "desc": "", "image": ""}, {"id": 56, "name": "تارت نوتلا گردو", "category": "کیک و دسر", "price": 295000, "desc": "", "image": ""}, {"id": 57, "name": "کاپ‌کیک بزرگ", "category": "کیک و دسر", "price": 350000, "desc": "", "image": ""}, {"id": 58, "name": "کاپ‌کیک کوچک", "category": "کیک و دسر", "price": 300000, "desc": "", "image": ""}, {"id": 59, "name": "کیک خیس شکلاتی (اسلایسی)", "category": "کیک و دسر", "price": 185000, "desc": "", "image": ""}, {"id": 60, "name": "دجاوو", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 61, "name": "لاو", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 62, "name": "آدامس دارچین", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 63, "name": "هندوانه یخ", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}];
+let products=JSON.parse(localStorage.getItem("ravnaProducts")||"null")||initial;
+let active="همه";
+const categories=()=>["همه",...new Set(products.map(p=>p.category))];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n).toLocaleString("fa-IR")+" تومان";
+function render(){
+ document.getElementById("categories").innerHTML=categories().map(c=>`<button class="${c===active?'active':''}" onclick="choose('${esc(c)}')">${esc(c)}</button>`).join("");
+ document.getElementById("sectionTitle").textContent=active==="همه"?"همه محصولات":active;
+ let list=active==="همه"?products:products.filter(p=>p.category===active);
+ document.getElementById("items").innerHTML=list.length?list.map(p=>`<article class="item"><div class="photo">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`:"تصویر محصول"}</div><div class="info"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.desc)}</div><div class="price">${money(p.price)}</div></div></article>`).join(""):'<div class="empty">محصولی در این دسته نیست.</div>';
+ document.getElementById("pCategory").innerHTML=[...new Set([...categories().filter(c=>c!=="همه"),"دسته جدید"])].map(c=>`<option>${esc(c)}</option>`).join("");
+ renderAdmin();
+}
+function choose(c){active=c;render()}
+function persist(){localStorage.setItem("ravnaProducts",JSON.stringify(products));render()}
+function openAdmin(){document.getElementById("modal").classList.add("show");renderAdmin()}
+function closeAdmin(){document.getElementById("modal").classList.remove("show")}
+function resetForm(){["editId","pName","pPrice","pDesc","pImage"].forEach(id=>document.getElementById(id).value="")}
+function saveProduct(){
+ let name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),cat=document.getElementById("pCategory").value;
+ if(cat==="دسته جدید"){cat=prompt("نام دسته‌بندی جدید را وارد کن:")||""}
+ if(!name||!cat||!Number.isFinite(price)||price<0){alert("نام، دسته‌بندی و قیمت معتبر وارد کن.");return}
+ let id=document.getElementById("editId").value;
+ let p={id:id?Number(id):Date.now(),name,category:cat,price,desc:document.getElementById("pDesc").value.trim(),image:document.getElementById("pImage").value.trim()};
+ products=id?products.map(x=>x.id===Number(id)?p:x):[...products,p];persist();resetForm();
+}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pDesc").value=p.desc;document.getElementById("pImage").value=p.image;document.getElementById("pName").focus()}
+function deleteProduct(id){if(confirm("این محصول حذف شود؟")){products=products.filter(p=>p.id!==id);persist()}}
+function renderAdmin(){let el=document.getElementById("adminList");if(!el)return;el.innerHTML="<b>محصولات ثبت‌شده ("+products.length+")</b>"+products.map(p=>`<div class="admin-row"><span>${esc(p.name)} — ${money(p.price)}</span><button class="secondary tiny" onclick="editProduct(${p.id})">ویرایش</button><button class="danger tiny" onclick="deleteProduct(${p.id})">حذف</button></div>`).join("")}
+render();
+</script></body></html>
