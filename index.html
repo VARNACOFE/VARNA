@@ -62,7 +62,7 @@ const SUPABASE_URL="https://fzqvbzjqpwopjwdkqevs.supabase.co";
 const SUPABASE_KEY="sb_publishable_FXey6QnBEMCOryKNkeEcgg_5oKhcxrO";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let products=[]; let active="همه"; let currentUser=null;
-const categories=()=>["همه",...new Set(products.map(p=>p.category).filter(Boolean))];
+const categories=()=>["",...new Set(products.map(p=>p.category).filter(Boolean))];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
 const money=n=>Number(n||0).toLocaleString("fa-IR")+" تومان";
 function status(t){document.getElementById('adminStatus').textContent=t||''}
