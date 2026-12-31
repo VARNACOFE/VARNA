@@ -1,67 +1,1220 @@
-<nav class="varna-contact-bar" aria-label="راه‌های ارتباطی VARNA">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>VARNA | We make happiness</title>
 
-  <div class="varna-contact-actions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <button type="button"
-      class="varna-contact-btn varna-book-btn"
-      onclick="openReservationSheet()">
-      رزرو میز
-    </button>
+<style>
+:root{
+--g:#111;--g2:#202020;--g3:#080808;
+--y:#741426;--red:#9b2639;--cream:#f1f1f1;
+--muted:#aaa;--line:#ffffff12;--panel:#191919;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--cream);font-family:'Vazirmatn',Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
 
-    <button type="button"
-      class="varna-contact-btn varna-review-btn"
-      onclick="openReviewSheet()">
-      ثبت نظر
-    </button>
+/* LOADING */
+#loading-screen{position:fixed;inset:0;z-index:999999;background:#111;display:flex;align-items:center;justify-content:center;transition:opacity .4s,visibility .4s}
+#loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loading-content{width:100%;max-width:320px;padding:25px;text-align:center}
+.loading-title{font-size:34px;font-weight:900;letter-spacing:5px;color:white}
+.loading-subtitle{font:10px Georgia,serif;letter-spacing:2px;color:#aaa;margin-top:7px}
+.loading-bar{height:3px;background:#333;border-radius:20px;overflow:hidden;margin-top:35px;direction:ltr}
+.loading-progress{width:40%;height:100%;background:var(--y);animation:load 1.2s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-150%)}100%{transform:translateX(350%)}}
+.loading-text{color:#d58b98;font-size:13px;margin-top:22px}
 
-  </div>
+/* HEADER */
+header{background:radial-gradient(ellipse at top,#353535,transparent 65%),linear-gradient(145deg,#080808,#171717 65%,#252525);padding:36px 16px 27px;text-align:center;border-bottom:1px solid #74142655;position:relative}
+header:after{content:"";position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,#741426,transparent)}
+.brand-logo{width:125px;height:125px;object-fit:contain;display:block;margin:0 auto 10px}
+.tag{color:#c58b96;font:italic 14px Georgia,serif;margin-top:7px;letter-spacing:1px}
+.kicker{font-size:11px;color:#aaa;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.header-review-btn{border:1px solid var(--y);background:#74142620;color:#d58b98;border-radius:30px;padding:8px 15px;font-size:11px;font-weight:600;white-space:nowrap;transition:.2s}
+.header-review-btn:hover{background:var(--y);color:white}
 
-  <div class="varna-contact-icons">
+main{max-width:950px;margin:auto;padding:25px 15px 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:20px;font-weight:800;margin:0}
+.admin{border:1px solid var(--y);background:#74142612;color:#c58b96;border-radius:30px;padding:10px 17px;font-size:11px}
+.admin:hover{background:var(--y);color:white}
+.menu-search{display:flex;align-items:center;gap:10px;margin:20px 0 5px;padding:0 14px;height:49px;background:#202020;border:1px solid #555;border-radius:14px}
+.menu-search:focus-within{border-color:var(--y);box-shadow:0 0 0 3px #74142625}
+.search-icon{color:var(--red);font-size:24px}
+.menu-search input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;color:white;padding:0;font-size:12px}
+.menu-search input::placeholder{color:#999}
+#clearSearch{border:0;background:none;color:var(--red);font-size:24px;display:none}
+.search-info{color:#aaa;font-size:11px;margin:10px 4px 14px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:22px 0 15px;scrollbar-width:none;position:sticky;top:0;z-index:4;background:#111}
+.categories::-webkit-scrollbar{display:none}
+.categories button{white-space:nowrap;flex-shrink:0;border:1px solid #555;background:#242424;color:#eee;border-radius:30px;padding:10px 18px;font-size:12px;font-weight:600}
+.categories button.active{background:#681020;color:white;border-color:#8b1c30}
+.heading{font-size:14px;font-weight:700;color:var(--red);margin:18px 2px 15px}
+.items{display:block}
+.menu-category{scroll-margin-top:85px;margin-bottom:25px;padding:15px;border-radius:20px;background:linear-gradient(145deg,#252525,#191919);border:1px solid #444;box-shadow:0 7px 22px #0005}
+.menu-category .heading{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#292929;border-right:3px solid var(--y);color:#c16b79}
+.category-items{display:flex;flex-direction:column;padding:0 12px;background:#0004;border-radius:12px}
+.item{border-bottom:1px solid #383838;padding:13px 0;cursor:pointer}
+.item:last-child{border-bottom:0}
+.m-tap-row{display:flex;align-items:center;gap:12px;min-width:0;color:inherit}
+.m-thumb{width:76px;height:76px;flex-shrink:0;border-radius:12px;object-fit:cover}
+.m-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.m-title-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.m-name{font-size:14px;font-weight:700;line-height:1.9;margin:0}
+.m-price{flex-shrink:0;display:flex;align-items:baseline;justify-content:flex-end;flex-wrap:wrap;gap:4px;font-size:12px;font-weight:800}
+.m-old-price{font-size:10px;color:#999;text-decoration:line-through}
+.m-amount{color:var(--red);font-size:13px;font-weight:800}
+.m-unit{color:#aaa;font-size:10px;font-weight:500}
+.m-desc{font-size:10px;color:#bdbdbd;line-height:1.9;overflow-wrap:anywhere}
+.m-discount,.search-category{display:inline-flex;align-self:flex-start;width:max-content;border-radius:30px;padding:3px 9px;font-size:10px;color:#d58b98;background:#74142622;border:1px solid #74142680}
+.empty{border:1px dashed #74142688;border-radius:15px;padding:30px 15px;text-align:center;color:#ccc;font-size:12px;background:#222}
+footer{text-align:center;color:#999;font-size:10px;padding:30px 10px;letter-spacing:1px}
 
-    <!-- تماس -->
-    <a href="tel:+982634402431"
-       class="varna-contact-icon"
-       aria-label="تماس"
-       title="تماس">
+/* ADMIN BUTTON AT BOTTOM */
+.admin-bottom{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-top:35px;
+padding:22px 0;
+border-top:1px solid #ffffff15;
+}
+.admin-bottom .admin{
+padding:12px 35px;
+font-size:12px;
+min-width:170px;
+}
 
-      <svg viewBox="0 0 24 24">
-        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
-      </svg>
+/* PRODUCT DETAIL */
+.product-overlay{display:none;position:fixed;inset:0;z-index:20;background:#000c;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.product-overlay.show{display:flex}
+.product-sheet{width:100%;max-width:550px;max-height:90vh;overflow-y:auto;background:#1c1c1c;border:1px solid #74142660;border-radius:22px 22px 0 0;padding:18px 18px 30px;position:relative}
+.product-close{position:absolute;top:12px;left:12px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:#000b;color:white;font-size:22px}
+.product-large-image{width:100%;max-height:300px;object-fit:cover;border-radius:15px;display:block;margin-bottom:17px}
+.product-detail-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.product-detail-name{font-size:17px;font-weight:800;margin:0}
+.product-detail-desc{color:#bbb;font-size:12px;line-height:2.2;margin-top:12px}
 
-    </a>
+/* BOTTOM SHEETS */
+.review-overlay{display:none;position:fixed;inset:0;z-index:10000;background:#000c;backdrop-filter:blur(4px);align-items:flex-end;justify-content:center}
+.review-overlay.show{display:flex}
+.review-sheet{width:100%;max-width:550px;max-height:90vh;overflow-y:auto;background:#191919;color:#fff;border:1px solid #74142660;border-radius:22px 22px 0 0;padding:24px 20px 35px;position:relative;animation:reviewUp .25s ease}
+@keyframes reviewUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.review-close{position:absolute;left:17px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#292929;color:#fff;font-size:23px}
+.review-sheet h3{font-size:19px;margin:0 0 5px}
+.review-lead{font-size:11px;color:#999;margin:0 0 24px}
+.review-form{display:flex;flex-direction:column;gap:13px}
+.review-question{display:flex;flex-direction:column;gap:9px}
+.review-question-title{font-size:12px;color:#eee}
+.review-stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:7px}
+.review-star{border:0;background:transparent;color:#555;font-size:31px;padding:0 2px;line-height:1.3;transition:.15s}
+.review-star.active{color:#b52c43}
+.review-star:hover{transform:scale(1.12)}
+.review-field{width:100%;background:#252525;border:1px solid #414141;color:white;border-radius:10px;padding:12px;font-size:12px;outline:none;resize:vertical}
+.review-field:focus{border-color:var(--red)}
+.review-field::placeholder{color:#888}
+.review-send{border:0;background:#741426;color:white;border-radius:11px;padding:13px;font-size:12px;font-weight:700}
+.review-send:disabled{opacity:.5;cursor:not-allowed}
+.review-message{font-size:11px;line-height:1.9;color:#d58b98;min-height:18px;margin:0}
+body.sheet-open{overflow:hidden}
 
-    <!-- اینستاگرام -->
-    <a href="https://instagram.com/YOUR_USERNAME"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="varna-contact-icon"
-       aria-label="اینستاگرام"
-       title="اینستاگرام">
+/* RESERVATION CALENDAR */
+.reservation-days{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 12px;scrollbar-width:thin;scrollbar-color:#741426 #252525}
+.reservation-day{min-width:78px;padding:12px 8px;border:1px solid #444;background:#252525;color:#ddd;border-radius:12px;text-align:center;cursor:pointer}
+.reservation-day span{display:block}
+.reservation-day .day-name{font-size:10px;color:#aaa}
+.reservation-day .day-number{font-size:20px;font-weight:800;margin:5px 0}
+.reservation-day .day-month{font-size:9px;color:#aaa}
+.reservation-day.active{background:#741426;border-color:#a52a40;color:white}
+.reservation-day.active span{color:white}
 
-      <svg viewBox="0 0 24 24">
-        <rect x="3" y="3" width="18" height="18" rx="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="17.5" cy="6.8" r=".8"
-          fill="currentColor" stroke="none"/>
-      </svg>
+/* ADMIN APP */
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#080808f5;padding:0;overflow:auto;backdrop-filter:blur(8px)}
+.modal.show{display:block}
+.admin-app{width:min(1250px,100%);min-height:100vh;margin:auto;background:#101010;border-right:1px solid #ffffff0b;border-left:1px solid #ffffff0b}
+.admin-topbar{height:76px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#151515;position:sticky;top:0;z-index:5}
+.admin-brand{display:flex;align-items:center;gap:13px}
+.admin-brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#8b1c30,#4e0d1a);font-size:17px;font-weight:900;box-shadow:0 5px 20px #74142655}
+.admin-brand-name{font-size:15px;font-weight:900;letter-spacing:1px}
+.admin-brand-sub{font-size:10px;color:#888;margin-top:2px}
+.admin-top-actions{display:flex;align-items:center;gap:10px}
+.admin-user{display:flex;align-items:center;gap:8px;color:#bbb;font-size:11px;background:#222;padding:9px 13px;border-radius:30px}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#aaa}
+.app-close{width:38px;height:38px;border:1px solid #444;border-radius:11px;background:#252525;color:white;font-size:21px}
+.admin-layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 76px)}
+.admin-sidebar{background:#141414;border-left:1px solid var(--line);padding:25px 14px;display:flex;flex-direction:column;gap:7px}
+.sidebar-label{font-size:9px;color:#666;padding:10px 12px 7px;letter-spacing:1px}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid transparent;border-radius:12px;background:transparent;color:#999;text-align:right;font-size:12px;transition:.2s}
+.nav-btn .nav-icon{font-size:17px;width:22px;text-align:center}
+.nav-btn:hover{background:#ffffff08;color:white}
+.nav-btn.active{background:#74142620;border-color:#74142655;color:#e3a0ab}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+.sidebar-bottom button{width:100%}
+.admin-main{padding:30px;min-width:0}
+.admin-view{display:none;animation:fadeIn .2s ease}
+.admin-view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.page-heading h2{font-size:21px;margin:0;font-weight:800}
+.page-heading p{font-size:11px;color:#888;margin:6px 0 0}
+.eyebrow{font-size:10px;color:#c16b79;margin-bottom:7px;letter-spacing:1px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px}
+.stat-card{background:linear-gradient(145deg,#202020,#171717);border:1px solid #ffffff12;border-radius:17px;padding:20px;min-height:125px;position:relative;overflow:hidden}
+.stat-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#74142612;left:-25px;bottom:-35px}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-label{font-size:11px;color:#999}
+.stat-icon{width:34px;height:34px;border-radius:10px;background:#74142625;display:grid;place-items:center;color:#d58b98;font-size:16px}
+.stat-number{font-size:29px;font-weight:900;margin-top:12px;line-height:1.2}
+.stat-foot{font-size:10px;color:#777;margin-top:5px}
+.dashboard-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
+.app-card{background:#191919;border:1px solid #ffffff12;border-radius:17px;padding:20px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px}
+.card-head h3{font-size:13px;margin:0}
+.card-head span{font-size:10px;color:#888}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-btn{display:flex;align-items:center;gap:10px;padding:15px;background:#222;border:1px solid #ffffff10;border-radius:12px;color:#ddd;text-align:right;font-size:11px}
+.quick-btn:hover{border-color:#741426;color:#e2a0aa}
+.quick-icon{font-size:19px;color:#c16b79}
+.recent-list{display:flex;flex-direction:column;gap:0}
+.recent-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:11px}
+.recent-item:last-child{border:0}
+.recent-item small{display:block;color:#888;margin-top:4px}
+.recent-price{font-size:10px;color:#d58b98;white-space:nowrap}
+.app-btn{border:1px solid transparent;border-radius:10px;padding:11px 15px;font-size:11px;transition:.2s}
+.app-btn.primary{background:#741426;color:white}
+.app-btn.primary:hover{background:#941d34}
+.app-btn.secondary{background:#292929;color:#ddd;border-color:#ffffff12}
+.app-btn.danger{background:#57232b;color:#e3a0aa}
+.app-btn:disabled{opacity:.5;cursor:not-allowed}
+.search-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:10px;align-items:center;margin-bottom:17px;background:#191919;border:1px solid #ffffff12;padding:12px;border-radius:14px}
+.search-toolbar input,.search-toolbar select{width:100%;min-width:0;background:#111;border:1px solid #383838;border-radius:10px;color:white;padding:12px;font-size:11px;outline:none}
+.search-toolbar input:focus,.search-toolbar select:focus{border-color:var(--y)}
+.product-count{font-size:10px;color:#888;white-space:nowrap}
+.admin-products{display:flex;flex-direction:column;gap:9px}
+.admin-category-group{background:#151515;border:1px solid #333;border-radius:15px;padding:13px;margin-bottom:15px}
+.admin-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 5px 13px;margin-bottom:10px;border-bottom:1px solid #383838}
+.admin-category-name{font-size:13px;font-weight:800;color:#eee}
+.admin-category-count{font-size:10px;color:#d58b98;background:#74142622;border:1px solid #74142655;border-radius:20px;padding:4px 10px}
+.admin-product{display:flex;align-items:center;gap:13px;padding:13px;background:#191919;border:1px solid #ffffff10;border-radius:14px;transition:.2s;min-width:0;margin-bottom:8px}
+.admin-product:last-child{margin-bottom:0}
+.admin-product:hover{border-color:#74142670;background:#1d1b1b}
+.admin-product-img{width:55px;height:55px;border-radius:11px;object-fit:cover;background:#292929;flex-shrink:0}
+.admin-product-placeholder{width:55px;height:55px;border-radius:11px;background:#292929;display:grid;place-items:center;color:#777;font-size:20px;flex-shrink:0}
+.admin-product-info{flex:1;min-width:0}
+.admin-product-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.admin-product-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;color:#888;font-size:9px}
+.admin-product-price{font-size:11px;color:#d58b98;margin-top:5px}
+.product-actions{display:flex;gap:6px;flex-shrink:0}
+.icon-btn{width:34px;height:34px;border:1px solid #ffffff12;border-radius:9px;background:#252525;color:#ccc;font-size:14px}
+.icon-btn:hover{border-color:#741426;color:#e5a0aa}
+.icon-btn.delete:hover{background:#57232b;color:white}
+.empty-admin{padding:35px 15px;text-align:center;background:#191919;border:1px dashed #444;border-radius:14px;color:#888;font-size:11px}
 
-    </a>
+/* EDITOR */
+.editor-wrap{max-width:850px}
+.editor-card{background:#191919;border:1px solid #ffffff12;border-radius:17px;padding:22px;margin-bottom:15px}
+.editor-section-title{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;margin-bottom:18px;color:#e7e7e7}
+.editor-section-title span{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#74142625;color:#d58b98}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;color:#aaa}
+.field input,.field select{width:100%;padding:12px 13px;background:#111;border:1px solid #383838;border-radius:10px;color:white;font-size:11px;outline:none}
+.field input:focus,.field select:focus{border-color:#8b1828;box-shadow:0 0 0 3px #74142620}
+.field input::placeholder{color:#666}
+.field input[type=file]{padding:9px}
+.field small{font-size:9px;color:#777;line-height:1.8}
+.check-row{display:flex;align-items:center;gap:10px;background:#222;border:1px solid #ffffff10;border-radius:11px;padding:13px;font-size:11px;color:#ddd}
+.check-row input{width:17px;height:17px;accent-color:#8b1828}
+.discount-editor{background:#211a1c;border:1px solid #74142650;border-radius:13px;padding:15px}
+.discount-editor .field{margin-top:13px}
+.discount-preview{font-size:10px;color:#d58b98;line-height:2;margin-top:8px;min-height:16px}
+.editor-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.editor-footer .right{display:flex;gap:8px}
+.status{font-size:10px;color:#d58b98;margin-top:12px;min-height:18px}
+.login-screen{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:25px}
+.login-card{width:min(420px,100%);background:#191919;border:1px solid #ffffff15;border-radius:20px;padding:28px;box-shadow:0 20px 70px #0008}
+.login-logo{width:55px;height:55px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#8b1c30,#4e0d1a);font-weight:900;font-size:20px;margin-bottom:18px}
+.login-card h2{font-size:20px;margin:0}
+.login-card p{font-size:11px;color:#888;line-height:2;margin:8px 0 22px}
+.login-card .field{margin-bottom:14px}
+.login-card .app-btn{width:100%;margin-top:7px;padding:13px}
+.note{font-size:10px;color:#888;line-height:2;margin-top:15px}
+#adminStatus{color:#d58b98}
 
-    <!-- نقشه -->
-    <a href="https://maps.app.goo.gl/zvypVQaPS1X2Hv7t6"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="varna-contact-icon"
-       aria-label="مسیریابی"
-       title="مسیریابی">
+/* ADMIN REVIEWS AND RESERVATIONS */
+.review-admin-card{background:#191919;border:1px solid #ffffff12;border-radius:15px;padding:17px;margin-bottom:12px}
+.review-admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.review-admin-name{font-size:12px;font-weight:700}
+.review-admin-date{font-size:9px;color:#888}
+.review-admin-ratings{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;font-size:10px;color:#bbb}
+.review-admin-text{font-size:11px;line-height:2;color:#ddd;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
+.review-admin-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.review-status{display:inline-block;padding:4px 9px;border-radius:20px;background:#333;color:#ddd;font-size:9px}
+.review-status.pending{background:#74142630;color:#e3a0aa}
+.review-status.approved{background:#333;color:#ddd}
+.review-status.rejected,.review-status.cancelled{background:#292929;color:#999}
+.review-filter{background:#191919;border:1px solid #333;color:#fff;padding:10px;border-radius:10px;font-size:11px}
 
-      <svg viewBox="0 0 24 24">
-        <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12"/>
-        <circle cx="12" cy="10" r="2.5"/>
-      </svg>
+/* RESPONSIVE */
+@media(max-width:760px){
+.admin-topbar{height:65px;padding:0 15px}
+.admin-layout{display:block;min-height:calc(100vh - 65px)}
+.admin-sidebar{position:sticky;top:65px;z-index:4;flex-direction:row;overflow-x:auto;padding:9px 10px;border-left:0;border-bottom:1px solid var(--line);gap:6px}
+.sidebar-label,.sidebar-bottom{display:none}
+.nav-btn{width:auto;white-space:nowrap;padding:10px 13px;font-size:10px;gap:7px}
+.nav-btn .nav-icon{font-size:14px;width:auto}
+.admin-main{padding:20px 14px}
+.dashboard-grid{grid-template-columns:1fr}
+.stats-grid{gap:9px}
+.stat-card{padding:13px;min-height:110px}
+.stat-number{font-size:24px}
+.stat-label{font-size:9px}
+.stat-icon{width:29px;height:29px}
+.page-heading h2{font-size:18px}
+}
+@media(max-width:560px){
+.search-toolbar{grid-template-columns:1fr}
+.product-count{padding:3px}
+}
+@media(max-width:480px){
+.admin-brand-sub{display:none}
+.admin-brand-name{font-size:13px}
+.admin-user{font-size:0;padding:10px}
+.admin-user .online-dot{width:8px;height:8px}
+.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat-foot{font-size:8px}
+.stat-number{font-size:21px}
+.stat-card{padding:11px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.admin-product{gap:9px;padding:10px}
+.admin-product-img,.admin-product-placeholder{width:44px;height:44px}
+.product-actions{gap:4px}
+.icon-btn{width:31px;height:31px}
+.editor-card{padding:15px}
+.quick-actions{grid-template-columns:1fr 1fr}
+.quick-btn{padding:12px 9px;font-size:10px}
+.page-heading{align-items:flex-start}
+}
 
-    </a>
+.menu-actions{
+display:flex;
+justify-content:flex-start;
+align-items:center;
+gap:8px;
+direction:rtl;
+margin-top:14px;
+}
 
-  </div>
+.menu-actions button{
+background:#74142620;
+border:1px solid #741426;
+color:#d58b98;
+border-radius:30px;
+padding:8px 16px;
+font-size:11px;
+font-weight:600;
+}
 
-</nav>
+.menu-actions button:hover{
+background:#741426;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading-screen">
+<div class="loading-content">
+<div class="loading-title">VARNA</div>
+<div class="loading-subtitle">WE MAKE HAPPINESS</div>
+<div class="loading-bar"><div class="loading-progress"></div></div>
+<div class="loading-text">در حال آماده‌سازی منوی شما...</div>
+</div>
+</div>
+
+<header>
+<img class="brand-logo" src="assets/logo.png" alt="VARNA Logo" onerror="this.style.display='none'">
+<div class="tag">We make happiness</div>
+<div class="kicker">
+<span>منوی دیجیتال کافه</span>
+</div>
+</header>
+
+<main>
+
+<div class="top">
+<h1>منوی ما</h1>
+</div>
+
+<div class="menu-actions">
+<button onclick="openReviewSheet()">ثبت نظر</button>
+<button onclick="openReservationSheet()">رزرو میز</button>
+</div>
+
+<div class="menu-search">
+<span class="search-icon">⌕</span>
+<input id="menuSearch" type="search" placeholder="جستجوی قهوه، نوشیدنی و ..." oninput="searchMenu()" autocomplete="off">
+<button id="clearSearch" onclick="clearMenuSearch()" type="button">×</button>
+</div>
+
+<nav class="categories" id="categories"></nav>
+<div class="heading" id="sectionTitle">منوی محصولات</div>
+<section class="items" id="items"></section>
+
+<div class="admin-bottom">
+<button class="admin" onclick="openAdmin()">مدیریت منو</button>
+</div>
+
+<footer>assisted by ro_oko</footer>
+</main>
+
+<!-- PRODUCT DETAIL -->
+<div class="product-overlay" id="productOverlay" onclick="closeProduct(event)">
+<div class="product-sheet">
+<button class="product-close" onclick="closeProduct()">×</button>
+<div id="productDetailContent"></div>
+</div>
+</div>
+
+<!-- CUSTOMER REVIEW SHEET -->
+<div class="review-overlay" id="reviewOverlay" onclick="closeReviewSheet(event)">
+<div class="review-sheet" onclick="event.stopPropagation()">
+<button class="review-close" type="button" onclick="closeReviewSheet()">×</button>
+<h3>ثبت نظر</h3>
+<p class="review-lead">نظرتان درباره‌ی VARNA چیست؟</p>
+<form class="review-form" id="privateReviewForm">
+<div class="review-question">
+<label class="review-question-title">کیفیت سفارش</label>
+<div class="review-stars" data-rating-group="quality">
+<button class="review-star" type="button" data-rating="1">★</button>
+<button class="review-star" type="button" data-rating="2">★</button>
+<button class="review-star" type="button" data-rating="3">★</button>
+<button class="review-star" type="button" data-rating="4">★</button>
+<button class="review-star" type="button" data-rating="5">★</button>
+</div>
+</div>
+<div class="review-question">
+<label class="review-question-title">برخورد کارکنان</label>
+<div class="review-stars" data-rating-group="staff">
+<button class="review-star" type="button" data-rating="1">★</button>
+<button class="review-star" type="button" data-rating="2">★</button>
+<button class="review-star" type="button" data-rating="3">★</button>
+<button class="review-star" type="button" data-rating="4">★</button>
+<button class="review-star" type="button" data-rating="5">★</button>
+</div>
+</div>
+<div class="review-question">
+<label class="review-question-title" for="reviewComment">چیزی هست که بخواهید بگویید؟</label>
+<textarea class="review-field" id="reviewComment" rows="3" maxlength="500" placeholder="نظر شما..."></textarea>
+</div>
+<input class="review-field" id="reviewCustomerName" type="text" maxlength="40" placeholder="نام شما (اختیاری)">
+<button type="submit" class="review-send" id="reviewSend">ثبت نظر</button>
+<p class="review-message" id="reviewMessage" role="status"></p>
+</form>
+</div>
+</div>
+
+<!-- RESERVATION SHEET -->
+<div class="review-overlay" id="reservationOverlay" onclick="closeReservationSheet(event)">
+<div class="review-sheet" onclick="event.stopPropagation()">
+<button class="review-close" type="button" onclick="closeReservationSheet()">×</button>
+<h3>رزرو میز</h3>
+<p class="review-lead">برای رزرو میز در VARNA اطلاعات زیر را وارد کنید.</p>
+<form class="review-form" id="reservationForm">
+<div class="review-question">
+<label class="review-question-title">انتخاب تاریخ</label>
+<div id="reservationDays" class="reservation-days"></div>
+</div>
+<div class="review-question">
+<label class="review-question-title" for="reservationTime">انتخاب ساعت</label>
+<select class="review-field" id="reservationTime" required>
+<option value="">انتخاب ساعت</option>
+</select>
+</div>
+<div class="review-question">
+<label class="review-question-title" for="reservationGuests">تعداد نفرات</label>
+<select class="review-field" id="reservationGuests" required>
+<option value="">تعداد نفرات</option>
+</select>
+</div>
+<input class="review-field" id="reservationName" type="text" maxlength="60" required placeholder="نام و نام خانوادگی">
+<input class="review-field" id="reservationPhone" type="tel" maxlength="20" required placeholder="شماره تماس">
+<textarea class="review-field" id="reservationNote" rows="3" maxlength="300" placeholder="توضیحات (اختیاری)"></textarea>
+<button type="submit" class="review-send" id="reservationSend">درخواست رزرو</button>
+<p class="review-message" id="reservationMessage" role="status"></p>
+</form>
+</div>
+</div>
+
+<!-- ADMIN APPLICATION -->
+<div class="modal" id="modal">
+<div class="admin-app">
+
+<header class="admin-topbar">
+<div class="admin-brand">
+<div class="admin-brand-mark">V</div>
+<div>
+<div class="admin-brand-name">VARNA ADMIN</div>
+<div class="admin-brand-sub">Cafe management system</div>
+</div>
+</div>
+<div class="admin-top-actions">
+<div class="admin-user" id="adminUser">
+<span class="online-dot"></span>
+<span id="adminEmailLabel">مدیر سیستم</span>
+</div>
+<button class="app-close" onclick="closeAdmin()">×</button>
+</div>
+</header>
+
+<div id="loginScreen" class="login-screen">
+<div class="login-card">
+<div class="login-logo">V</div>
+<h2>ورود به مدیریت</h2>
+<p>برای مدیریت منو و محصولات کافه VARNA وارد حساب کاربری خود شوید.</p>
+<div class="field">
+<label>ایمیل مدیر</label>
+<input id="adminEmailInput" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر">
+</div>
+<div class="field">
+<label>رمز عبور</label>
+<input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور">
+</div>
+<button class="app-btn primary" onclick="loginAdmin()">ورود به پنل مدیریت</button>
+<div id="loginStatus" class="status"></div>
+<div class="note">اطلاعات ورود توسط سیستم احراز هویت Supabase بررسی می‌شود.</div>
+</div>
+</div>
+
+<div id="adminWorkspace" style="display:none">
+<div class="admin-layout">
+
+<aside class="admin-sidebar">
+<div class="sidebar-label">منوی اصلی</div>
+<button class="nav-btn active" data-view="dashboard" onclick="switchAdminView('dashboard')"><span class="nav-icon">▦</span> داشبورد</button>
+<button class="nav-btn" data-view="products" onclick="switchAdminView('products')"><span class="nav-icon">☷</span> محصولات</button>
+<button class="nav-btn" data-view="reviews" onclick="switchAdminView('reviews')"><span class="nav-icon">☆</span> نظرات مشتریان</button>
+<button class="nav-btn" data-view="reservations" onclick="switchAdminView('reservations')"><span class="nav-icon">▣</span> رزروها</button>
+<button class="nav-btn" data-view="editor" onclick="newProduct()"><span class="nav-icon">＋</span> افزودن محصول</button>
+<div class="sidebar-bottom">
+<button class="nav-btn" onclick="logoutAdmin()"><span class="nav-icon">↪</span> خروج از حساب</button>
+</div>
+</aside>
+
+<section class="admin-main">
+
+<!-- DASHBOARD -->
+<div class="admin-view active" id="view-dashboard">
+<div class="page-heading">
+<div>
+<div class="eyebrow">OVERVIEW / VARNA</div>
+<h2>داشبورد مدیریت</h2>
+<p>خلاصه وضعیت محصولات و منوی کافه</p>
+</div>
+<button class="app-btn primary" onclick="newProduct()">＋ محصول جدید</button>
+</div>
+
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">کل محصولات</span><span class="stat-icon">☷</span></div>
+<div class="stat-number" id="statTotal">۰</div>
+<div class="stat-foot">محصول ثبت‌شده در سیستم</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">تعداد دسته‌ها</span><span class="stat-icon">▦</span></div>
+<div class="stat-number" id="statCategories">۰</div>
+<div class="stat-foot">دسته‌بندی ثبت‌شده</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><span class="stat-label">محصولات تخفیف‌دار</span><span class="stat-icon">٪</span></div>
+<div class="stat-number" id="statDiscounts">۰</div>
+<div class="stat-foot">محصول دارای تخفیف فعال</div>
+</div>
+</div>
+
+<div class="dashboard-grid">
+<div class="app-card">
+<div class="card-head"><h3>دسترسی سریع</h3><span>QUICK ACTIONS</span></div>
+<div class="quick-actions">
+<button class="quick-btn" onclick="newProduct()"><span class="quick-icon">＋</span> افزودن محصول</button>
+<button class="quick-btn" onclick="switchAdminView('products')"><span class="quick-icon">☷</span> لیست محصولات</button>
+<button class="quick-btn" onclick="switchAdminView('products');document.getElementById('adminSearch').focus()"><span class="quick-icon">⌕</span> جستجوی محصول</button>
+<button class="quick-btn" onclick="loadProducts()"><span class="quick-icon">↻</span> بروزرسانی اطلاعات</button>
+<button class="quick-btn" onclick="switchAdminView('reviews')"><span class="quick-icon">☆</span> بررسی نظرات</button>
+<button class="quick-btn" onclick="switchAdminView('reservations')"><span class="quick-icon">▣</span> مدیریت رزروها</button>
+</div>
+</div>
+<div class="app-card">
+<div class="card-head"><h3>آخرین محصولات</h3><span>RECENT PRODUCTS</span></div>
+<div class="recent-list" id="recentProducts"></div>
+</div>
+</div>
+<div id="adminStatus" class="status"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="admin-view" id="view-products">
+<div class="page-heading">
+<div><div class="eyebrow">PRODUCT MANAGEMENT</div><h2>مدیریت محصولات</h2><p>محصولات بر اساس دسته‌بندی مرتب شده‌اند.</p></div>
+<button class="app-btn primary" onclick="newProduct()">＋ افزودن</button>
+</div>
+<div class="search-toolbar">
+<input id="adminSearch" type="search" placeholder="جستجو بر اساس نام محصول یا دسته‌بندی..." oninput="renderAdmin()">
+<select id="adminCategoryFilter" onchange="renderAdmin()"><option value="">همه دسته‌بندی‌ها</option></select>
+<span class="product-count" id="searchResultCount"></span>
+</div>
+<div class="admin-products" id="adminList"></div>
+<div id="productsStatus" class="status"></div>
+</div>
+
+<!-- REVIEWS -->
+<div class="admin-view" id="view-reviews">
+<div class="page-heading">
+<div><div class="eyebrow">CUSTOMER FEEDBACK</div><h2>نظرات مشتریان</h2><p>نظرات فقط در این پنل نمایش داده می‌شوند.</p></div>
+<button class="app-btn secondary" onclick="loadReviews()">↻ بروزرسانی</button>
+</div>
+<div class="search-toolbar" style="grid-template-columns:minmax(0,1fr) auto">
+<select id="reviewStatusFilter" class="review-filter" onchange="renderReviews()">
+<option value="pending">در انتظار بررسی</option>
+<option value="approved">تأییدشده</option>
+<option value="rejected">ردشده</option>
+<option value="all">همه نظرات</option>
+</select>
+<span class="product-count" id="reviewCount"></span>
+</div>
+<div id="reviewsList"></div>
+<div id="reviewsStatus" class="status"></div>
+</div>
+
+<!-- RESERVATIONS -->
+<div class="admin-view" id="view-reservations">
+<div class="page-heading">
+<div><div class="eyebrow">TABLE RESERVATIONS</div><h2>مدیریت رزروها</h2><p>درخواست‌های رزرو میز کافه VARNA</p></div>
+<button class="app-btn secondary" onclick="loadReservations()">↻ بروزرسانی</button>
+</div>
+<div class="search-toolbar" style="grid-template-columns:minmax(0,1fr) auto">
+<select id="reservationStatusFilter" class="review-filter" onchange="renderReservations()">
+<option value="pending">در انتظار تأیید</option>
+<option value="confirmed">تأییدشده</option>
+<option value="rejected">ردشده</option>
+<option value="cancelled">لغوشده</option>
+<option value="all">همه رزروها</option>
+</select>
+<span class="product-count" id="reservationCount"></span>
+</div>
+<div id="reservationsList"></div>
+<div id="reservationsStatus" class="status"></div>
+</div>
+
+<!-- EDITOR -->
+<div class="admin-view" id="view-editor">
+<div class="page-heading">
+<div><div class="eyebrow">PRODUCT EDITOR</div><h2 id="editorTitle">افزودن محصول جدید</h2><p>اطلاعات محصول را در بخش‌های زیر وارد کن.</p></div>
+<button class="app-btn secondary" onclick="switchAdminView('products')">بازگشت به محصولات</button>
+</div>
+<div class="editor-wrap">
+<input id="editId" type="hidden">
+<div class="editor-card">
+<div class="editor-section-title"><span>۱</span> اطلاعات اصلی محصول</div>
+<div class="form-grid">
+<div class="field"><label>نام محصول</label><input id="pName" placeholder="مثلاً لاته"></div>
+<div class="field"><label>دسته‌بندی محصول</label><select id="pCategory"></select></div>
+<div class="field"><label>قیمت اصلی (تومان)</label><input id="pPrice" type="number" min="0" placeholder="مثلاً ۱۲۰۰۰۰" oninput="previewDiscount()"></div>
+<div class="field"><label>اولویت نمایش</label><input id="pOrder" type="number" min="1" step="1" value="100"><small>عدد کمتر یعنی محصول بالاتر نمایش داده می‌شود.</small></div>
+<div class="field full"><label>توضیحات محصول</label><input id="pDesc" placeholder="توضیحات کوتاه محصول (اختیاری)"></div>
+</div>
+</div>
+<div class="editor-card">
+<div class="editor-section-title"><span>۲</span> قیمت‌گذاری و تخفیف</div>
+<div class="discount-editor">
+<label class="check-row"><input id="pDiscountEnabled" type="checkbox" onchange="toggleDiscountFields()"> فعال‌کردن تخفیف برای این محصول</label>
+<div id="discountFields" style="display:none">
+<div class="field"><label>قیمت بعد از تخفیف (تومان)</label><input id="pSalePrice" type="number" min="0" placeholder="قیمت جدید" oninput="previewDiscount()"></div>
+<div id="discountPreview" class="discount-preview"></div>
+</div>
+</div>
+</div>
+<div class="editor-card">
+<div class="editor-section-title"><span>۳</span> تصویر محصول</div>
+<div class="form-grid">
+<div class="field full"><label>لینک مستقیم عکس</label><input id="pImage" type="url" placeholder="https://..."></div>
+<div class="field full"><label>یا انتخاب عکس از دستگاه</label><input id="pFile" type="file" accept="image/jpeg,image/png,image/webp"><small>فرمت‌های مجاز JPG، PNG و WEBP؛ حداکثر حجم ۵ مگابایت.</small></div>
+</div>
+</div>
+<div class="editor-card">
+<div class="editor-footer">
+<div class="right">
+<button class="app-btn primary" id="saveButton" onclick="saveProduct()">ذخیره محصول</button>
+<button class="app-btn secondary" onclick="resetForm()">پاک‌کردن فرم</button>
+</div>
+<button class="app-btn secondary" onclick="switchAdminView('products')">انصراف</button>
+</div>
+<div id="editorStatus" class="status"></div>
+</div>
+</div>
+</div>
+
+</section>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL="https://fzqvbzjqpwopjwdkqevs.supabase.co";
+const SUPABASE_KEY="sb_publishable_FXey6QnBEMCOryKNkeEcgg_5oKhcxrO";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let products=[];
+let reviews=[];
+let reservations=[];
+let active="";
+let currentUser=null;
+let categoryObserver=null;
+let selectedReservationDate="";
+
+const LOADING_MIN_TIME=1500;
+const loadingStartedAt=Date.now();
+let loadingHideScheduled=false;
+const reviewRatings={quality:0,staff:0};
+
+function hideLoading(){
+if(loadingHideScheduled)return;
+loadingHideScheduled=true;
+const remaining=Math.max(0,LOADING_MIN_TIME-(Date.now()-loadingStartedAt));
+setTimeout(()=>document.getElementById("loading-screen")?.classList.add("hide"),remaining);
+}
+
+const publicProducts=()=>products;
+const categories=()=>[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))];
+const allCategories=()=>categories();
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n||0).toLocaleString("fa-IR");
+
+function normalizeText(value){
+return String(value??"").toLocaleLowerCase("fa").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim();
+}
+
+function getSalePrice(p){
+const sale=Number(p.sale_price),original=Number(p.price);
+if(p.sale_price!==null&&p.sale_price!==undefined&&p.sale_price!==""&&Number.isFinite(sale)&&sale>=0&&sale<original)return sale;
+return null;
+}
+function getDiscountPercent(p){
+const sale=getSalePrice(p),original=Number(p.price);
+if(sale===null||original<=0)return 0;
+return Math.round((1-sale/original)*100);
+}
+function priceHTML(p,large=false){
+const sale=getSalePrice(p);
+if(sale!==null)return `<span class="m-old-price">${money(p.price)}</span><span class="m-amount" ${large?'style="font-size:18px"':''}>${money(sale)}</span><span class="m-unit">تومان</span>`;
+return `<span class="m-amount" ${large?'style="font-size:18px"':''}>${money(p.price)}</span><span class="m-unit">تومان</span>`;
+}
+function discountBadge(p){
+const percent=getDiscountPercent(p);
+return percent?`<span class="m-discount">${percent}٪ تخفیف</span>`:"";
+}
+function productCard(p,showCategory=false){
+return `<article class="item" onclick="openProduct('${esc(p.id)}')"><div class="m-tap-row">
+${p.image_url?`<img class="m-thumb" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:""}
+<div class="m-info"><div class="m-title-line"><h3 class="m-name">${esc(p.name)}</h3><div class="m-price">${priceHTML(p)}</div></div>
+${showCategory?`<span class="search-category">${esc(p.category||"بدون دسته‌بندی")}</span>`:""}
+${getSalePrice(p)!==null?discountBadge(p):""}
+${p.description?`<div class="m-desc">${esc(p.description)}</div>`:""}
+</div></div></article>`;
+}
+
+/* CATEGORY SELECTS */
+function updateCategorySelects(){
+const cats=allCategories();
+const editor=document.getElementById("pCategory");
+const filter=document.getElementById("adminCategoryFilter");
+if(!editor||!filter)return;
+const ep=editor.value,fp=filter.value;
+editor.innerHTML=`<option value="">انتخاب دسته‌بندی</option>`+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")+`<option value="__new_category__">＋ دسته‌بندی جدید</option>`;
+filter.innerHTML=`<option value="">همه دسته‌بندی‌ها</option>`+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+if(cats.includes(ep))editor.value=ep;
+if(cats.includes(fp))filter.value=fp;
+}
+
+/* PUBLIC MENU */
+function renderCategoriesMenu(){
+const cats=categories(),visible=publicProducts();
+document.getElementById("sectionTitle").textContent="منوی محصولات";
+if(!visible.length){document.getElementById("items").innerHTML='<div class="empty">فعلاً محصولی برای نمایش وجود ندارد.</div>';return;}
+document.getElementById("items").innerHTML=cats.map((c,i)=>{
+const list=visible.filter(p=>p.category===c).sort((a,b)=>Number(a.sort_order??100)-Number(b.sort_order??100)||new Date(a.created_at||0)-new Date(b.created_at||0));
+return `<section class="menu-category" id="menu-section-${i}"><div class="heading">${esc(c)}</div><div class="category-items">${list.map(p=>productCard(p)).join("")}</div></section>`;
+}).join("");
+}
+function searchMenu(){
+const input=document.getElementById("menuSearch"),query=normalizeText(input.value);
+document.getElementById("clearSearch").style.display=query?"block":"none";
+if(categoryObserver)categoryObserver.disconnect();
+if(!query){render();return;}
+document.getElementById("categories").style.display="none";
+document.getElementById("sectionTitle").textContent="نتایج جستجو";
+const results=publicProducts().filter(p=>normalizeText(p.name).includes(query)||normalizeText(p.category).includes(query)||normalizeText(p.description).includes(query));
+document.getElementById("items").innerHTML=`<div class="search-info">${money(results.length)} محصول پیدا شد</div>${results.length?`<div class="menu-category"><div class="category-items">${results.map(p=>productCard(p,true)).join("")}</div></div>`:`<div class="empty">محصولی با این مشخصات پیدا نشد.</div>`}`;
+}
+function clearMenuSearch(){document.getElementById("menuSearch").value="";document.getElementById("clearSearch").style.display="none";render();}
+function render(){
+const cats=categories(),categoryNav=document.getElementById("categories"),query=normalizeText(document.getElementById("menuSearch").value);
+if(!cats.includes(active))active=cats[0]||"";
+categoryNav.innerHTML=cats.map((c,i)=>`<button data-index="${i}" class="${c===active?'active':''}">${esc(c)}</button>`).join("");
+categoryNav.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>choose(cats[Number(btn.dataset.index)])));
+updateCategorySelects();
+if(query){categoryNav.style.display="none";document.getElementById("clearSearch").style.display="block";searchMenu();}
+else{categoryNav.style.display="flex";document.getElementById("clearSearch").style.display="none";renderCategoriesMenu();setupCategoryObserver();}
+updateDashboard();
+renderAdmin();
+}
+function openProduct(id){
+const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+document.getElementById("productDetailContent").innerHTML=`${p.image_url?`<img class="product-large-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove()">`:""}${getSalePrice(p)!==null?discountBadge(p):""}<div class="product-detail-head"><h2 class="product-detail-name">${esc(p.name)}</h2><div class="m-price">${priceHTML(p,true)}</div></div>${p.description?`<div class="product-detail-desc">${esc(p.description)}</div>`:""}`;
+document.getElementById("productOverlay").classList.add("show");document.body.style.overflow="hidden";
+}
+function closeProduct(event){
+if(event&&event.target!==document.getElementById("productOverlay"))return;
+document.getElementById("productOverlay").classList.remove("show");document.body.style.overflow="";
+}
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"){closeProduct();closeAdmin();closeReviewSheet();closeReservationSheet();}
+});
+function choose(c){
+const index=categories().indexOf(c);if(index<0)return;
+document.getElementById(`menu-section-${index}`)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setupCategoryObserver(){
+if(categoryObserver)categoryObserver.disconnect();
+const sections=document.querySelectorAll("#items .menu-category"),nav=document.getElementById("categories");
+if(!sections.length)return;
+categoryObserver=new IntersectionObserver(()=>{
+const marker=window.innerHeight*.30;let currentIndex=0,closestDistance=Infinity;
+sections.forEach((section,index)=>{
+const rect=section.getBoundingClientRect();
+if(rect.top<=marker&&rect.bottom>marker){currentIndex=index;closestDistance=0;}
+else if(closestDistance!==0){const distance=Math.abs(rect.top-marker);if(distance<closestDistance){closestDistance=distance;currentIndex=index;}}
+});
+const cats=categories();active=cats[currentIndex]||"";
+nav.querySelectorAll("button").forEach((btn,i)=>{
+const isActive=i===currentIndex;btn.classList.toggle("active",isActive);
+if(isActive)btn.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
+});
+},{rootMargin:"-10% 0px -70% 0px",threshold:0});
+sections.forEach(section=>categoryObserver.observe(section));
+}
+
+/* DATA */
+async function loadProducts(){
+try{
+const {data,error}=await db.from("products").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+if(error)throw error;
+products=data||[];
+if(!categories().includes(active))active=categories()[0]||"";
+render();hideLoading();
+}catch(error){
+console.error(error);
+document.getElementById("items").innerHTML='<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
+setStatus("خطا در دریافت اطلاعات: "+error.message);hideLoading();
+}
+}
+
+/* REVIEW FORM */
+function openReviewSheet(){document.getElementById("reviewOverlay").classList.add("show");document.body.classList.add("sheet-open");}
+function closeReviewSheet(event){
+if(event&&event.target!==document.getElementById("reviewOverlay"))return;
+document.getElementById("reviewOverlay").classList.remove("show");document.body.classList.remove("sheet-open");
+}
+document.querySelectorAll(".review-stars").forEach(group=>{
+group.querySelectorAll(".review-star").forEach(button=>{
+button.addEventListener("click",()=>{
+const type=group.dataset.ratingGroup;reviewRatings[type]=Number(button.dataset.rating);
+group.querySelectorAll(".review-star").forEach(star=>star.classList.toggle("active",Number(star.dataset.rating)<=reviewRatings[type]));
+});
+});
+});
+document.getElementById("privateReviewForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const quality=reviewRatings.quality,staff=reviewRatings.staff;
+const comment=document.getElementById("reviewComment").value.trim();
+const name=document.getElementById("reviewCustomerName").value.trim();
+const message=document.getElementById("reviewMessage"),send=document.getElementById("reviewSend");
+if(!quality||!staff){message.textContent="لطفاً به هر دو بخش امتیاز بدهید.";return;}
+if(!comment){message.textContent="لطفاً نظر خود را هم بنویسید.";document.getElementById("reviewComment").focus();return;}
+send.disabled=true;send.textContent="در حال ثبت...";message.textContent="";
+try{
+const {error}=await db.from("customer_reviews").insert({customer_name:name,rating:Math.round((quality+staff)/2),quality_rating:quality,staff_rating:staff,review_text:comment,status:"pending"});
+if(error)throw error;
+document.getElementById("privateReviewForm").reset();reviewRatings.quality=0;reviewRatings.staff=0;
+document.querySelectorAll(".review-star").forEach(star=>star.classList.remove("active"));
+message.textContent="ممنون؛ نظر شما با موفقیت ثبت شد.";send.textContent="ثبت شد";
+setTimeout(()=>{closeReviewSheet();send.disabled=false;send.textContent="ثبت نظر";message.textContent="";},1700);
+}catch(error){console.error(error);message.textContent="ثبت نظر انجام نشد. لطفاً دوباره تلاش کنید.";send.disabled=false;send.textContent="ثبت نظر";}
+});
+
+/* RESERVATIONS */
+function tehranDateISO(date){
+const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+const get=type=>parts.find(p=>p.type===type)?.value;
+return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function addDaysISO(iso,days){
+const [y,m,d]=iso.split("-").map(Number);
+const date=new Date(Date.UTC(y,m-1,d+days));
+return `${date.getUTCFullYear()}-${String(date.getUTCMonth()+1).padStart(2,"0")}-${String(date.getUTCDate()).padStart(2,"0")}`;
+}
+function formatReservationDate(iso){
+const [y,m,d]=iso.split("-").map(Number);
+return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"long",day:"numeric",month:"long"}).format(new Date(Date.UTC(y,m-1,d,12)));
+}
+function buildReservationCalendar(){
+const today=tehranDateISO(new Date()),container=document.getElementById("reservationDays");
+if(!selectedReservationDate||selectedReservationDate<today)selectedReservationDate=today;
+let html="";
+for(let i=0;i<14;i++){
+const date=addDaysISO(today,i),[y,m,d]=date.split("-").map(Number),dateObject=new Date(Date.UTC(y,m-1,d,12));
+const weekday=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",weekday:"short"}).format(dateObject);
+const day=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",day:"numeric"}).format(dateObject);
+const month=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",month:"long"}).format(dateObject);
+html+=`<button type="button" class="reservation-day ${date===selectedReservationDate?"active":""}" onclick="selectReservationDate('${date}')"><span class="day-name">${i===0?"امروز":weekday}</span><span class="day-number">${day}</span><span class="day-month">${month}</span></button>`;
+}
+container.innerHTML=html;
+}
+function selectReservationDate(date){selectedReservationDate=date;buildReservationCalendar();}
+function buildReservationTimes(){
+const select=document.getElementById("reservationTime");
+let html='<option value="">انتخاب ساعت</option>';
+for(let minutes=600;minutes<=1350;minutes+=30){
+const hour=Math.floor(minutes/60),minute=minutes%60;
+const value=`${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}:00`;
+const label=`${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+html+=`<option value="${value}">${label}</option>`;
+}
+select.innerHTML=html;
+}
+function buildReservationGuests(){
+const select=document.getElementById("reservationGuests");
+select.innerHTML='<option value="">تعداد نفرات</option>'+Array.from({length:30},(_,i)=>`<option value="${i+1}">${i+1} نفر</option>`).join("");
+}
+function openReservationSheet(){
+selectedReservationDate=tehranDateISO(new Date());
+buildReservationCalendar();buildReservationTimes();buildReservationGuests();
+document.getElementById("reservationMessage").textContent="";
+document.getElementById("reservationOverlay").classList.add("show");
+document.body.classList.add("sheet-open");
+}
+function closeReservationSheet(event){
+if(event&&event.target!==document.getElementById("reservationOverlay"))return;
+document.getElementById("reservationOverlay").classList.remove("show");
+document.body.classList.remove("sheet-open");
+}
+document.getElementById("reservationForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const send=document.getElementById("reservationSend"),message=document.getElementById("reservationMessage");
+const name=document.getElementById("reservationName").value.trim();
+const phone=document.getElementById("reservationPhone").value.trim();
+const time=document.getElementById("reservationTime").value;
+const guests=Number(document.getElementById("reservationGuests").value);
+const note=document.getElementById("reservationNote").value.trim();
+const normalizedPhone=phone.replace(/[\s()-]/g,"");
+if(!selectedReservationDate||!time||!name||!phone||!guests){message.textContent="لطفاً همه اطلاعات ضروری را تکمیل کنید.";return;}
+if(!/^(09\d{9}|\+989\d{9})$/.test(normalizedPhone)){message.textContent="شماره موبایل معتبر ایران وارد کنید.";return;}
+if(guests<1||guests>30){message.textContent="تعداد نفرات باید بین ۱ تا ۳۰ باشد.";return;}
+if(selectedReservationDate<tehranDateISO(new Date())){message.textContent="تاریخ انتخاب‌شده معتبر نیست.";return;}
+send.disabled=true;send.textContent="در حال ثبت درخواست...";message.textContent="";
+try{
+const {error}=await db.from("reservations").insert({
+customer_name:name,phone:phone,reservation_date:selectedReservationDate,
+reservation_time:time,party_size:guests,note:note,status:"pending"
+});
+if(error)throw error;
+document.getElementById("reservationForm").reset();
+message.textContent="درخواستتان ثبت شد؛ کافه برای تأیید با شما تماس می‌گیرد.";
+send.textContent="ثبت شد";
+setTimeout(()=>{closeReservationSheet();send.disabled=false;send.textContent="درخواست رزرو";message.textContent="";},2500);
+}catch(error){
+console.error(error);
+message.textContent="ثبت نشد. لطفاً دوباره تلاش کنید.";
+send.disabled=false;send.textContent="درخواست رزرو";
+}
+});
+
+/* ADMIN NAVIGATION */
+function switchAdminView(view){
+document.querySelectorAll(".admin-view").forEach(el=>el.classList.remove("active"));
+document.getElementById("view-"+view)?.classList.add("active");
+document.querySelectorAll(".nav-btn[data-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.view===view));
+if(view==="products")renderAdmin();
+if(view==="dashboard")updateDashboard();
+if(view==="reviews")loadReviews();
+if(view==="reservations")loadReservations();
+document.querySelector(".admin-main")?.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function openAdmin(){document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden";updateAdminState();}
+function closeAdmin(){document.getElementById("modal").classList.remove("show");document.body.style.overflow="";}
+async function updateAdminState(){
+const {data,error}=await db.auth.getSession();if(error)console.error(error);
+currentUser=data.session?.user||null;showAdminState();
+}
+function showAdminState(){
+const loggedIn=!!currentUser;
+document.getElementById("loginScreen").style.display=loggedIn?"none":"grid";
+document.getElementById("adminWorkspace").style.display=loggedIn?"block":"none";
+document.getElementById("adminUser").style.display=loggedIn?"flex":"none";
+if(loggedIn){document.getElementById("adminEmailLabel").textContent=currentUser.email||"مدیر";updateDashboard();renderAdmin();}
+}
+async function loginAdmin(){
+const email=document.getElementById("adminEmailInput").value.trim(),password=document.getElementById("adminPassword").value,statusEl=document.getElementById("loginStatus");
+if(!email||!password){statusEl.textContent="ایمیل و رمز عبور را وارد کن.";return;}
+statusEl.textContent="در حال بررسی اطلاعات...";
+const {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){statusEl.textContent="ورود ناموفق: "+error.message;return;}
+currentUser=data.user;statusEl.textContent="";showAdminState();
+}
+async function logoutAdmin(){
+const {error}=await db.auth.signOut();
+if(error){alert(error.message);return;}
+currentUser=null;reviews=[];reservations=[];showAdminState();
+}
+
+/* DASHBOARD */
+function updateDashboard(){
+const total=products.length,categoryCount=categories().length,discounts=products.filter(p=>getSalePrice(p)!==null).length;
+document.getElementById("statTotal").textContent=money(total);
+document.getElementById("statCategories").textContent=money(categoryCount);
+document.getElementById("statDiscounts").textContent=money(discounts);
+const recent=[...products].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,5);
+document.getElementById("recentProducts").innerHTML=recent.length?recent.map(p=>`<div class="recent-item"><div>${esc(p.name)}<small>${esc(p.category||"بدون دسته‌بندی")}</small></div><span class="recent-price">${money(getSalePrice(p)??p.price)} تومان</span></div>`).join(""):'<div class="empty-admin">هنوز محصولی ثبت نشده است.</div>';
+}
+function setStatus(message){
+["adminStatus","productsStatus","editorStatus"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=message||"";});
+}
+
+/* DISCOUNT */
+function toggleDiscountFields(){
+const enabled=document.getElementById("pDiscountEnabled").checked;
+document.getElementById("discountFields").style.display=enabled?"block":"none";
+if(!enabled){document.getElementById("pSalePrice").value="";document.getElementById("discountPreview").textContent="";}
+else previewDiscount();
+}
+function previewDiscount(){
+const original=Number(document.getElementById("pPrice").value),sale=Number(document.getElementById("pSalePrice").value),preview=document.getElementById("discountPreview");
+if(!original||document.getElementById("pSalePrice").value===""||sale<0||sale>=original){preview.textContent="قیمت تخفیف باید از قیمت اصلی کمتر باشد.";return;}
+const percent=Math.round((1-sale/original)*100);
+preview.textContent=`میزان تخفیف: ${percent}٪ | مقدار تخفیف: ${money(original-sale)} تومان`;
+}
+
+/* PRODUCT EDITOR */
+function newProduct(){resetForm();document.getElementById("editorTitle").textContent="افزودن محصول جدید";switchAdminView("editor");}
+function resetForm(){
+["editId","pName","pPrice","pDesc","pImage","pSalePrice"].forEach(id=>document.getElementById(id).value="");
+document.getElementById("pFile").value="";
+document.getElementById("pOrder").value=100;
+document.getElementById("pDiscountEnabled").checked=false;
+document.getElementById("discountFields").style.display="none";
+document.getElementById("discountPreview").textContent="";
+document.getElementById("editorTitle").textContent="افزودن محصول جدید";
+updateCategorySelects();document.getElementById("pCategory").value="";setStatus("");
+}
+async function uploadSelectedImage(){
+const file=document.getElementById("pFile").files[0];
+if(!file)return document.getElementById("pImage").value.trim();
+if(file.size>5*1024*1024)throw new Error("عکس باید کمتر از ۵ مگابایت باشد.");
+if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("فرمت عکس باید JPG، PNG یا WEBP باشد.");
+const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=Date.now()+"-"+safe;
+const {error}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
+if(error)throw error;
+return db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+}
+async function saveProduct(){
+if(!currentUser){alert("ابتدا وارد حساب مدیر شوید.");return;}
+const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value);
+let cat=document.getElementById("pCategory").value;
+const sortOrder=Number(document.getElementById("pOrder").value);
+const discountEnabled=document.getElementById("pDiscountEnabled").checked;
+const saleInput=document.getElementById("pSalePrice").value.trim(),salePrice=saleInput===""?null:Number(saleInput);
+if(cat==="__new_category__")cat=(prompt("نام دسته‌بندی جدید را وارد کن:")||"").trim();
+if(!name||!cat||!Number.isFinite(price)||price<0){alert("نام، دسته‌بندی و قیمت معتبر وارد کن.");return;}
+if(!Number.isInteger(sortOrder)||sortOrder<1){alert("اولویت باید عدد صحیح بزرگ‌تر از صفر باشد.");return;}
+if(discountEnabled&&(saleInput===""||!Number.isFinite(salePrice)||salePrice<0||salePrice>=price)){alert("قیمت تخفیف باید وارد شود و از قیمت اصلی کمتر باشد.");return;}
+const saveButton=document.getElementById("saveButton");
+saveButton.disabled=true;saveButton.textContent="در حال ذخیره...";setStatus("در حال ذخیره اطلاعات محصول...");
+try{
+const image_url=await uploadSelectedImage();
+const row={name,category:cat,price,sale_price:discountEnabled?salePrice:null,description:document.getElementById("pDesc").value.trim(),image_url,is_available:true,sort_order:sortOrder};
+const id=document.getElementById("editId").value;
+const result=id?await db.from("products").update(row).eq("id",id):await db.from("products").insert(row);
+if(result.error)throw result.error;
+resetForm();await loadProducts();setStatus("محصول با موفقیت ذخیره شد.");switchAdminView("products");
+}catch(e){console.error(e);alert("خطا در ذخیره: "+e.message);setStatus("ذخیره انجام نشد: "+e.message);}
+finally{saveButton.disabled=false;saveButton.textContent="ذخیره محصول";}
+}
+function editProduct(id){
+const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+updateCategorySelects();switchAdminView("editor");
+document.getElementById("editorTitle").textContent="ویرایش محصول";
+document.getElementById("editId").value=p.id;
+document.getElementById("pName").value=p.name||"";
+document.getElementById("pCategory").value=p.category||"";
+document.getElementById("pPrice").value=p.price;
+document.getElementById("pDesc").value=p.description||"";
+document.getElementById("pImage").value=p.image_url||"";
+document.getElementById("pOrder").value=p.sort_order??100;
+const sale=getSalePrice(p);
+document.getElementById("pDiscountEnabled").checked=sale!==null;
+document.getElementById("pSalePrice").value=sale!==null?sale:"";
+toggleDiscountFields();if(sale!==null)previewDiscount();
+}
+async function deleteProduct(id){
+if(!currentUser||!confirm("این محصول حذف شود؟"))return;
+setStatus("در حال حذف محصول...");
+const {error}=await db.from("products").delete().eq("id",id);
+if(error){alert("خطا در حذف: "+error.message);setStatus("حذف انجام نشد.");return;}
+if(String(document.getElementById("editId").value)===String(id))resetForm();
+await loadProducts();setStatus("محصول حذف شد.");
+}
+
+/* ADMIN PRODUCT LIST */
+function renderAdmin(){
+const el=document.getElementById("adminList");if(!el||!currentUser)return;
+const query=normalizeText(document.getElementById("adminSearch")?.value||"");
+const selectedCategory=document.getElementById("adminCategoryFilter")?.value||"";
+updateCategorySelects();
+const filtered=[...products].filter(p=>{
+const matchesSearch=normalizeText(p.name).includes(query)||normalizeText(p.category).includes(query);
+return matchesSearch&&(!selectedCategory||p.category===selectedCategory);
+});
+document.getElementById("searchResultCount").textContent=`${money(filtered.length)} از ${money(products.length)} محصول`;
+if(!filtered.length){el.innerHTML='<div class="empty-admin">محصولی پیدا نشد.</div>';return;}
+const grouped={};
+filtered.forEach(p=>{const category=String(p.category||"بدون دسته‌بندی").trim();if(!grouped[category])grouped[category]=[];grouped[category].push(p);});
+const allCats=categories(),orderedCategories=[...allCats.filter(c=>grouped[c]),...Object.keys(grouped).filter(c=>!allCats.includes(c))];
+el.innerHTML=orderedCategories.map(category=>{
+const list=grouped[category].sort((a,b)=>Number(a.sort_order??100)-Number(b.sort_order??100)||new Date(a.created_at||0)-new Date(b.created_at||0));
+return `<section class="admin-category-group"><div class="admin-category-heading"><div class="admin-category-name">${esc(category)}</div><span class="admin-category-count">${money(list.length)} محصول</span></div>
+${list.map(p=>`<div class="admin-product">
+${p.image_url?`<img class="admin-product-img" src="${esc(p.image_url)}" alt="" onerror="this.outerHTML='<div class=&quot;admin-product-placeholder&quot;>☕</div>'">`:`<div class="admin-product-placeholder">☕</div>`}
+<div class="admin-product-info"><div class="admin-product-name">${esc(p.name)}</div><div class="admin-product-meta"><span>اولویت: ${Number(p.sort_order??100)}</span>${getSalePrice(p)!==null?'<span>تخفیف‌دار</span>':""}</div><div class="admin-product-price">${money(getSalePrice(p)??p.price)} تومان</div></div>
+<div class="product-actions"><button class="icon-btn" title="ویرایش" onclick="editProduct('${esc(p.id)}')">✎</button><button class="icon-btn delete" title="حذف" onclick="deleteProduct('${esc(p.id)}')">×</button></div>
+</div>`).join("")}</section>`;
+}).join("");
+}
+
+/* ADMIN REVIEW MANAGEMENT */
+async function loadReviews(){
+const list=document.getElementById("reviewsList");if(!currentUser||!list)return;
+list.innerHTML='<div class="empty-admin">در حال دریافت نظرات...</div>';
+document.getElementById("reviewsStatus").textContent="";
+try{
+const {data,error}=await db.from("customer_reviews").select("*").order("created_at",{ascending:false});
+if(error)throw error;reviews=data||[];renderReviews();
+}catch(error){console.error(error);list.innerHTML='<div class="empty-admin">دریافت نظرات ناموفق بود. دسترسی دیتابیس را بررسی کن.</div>';document.getElementById("reviewsStatus").textContent=error.message;}
+}
+function renderReviews(){
+const list=document.getElementById("reviewsList");if(!list||!currentUser)return;
+const filter=document.getElementById("reviewStatusFilter").value,filtered=reviews.filter(r=>filter==="all"||r.status===filter);
+document.getElementById("reviewCount").textContent=`${money(filtered.length)} نظر`;
+if(!filtered.length){list.innerHTML='<div class="empty-admin">نظری در این بخش وجود ندارد.</div>';return;}
+list.innerHTML=filtered.map(r=>{
+const date=r.created_at?new Date(r.created_at).toLocaleString("fa-IR"):"";
+const statusText={pending:"در انتظار بررسی",approved:"تأییدشده",rejected:"ردشده"}[r.status]||r.status;
+return `<article class="review-admin-card"><div class="review-admin-top"><div><div class="review-admin-name">${esc(r.customer_name||"مشتری ناشناس")}</div><div class="review-admin-date">${esc(date)}</div></div><span class="review-status ${esc(r.status)}">${statusText}</span></div>
+<div class="review-admin-ratings"><span>کیفیت سفارش: ${money(r.quality_rating||0)} از ۵</span><span>برخورد کارکنان: ${money(r.staff_rating||0)} از ۵</span><span>امتیاز کلی: ${money(r.rating||0)} از ۵</span></div>
+<div class="review-admin-text">${esc(r.review_text||"بدون توضیحات")}</div><div class="review-admin-actions">
+${r.status!=="approved"?`<button class="app-btn primary" onclick="changeReviewStatus(${Number(r.id)},'approved')">تأیید نظر</button>`:""}
+${r.status!=="rejected"?`<button class="app-btn secondary" onclick="changeReviewStatus(${Number(r.id)},'rejected')">رد نظر</button>`:""}
+<button class="app-btn danger" onclick="deleteReview(${Number(r.id)})">حذف نظر</button></div></article>`;
+}).join("");
+}
+async function changeReviewStatus(id,status){
+if(!currentUser)return;
+const label=status==="approved"?"تأیید":"رد";
+if(!confirm(`از ${label} این نظر مطمئنی؟`))return;
+const {error}=await db.from("customer_reviews").update({status}).eq("id",id);
+if(error){alert("تغییر وضعیت انجام نشد: "+error.message);return;}
+await loadReviews();
+}
+async function deleteReview(id){
+if(!currentUser||!confirm("این نظر برای همیشه حذف شود؟"))return;
+const {error}=await db.from("customer_reviews").delete().eq("id",id);
+if(error){alert("حذف نظر انجام نشد: "+error.message);return;}
+await loadReviews();
+}
+
+/* ADMIN RESERVATION MANAGEMENT */
+async function loadReservations(){
+const list=document.getElementById("reservationsList");if(!currentUser||!list)return;
+list.innerHTML='<div class="empty-admin">در حال دریافت رزروها...</div>';
+document.getElementById("reservationsStatus").textContent="";
+try{
+const {data,error}=await db.from("reservations").select("*").order("reservation_date",{ascending:true}).order("reservation_time",{ascending:true});
+if(error)throw error;
+reservations=data||[];renderReservations();
+}catch(error){
+console.error(error);
+list.innerHTML='<div class="empty-admin">دریافت رزروها ناموفق بود. دسترسی دیتابیس را بررسی کن.</div>';
+document.getElementById("reservationsStatus").textContent=error.message;
+}
+}
+function renderReservations(){
+const list=document.getElementById("reservationsList");if(!list||!currentUser)return;
+const filter=document.getElementById("reservationStatusFilter").value;
+const filtered=reservations.filter(r=>filter==="all"||r.status===filter);
+document.getElementById("reservationCount").textContent=`${money(filtered.length)} رزرو`;
+if(!filtered.length){list.innerHTML='<div class="empty-admin">رزروی در این بخش وجود ندارد.</div>';return;}
+const labels={pending:"در انتظار تأیید",confirmed:"تأییدشده",rejected:"ردشده",cancelled:"لغوشده"};
+list.innerHTML=filtered.map(r=>{
+const date=formatReservationDate(r.reservation_date),time=String(r.reservation_time||"").slice(0,5);
+return `<article class="review-admin-card">
+<div class="review-admin-top"><div><div class="review-admin-name">${esc(r.customer_name)}</div><div class="review-admin-date">${esc(date)} | ساعت ${esc(time)}</div></div><span class="review-status ${esc(r.status)}">${labels[r.status]||esc(r.status)}</span></div>
+<div class="review-admin-ratings"><span>شماره تماس: ${esc(r.phone)}</span><span>تعداد نفرات: ${money(r.party_size)}</span></div>
+${r.note?`<div class="review-admin-text">${esc(r.note)}</div>`:""}
+<div class="review-admin-actions">
+${r.status!=="confirmed"?`<button class="app-btn primary" onclick="changeReservationStatus(${Number(r.id)},'confirmed')">تأیید رزرو</button>`:""}
+${r.status!=="rejected"?`<button class="app-btn secondary" onclick="changeReservationStatus(${Number(r.id)},'rejected')">رد رزرو</button>`:""}
+${r.status!=="cancelled"?`<button class="app-btn secondary" onclick="changeReservationStatus(${Number(r.id)},'cancelled')">لغو رزرو</button>`:""}
+<button class="app-btn danger" onclick="deleteReservation(${Number(r.id)})">حذف</button>
+</div></article>`;
+}).join("");
+}
+async function changeReservationStatus(id,status){
+if(!currentUser)return;
+const labels={confirmed:"تأیید",rejected:"رد",cancelled:"لغو"};
+if(!confirm(`از ${labels[status]} این رزرو مطمئنی؟`))return;
+const {error}=await db.from("reservations").update({status}).eq("id",id);
+if(error){alert("تغییر وضعیت انجام نشد: "+error.message);return;}
+await loadReservations();
+}
+async function deleteReservation(id){
+if(!currentUser||!confirm("این رزرو برای همیشه حذف شود؟"))return;
+const {error}=await db.from("reservations").delete().eq("id",id);
+if(error){alert("حذف رزرو انجام نشد: "+error.message);return;}
+await loadReservations();
+}
+
+/* AUTH EVENTS */
+db.auth.onAuthStateChange((_event,session)=>{
+currentUser=session?.user||null;
+showAdminState();
+});
+
+loadProducts();
+</script>
+</body>
+</html>
