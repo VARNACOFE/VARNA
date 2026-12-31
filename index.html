@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
+:root{
     --g:#123c2e;
     --g2:#1b4c39;
     --g3:#0b291f;
@@ -20,15 +20,16 @@
     --cream:#f6f1df;
     --muted:#e1d8b9;
     --gold:#c8a94b;
+    --danger:#e36b65;
 }
 
-* {box-sizing:border-box}
+*{box-sizing:border-box}
 
-html {
+html{
     scroll-behavior:smooth;
 }
 
-body {
+body{
     margin:0;
     background:var(--g);
     color:var(--cream);
@@ -36,11 +37,11 @@ body {
     -webkit-font-smoothing:antialiased;
 }
 
-button,input,select {
-    font-family:'Vazirmatn',Tahoma,sans-serif;
+button,input,select{
+    font-family:inherit;
 }
 
-header {
+header{
     background:
         radial-gradient(ellipse at top,#286044 0%,transparent 65%),
         linear-gradient(145deg,#091f18,#123c2e 65%,#1b4c39);
@@ -51,7 +52,7 @@ header {
     overflow:hidden;
 }
 
-header:after {
+header:after{
     content:"";
     position:absolute;
     bottom:0;
@@ -61,7 +62,7 @@ header:after {
     background:linear-gradient(90deg,transparent,var(--y),transparent);
 }
 
-.brand-logo {
+.brand-logo{
     width:125px;
     height:125px;
     object-fit:contain;
@@ -70,41 +71,41 @@ header:after {
     filter:drop-shadow(0 5px 15px #0005);
 }
 
-.tag {
+.tag{
     color:#f6e6a3;
     font:italic 14px Georgia,serif;
     margin-top:7px;
     letter-spacing:1px;
 }
 
-.kicker {
+.kicker{
     font-size:11px;
     color:#d8c68a;
     margin-top:18px;
     letter-spacing:1px;
 }
 
-main {
+main{
     max-width:950px;
     margin:auto;
     padding:25px 15px 70px;
 }
 
-.top {
+.top{
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:10px;
 }
 
-h1 {
+h1{
     font-size:20px;
     font-weight:800;
     color:var(--cream);
     margin:0;
 }
 
-.admin {
+.admin{
     border:1px solid var(--y);
     background:#f2ce5210;
     color:var(--y);
@@ -115,12 +116,12 @@ h1 {
     transition:.2s;
 }
 
-.admin:hover {
+.admin:hover{
     background:var(--y);
     color:var(--g);
 }
 
-.categories {
+.categories{
     display:flex;
     gap:9px;
     overflow-x:auto;
@@ -133,9 +134,9 @@ h1 {
     background:var(--g);
 }
 
-.categories::-webkit-scrollbar {display:none}
+.categories::-webkit-scrollbar{display:none}
 
-.categories button {
+.categories button{
     white-space:nowrap;
     flex-shrink:0;
     border:1px solid #d9b94466;
@@ -149,7 +150,7 @@ h1 {
     transition:.22s;
 }
 
-.categories button.active {
+.categories button.active{
     background:var(--y);
     color:var(--g);
     border-color:var(--y);
@@ -157,7 +158,7 @@ h1 {
     box-shadow:0 4px 14px #f2ce5230;
 }
 
-.heading {
+.heading{
     font-size:14px;
     font-weight:700;
     color:var(--y);
@@ -167,89 +168,130 @@ h1 {
     gap:10px;
 }
 
-.heading:after {
+.heading:after{
     content:"";
     height:1px;
     flex:1;
     background:linear-gradient(90deg,transparent,#f2ce5266);
 }
 
-.items {
-    display:block;
-}
+.items{display:block}
 
-.menu-category {
+.menu-category{
     scroll-margin-top:85px;
     margin-bottom:35px;
 }
 
-.category-items {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:13px;
+.category-items{
+    display:flex;
+    flex-direction:column;
+    gap:0;
 }
 
-.item {
-    background:linear-gradient(145deg,#20533e,#153b2d);
-    border:1px solid #eac64c40;
-    border-radius:17px;
-    overflow:hidden;
-    transition:transform .2s,border-color .2s,box-shadow .2s;
-    box-shadow:0 5px 15px #061a1240;
+.item{
+    border-bottom:1px solid #f2ce5225;
+    padding:13px 0;
+    cursor:pointer;
+    transition:background .2s;
 }
 
-.item:active {transform:scale(.985)}
+.item:active{
+    background:#ffffff08;
+}
 
-.photo {
-    height:135px;
-    background:linear-gradient(145deg,#28563f,#173b2c);
+.m-tap-row{
     display:flex;
     align-items:center;
-    justify-content:center;
-    color:#e8d78d;
-    font-size:11px;
-    overflow:hidden;
-    position:relative;
+    gap:12px;
+    text-decoration:none;
+    color:inherit;
+    min-width:0;
 }
 
-.photo img {
-    display:block;
-    width:100%;
-    height:100%;
+.m-thumb{
+    width:76px;
+    height:76px;
+    flex-shrink:0;
+    border-radius:12px;
     object-fit:cover;
-    transition:transform .35s;
+    background:#ffffff0b;
 }
 
-.item:hover .photo img {transform:scale(1.04)}
+.m-info{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
 
-.info {padding:13px}
+.m-title-line{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    min-width:0;
+}
 
-.info h3 {
-    font-size:13px;
-    font-weight:800;
-    margin:0 0 8px;
-    color:var(--cream);
+.m-name{
+    font-size:14px;
+    font-weight:700;
     line-height:1.9;
+    color:var(--cream);
+    min-width:0;
 }
 
-.desc {
-    font-size:10px;
-    color:#d7d2bd;
-    line-height:2;
-    min-height:12px;
-}
-
-.price {
+.m-price{
+    flex-shrink:0;
+    display:flex;
+    align-items:baseline;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:4px;
+    font-size:12px;
     font-weight:800;
+}
+
+.m-old-price{
+    font-size:10px;
+    color:#c8c0aa;
+    text-decoration:line-through;
+    font-weight:500;
+}
+
+.m-amount{
     color:var(--y);
     font-size:13px;
-    margin-top:11px;
-    padding-top:9px;
-    border-top:1px solid #f2ce5220;
+    font-weight:800;
 }
 
-.empty {
-    grid-column:1/-1;
+.m-unit{
+    color:#d7cfae;
+    font-size:10px;
+    font-weight:500;
+}
+
+.m-desc{
+    font-size:10px;
+    color:#d7d2bd;
+    line-height:1.9;
+    overflow-wrap:anywhere;
+}
+
+.m-discount{
+    display:inline-flex;
+    align-self:flex-start;
+    width:max-content;
+    border-radius:30px;
+    padding:2px 9px;
+    font-size:10px;
+    color:#ff9b95;
+    background:#e36b6517;
+    border:1px solid #e36b654d;
+    margin-top:2px;
+}
+
+.empty{
     border:1px dashed #eac64c88;
     border-radius:15px;
     padding:30px 15px;
@@ -259,7 +301,7 @@ h1 {
     background:#ffffff08;
 }
 
-footer {
+footer{
     text-align:center;
     color:#d6c47e;
     font-size:10px;
@@ -267,20 +309,108 @@ footer {
     letter-spacing:1px;
 }
 
-.modal {
+/* جزئیات محصول */
+
+.product-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:#0009;
+    align-items:flex-end;
+    justify-content:center;
+    backdrop-filter:blur(3px);
+}
+
+.product-overlay.show{
+    display:flex;
+}
+
+.product-sheet{
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#173b2e;
+    border:1px solid #f2ce5240;
+    border-radius:22px 22px 0 0;
+    padding:18px 18px 30px;
+    position:relative;
+    animation:sheetUp .28s ease;
+    box-shadow:0 -10px 50px #0005;
+}
+
+@keyframes sheetUp{
+    from{transform:translateY(100%)}
+    to{transform:translateY(0)}
+}
+
+.product-close{
+    position:absolute;
+    top:12px;
+    left:12px;
+    z-index:2;
+    width:34px;
+    height:34px;
+    border:0;
+    border-radius:50%;
+    background:#0009;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.product-large-image{
+    width:100%;
+    max-height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    display:block;
+    margin-bottom:17px;
+}
+
+.product-detail-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.product-detail-name{
+    font-size:17px;
+    font-weight:800;
+    color:var(--cream);
+    margin:0;
+}
+
+.product-detail-desc{
+    color:#d7d2bd;
+    font-size:12px;
+    line-height:2.2;
+    margin-top:12px;
+}
+
+.product-detail-discount{
+    margin-top:10px;
+}
+
+/* پنل مدیریت */
+
+.modal{
     display:none;
     position:fixed;
     inset:0;
     background:#06140fd9;
-    z-index:5;
+    z-index:30;
     padding:12px;
     overflow:auto;
     backdrop-filter:blur(5px);
 }
 
-.modal.show {display:block}
+.modal.show{display:block}
 
-.panel {
+.panel{
     max-width:550px;
     margin:20px auto;
     background:var(--cream);
@@ -290,19 +420,19 @@ footer {
     box-shadow:0 15px 60px #0005;
 }
 
-.panel-head {
+.panel-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
 }
 
-.panel h2 {
+.panel h2{
     font-size:17px;
     margin:0;
     font-weight:800;
 }
 
-.close {
+.close{
     border:0;
     background:#e5dec8;
     color:#173b2e;
@@ -313,7 +443,7 @@ footer {
     cursor:pointer;
 }
 
-.note {
+.note{
     background:#eee5c9;
     border-radius:10px;
     padding:12px;
@@ -323,15 +453,15 @@ footer {
     color:#5b543d;
 }
 
-.field {
+.field{
     display:grid;
     gap:7px;
     margin:11px 0;
 }
 
-label {font-size:11px}
+label{font-size:11px}
 
-input,select {
+input,select{
     width:100%;
     padding:11px;
     border:1px solid #d7ceb1;
@@ -342,18 +472,23 @@ input,select {
     outline:none;
 }
 
-input:focus,select:focus {
+input:focus,select:focus{
     border-color:#a88b39;
     box-shadow:0 0 0 3px #c8a94b20;
 }
 
-.actions {
+input[type=checkbox]{
+    width:auto;
+    accent-color:#173b2e;
+}
+
+.actions{
     display:flex;
     gap:8px;
     margin-top:13px;
 }
 
-.primary,.secondary,.danger {
+.primary,.secondary,.danger{
     border:0;
     border-radius:9px;
     padding:11px 13px;
@@ -361,29 +496,29 @@ input:focus,select:focus {
     cursor:pointer;
 }
 
-.primary {
+.primary{
     background:#173b2e;
     color:#f2ce52;
     flex:1;
 }
 
-.secondary {
+.secondary{
     background:#e5dec8;
     color:#173b2e;
 }
 
-.danger {
+.danger{
     background:#f2d8ce;
     color:#8b3325;
 }
 
-.admin-list {
+.admin-list{
     border-top:1px solid #ddd2b4;
     margin-top:17px;
     padding-top:12px;
 }
 
-.admin-row {
+.admin-row{
     display:flex;
     align-items:center;
     gap:6px;
@@ -392,62 +527,74 @@ input:focus,select:focus {
     font-size:10px;
 }
 
-.admin-row span {flex:1}
+.admin-row span{flex:1;min-width:0}
 
-.tiny {
+.tiny{
     font-size:10px;
     padding:7px 9px;
+    flex-shrink:0;
 }
 
-.field input[type=file] {padding:8px}
+.field input[type=file]{padding:8px}
 
-.status {
+.status{
     font-size:11px;
     margin:10px 0;
     color:#6b5b32;
 }
 
-.login-box {
+.login-box{
     border:1px solid #d7ceb1;
     border-radius:10px;
     padding:13px;
     margin:12px 0;
 }
 
-.admin-tools {
+.admin-tools{
     display:flex;
     gap:8px;
     flex-wrap:wrap;
     margin:10px 0;
 }
 
-@media(min-width:620px) {
-    .category-items {
-        grid-template-columns:repeat(3,minmax(0,1fr));
-        gap:17px;
+.discount-box{
+    background:#eee5c9;
+    border:1px solid #dfd1a7;
+    border-radius:12px;
+    padding:12px;
+    margin:12px 0;
+}
+
+.discount-box .field{
+    margin:8px 0;
+}
+
+.discount-preview{
+    font-size:11px;
+    color:#8b3325;
+    line-height:2;
+    min-height:20px;
+}
+
+@media(max-width:420px){
+    .m-thumb{
+        width:68px;
+        height:68px;
     }
 
-    .brand-logo {
+    .m-name{font-size:13px}
+    .m-amount{font-size:12px}
+    .m-price{font-size:11px}
+    .m-title-line{gap:6px}
+}
+
+@media(min-width:620px){
+    .brand-logo{
         width:145px;
         height:145px;
     }
 
-    main {padding-top:30px}
-}
-
-@media(max-width:380px) {
-    .category-items {gap:9px}
-    .info {padding:10px}
-    .info h3 {font-size:12px}
-
-    .photo {
-        height:115px;
-    }
-
-    .brand-logo {
-        width:105px;
-        height:105px;
-    }
+    main{padding-top:30px}
 }
 </style>
 
@@ -477,6 +624,15 @@ input:focus,select:focus {
     <footer>VARNA · لحظه‌های خوش‌طعم</footer>
 </main>
 
+<!-- جزئیات محصول -->
+<div class="product-overlay" id="productOverlay" onclick="closeProduct(event)">
+    <div class="product-sheet" id="productSheet">
+        <button class="product-close" onclick="closeProduct()">×</button>
+        <div id="productDetailContent"></div>
+    </div>
+</div>
+
+<!-- پنل مدیریت -->
 <div class="modal" id="modal">
     <div class="panel">
 
@@ -489,7 +645,8 @@ input:focus,select:focus {
             برای مدیریت، با ایمیل و رمز مدیر وارد شو.
             مشتری‌ها فقط منو را می‌بینند.
             اطلاعات محصولات در دیتابیس آنلاین ذخیره می‌شود.
-            برای مرتب‌سازی محصولات، عدد اولویت را تغییر بده؛ عدد کمتر بالاتر نمایش داده می‌شود.
+            عدد اولویت کمتر یعنی نمایش بالاتر.
+            برای تخفیف، قیمت اصلی و قیمت جدید را وارد کن.
         </div>
 
         <div id="loginBox" class="login-box">
@@ -527,8 +684,25 @@ input:focus,select:focus {
             </div>
 
             <div class="field">
-                <label>قیمت (تومان)</label>
-                <input id="pPrice" type="number" min="0">
+                <label>قیمت اصلی (تومان)</label>
+                <input id="pPrice" type="number" min="0" placeholder="مثلاً 480000">
+            </div>
+
+            <div class="discount-box">
+                <div class="field">
+                    <label>
+                        <input id="pDiscountEnabled" type="checkbox" onchange="toggleDiscountFields()">
+                        فعال‌کردن تخفیف برای این محصول
+                    </label>
+                </div>
+
+                <div id="discountFields" style="display:none">
+                    <div class="field">
+                        <label>قیمت بعد از تخفیف (تومان)</label>
+                        <input id="pSalePrice" type="number" min="0" placeholder="مثلاً 384000" oninput="previewDiscount()">
+                    </div>
+                    <div id="discountPreview" class="discount-preview"></div>
+                </div>
             </div>
 
             <div class="field">
@@ -540,7 +714,7 @@ input:focus,select:focus {
                 <label>اولویت نمایش</label>
                 <input id="pOrder" type="number" min="1" step="1" value="100">
                 <small style="font-size:10px;color:#6b5b32">
-                    عدد کمتر = نمایش بالاتر. مثلاً ۱ برای اولین محصول و ۱۰۰ برای محصولات پایین‌تر.
+                    عدد کمتر = نمایش بالاتر.
                 </small>
             </div>
 
@@ -556,7 +730,7 @@ input:focus,select:focus {
 
             <div class="field">
                 <label>
-                    <input id="pAvailable" type="checkbox" checked style="width:auto">
+                    <input id="pAvailable" type="checkbox" checked>
                     محصول موجود است
                 </label>
             </div>
@@ -594,24 +768,76 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
     "'":"&#39;"
 }[c]));
 
-const money = n => Number(n || 0).toLocaleString("fa-IR") + " تومان";
+const money = n => Number(n || 0).toLocaleString("fa-IR");
 
-function status(t) {
+function getSalePrice(p){
+    const sale = Number(p.sale_price);
+    const original = Number(p.price);
+
+    if(
+        p.sale_price !== null &&
+        p.sale_price !== undefined &&
+        p.sale_price !== "" &&
+        Number.isFinite(sale) &&
+        sale >= 0 &&
+        sale < original
+    ){
+        return sale;
+    }
+
+    return null;
+}
+
+function getDiscountPercent(p){
+    const sale = getSalePrice(p);
+    const original = Number(p.price);
+
+    if(sale === null || original <= 0) return 0;
+
+    return Math.round((1 - sale / original) * 100);
+}
+
+function priceHTML(p,large=false){
+    const sale = getSalePrice(p);
+
+    if(sale !== null){
+        return `
+            <span class="m-old-price">${money(p.price)}</span>
+            <span class="m-amount" ${large ? 'style="font-size:18px"' : ''}>${money(sale)}</span>
+            <span class="m-unit">تومان</span>
+        `;
+    }
+
+    return `
+        <span class="m-amount" ${large ? 'style="font-size:18px"' : ''}>${money(p.price)}</span>
+        <span class="m-unit">تومان</span>
+    `;
+}
+
+function discountBadge(p){
+    const percent = getDiscountPercent(p);
+
+    if(!percent) return "";
+
+    return `<span class="m-discount">${percent}٪ تخفیف</span>`;
+}
+
+function status(t){
     document.getElementById('adminStatus').textContent = t || '';
 }
 
-function render() {
+function render(){
     const cats = categories();
 
     document.getElementById("categories").innerHTML =
-        cats.map((c, i) =>
+        cats.map((c,i) =>
             `<button data-index="${i}" class="${c === active ? 'active' : ''}">${esc(c)}</button>`
         ).join("");
 
     document.getElementById("sectionTitle").textContent = "منوی محصولات";
 
     document.getElementById("items").innerHTML =
-        cats.map((c, i) => {
+        cats.map((c,i) => {
             const list = products
                 .filter(p => p.category === c)
                 .sort((a,b) => {
@@ -628,19 +854,30 @@ function render() {
 
                     <div class="category-items">
                         ${list.map(p => `
-                            <article class="item">
-                                <div class="photo">
-                                    ${p.image_url ?
-                                        `<img src="${esc(p.image_url)}"
-                                        alt="${esc(p.name)}"
-                                        onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`
-                                        : "تصویر محصول"}
-                                </div>
+                            <article class="item" onclick="openProduct('${esc(p.id)}')">
+                                <div class="m-tap-row">
+                                    ${p.image_url ? `
+                                        <img
+                                            class="m-thumb"
+                                            src="${esc(p.image_url)}"
+                                            alt="${esc(p.name)}"
+                                            loading="lazy"
+                                            onerror="this.remove()"
+                                        >
+                                    ` : ""}
 
-                                <div class="info">
-                                    <h3>${esc(p.name)}</h3>
-                                    <div class="desc">${esc(p.description || '')}</div>
-                                    <div class="price">${money(p.price)}</div>
+                                    <div class="m-info">
+                                        <div class="m-title-line">
+                                            <h3 class="m-name">${esc(p.name)}</h3>
+                                            <div class="m-price">${priceHTML(p)}</div>
+                                        </div>
+
+                                        ${getSalePrice(p) !== null ? discountBadge(p) : ""}
+
+                                        ${p.description ? `
+                                            <div class="m-desc">${esc(p.description)}</div>
+                                        ` : ""}
+                                    </div>
                                 </div>
                             </article>
                         `).join("")}
@@ -650,11 +887,11 @@ function render() {
         }).join("");
 
     document.getElementById("pCategory").innerHTML = [
-        ...new Set([...cats, "دسته جدید"])
+        ...new Set([...cats,"دسته جدید"])
     ].map(c => `<option>${esc(c)}</option>`).join("");
 
     document.querySelectorAll("#categories button").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click",() => {
             choose(cats[Number(btn.dataset.index)]);
         });
     });
@@ -663,14 +900,61 @@ function render() {
     renderAdmin();
 }
 
-function choose(c) {
-    const index = categories().indexOf(c);
+function openProduct(id){
+    const p = products.find(x => String(x.id) === String(id));
+    if(!p) return;
 
-    if (index < 0) return;
+    const sale = getSalePrice(p);
+
+    document.getElementById("productDetailContent").innerHTML = `
+        ${p.image_url ? `
+            <img
+                class="product-large-image"
+                src="${esc(p.image_url)}"
+                alt="${esc(p.name)}"
+                onerror="this.remove()"
+            >
+        ` : ""}
+
+        ${sale !== null ? discountBadge(p) : ""}
+
+        <div class="product-detail-head">
+            <h2 class="product-detail-name">${esc(p.name)}</h2>
+            <div class="m-price">${priceHTML(p,true)}</div>
+        </div>
+
+        ${p.description ? `
+            <div class="product-detail-desc">${esc(p.description)}</div>
+        ` : ""}
+    `;
+
+    document.getElementById("productOverlay").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProduct(event){
+    if(event && event.target !== document.getElementById("productOverlay")){
+        return;
+    }
+
+    document.getElementById("productOverlay").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown",e => {
+    if(e.key === "Escape"){
+        closeProduct();
+        closeAdmin();
+    }
+});
+
+function choose(c){
+    const index = categories().indexOf(c);
+    if(index < 0) return;
 
     const section = document.getElementById(`menu-section-${index}`);
 
-    if (section) {
+    if(section){
         section.scrollIntoView({
             behavior:"smooth",
             block:"start"
@@ -678,31 +962,31 @@ function choose(c) {
     }
 }
 
-function setupCategoryObserver() {
-    if (categoryObserver) {
+function setupCategoryObserver(){
+    if(categoryObserver){
         categoryObserver.disconnect();
     }
 
     const sections = document.querySelectorAll(".menu-category");
     const nav = document.getElementById("categories");
 
-    if (!sections.length) return;
+    if(!sections.length) return;
 
     categoryObserver = new IntersectionObserver(() => {
         const marker = window.innerHeight * 0.30;
         let currentIndex = 0;
         let closestDistance = Infinity;
 
-        sections.forEach((section, index) => {
+        sections.forEach((section,index) => {
             const rect = section.getBoundingClientRect();
 
-            if (rect.top <= marker && rect.bottom > marker) {
+            if(rect.top <= marker && rect.bottom > marker){
                 currentIndex = index;
                 closestDistance = 0;
-            } else if (closestDistance !== 0) {
+            }else if(closestDistance !== 0){
                 const distance = Math.abs(rect.top - marker);
 
-                if (distance < closestDistance) {
+                if(distance < closestDistance){
                     closestDistance = distance;
                     currentIndex = index;
                 }
@@ -714,11 +998,11 @@ function setupCategoryObserver() {
 
         const buttons = nav.querySelectorAll("button");
 
-        buttons.forEach((btn, i) => {
+        buttons.forEach((btn,i) => {
             const isActive = i === currentIndex;
-            btn.classList.toggle("active", isActive);
+            btn.classList.toggle("active",isActive);
 
-            if (isActive) {
+            if(isActive){
                 btn.scrollIntoView({
                     behavior:"smooth",
                     block:"nearest",
@@ -726,18 +1010,15 @@ function setupCategoryObserver() {
                 });
             }
         });
-
-    }, {
+    },{
         rootMargin:"-10% 0px -70% 0px",
         threshold:0
     });
 
-    sections.forEach(section => {
-        categoryObserver.observe(section);
-    });
+    sections.forEach(section => categoryObserver.observe(section));
 }
 
-async function loadProducts() {
+async function loadProducts(){
     const {data,error} = await db
         .from('products')
         .select('*')
@@ -745,7 +1026,7 @@ async function loadProducts() {
         .order('sort_order',{ascending:true})
         .order('created_at',{ascending:true});
 
-    if (error) {
+    if(error){
         console.error(error);
         document.getElementById('items').innerHTML =
             '<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
@@ -754,14 +1035,14 @@ async function loadProducts() {
 
     products = data || [];
 
-    if (!categories().includes(active)) {
+    if(!categories().includes(active)){
         active = categories()[0] || "";
     }
 
     render();
 }
 
-async function openAdmin() {
+async function openAdmin(){
     document.getElementById("modal").classList.add("show");
 
     const {data} = await db.auth.getSession();
@@ -770,27 +1051,27 @@ async function openAdmin() {
     showAdminState();
 }
 
-function closeAdmin() {
+function closeAdmin(){
     document.getElementById("modal").classList.remove("show");
 }
 
-function showAdminState() {
+function showAdminState(){
     document.getElementById('loginBox').style.display = currentUser ? 'none' : 'block';
     document.getElementById('manageBox').style.display = currentUser ? 'block' : 'none';
 
-    if (currentUser) {
+    if(currentUser){
         status('وارد شده‌اید: ' + currentUser.email);
         renderAdmin();
     }
 }
 
-async function loginAdmin() {
+async function loginAdmin(){
     const email = document.getElementById('adminEmail').value.trim();
     const password = document.getElementById('adminPassword').value;
 
     const {data,error} = await db.auth.signInWithPassword({email,password});
 
-    if (error) {
+    if(error){
         alert('ورود ناموفق: ' + error.message);
         return;
     }
@@ -799,31 +1080,66 @@ async function loginAdmin() {
     showAdminState();
 }
 
-async function logoutAdmin() {
+async function logoutAdmin(){
     await db.auth.signOut();
     currentUser = null;
     showAdminState();
 }
 
-function resetForm() {
-    ["editId","pName","pPrice","pDesc","pImage","pFile"].forEach(id => {
+function toggleDiscountFields(){
+    const enabled = document.getElementById('pDiscountEnabled').checked;
+
+    document.getElementById('discountFields').style.display =
+        enabled ? 'block' : 'none';
+
+    if(!enabled){
+        document.getElementById('pSalePrice').value = "";
+        document.getElementById('discountPreview').textContent = "";
+    }else{
+        previewDiscount();
+    }
+}
+
+function previewDiscount(){
+    const original = Number(document.getElementById('pPrice').value);
+    const sale = Number(document.getElementById('pSalePrice').value);
+    const preview = document.getElementById('discountPreview');
+
+    if(!original || !sale || sale < 0 || sale >= original){
+        preview.textContent = "قیمت تخفیف باید از قیمت اصلی کمتر باشد.";
+        return;
+    }
+
+    const percent = Math.round((1 - sale / original) * 100);
+
+    preview.textContent =
+        `میزان تخفیف: ${percent}٪ | مقدار تخفیف: ${money(original-sale)} تومان`;
+}
+
+function resetForm(){
+    ["editId","pName","pPrice","pDesc","pImage","pFile","pSalePrice"].forEach(id => {
         document.getElementById(id).value = "";
     });
 
     document.getElementById('pOrder').value = 100;
     document.getElementById('pAvailable').checked = true;
+    document.getElementById('pDiscountEnabled').checked = false;
+    document.getElementById('discountFields').style.display = 'none';
+    document.getElementById('discountPreview').textContent = "";
 }
 
-async function uploadSelectedImage() {
+async function uploadSelectedImage(){
     const file = document.getElementById('pFile').files[0];
 
-    if (!file) return document.getElementById('pImage').value.trim();
+    if(!file) return document.getElementById('pImage').value.trim();
 
-    if (file.size > 5 * 1024 * 1024)
+    if(file.size > 5 * 1024 * 1024){
         throw new Error('عکس باید کمتر از ۵ مگابایت باشد.');
+    }
 
-    if (!['image/jpeg','image/png','image/webp'].includes(file.type))
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
         throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');
+    }
 
     const safe = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
     const path = Date.now() + '-' + safe;
@@ -832,36 +1148,53 @@ async function uploadSelectedImage() {
         path,file,{upsert:false,contentType:file.type}
     );
 
-    if (error) throw error;
+    if(error) throw error;
 
     return db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
 }
 
-async function saveProduct() {
-    if (!currentUser) {
+async function saveProduct(){
+    if(!currentUser){
         alert('ابتدا وارد حساب مدیر شوید.');
         return;
     }
 
-    let name = document.getElementById('pName').value.trim();
-    let price = Number(document.getElementById('pPrice').value);
+    const name = document.getElementById('pName').value.trim();
+    const price = Number(document.getElementById('pPrice').value);
     let cat = document.getElementById('pCategory').value;
-    let sortOrder = Number(document.getElementById('pOrder').value);
+    const sortOrder = Number(document.getElementById('pOrder').value);
 
-    if (cat === 'دسته جدید')
+    const discountEnabled = document.getElementById('pDiscountEnabled').checked;
+    const saleInput = document.getElementById('pSalePrice').value.trim();
+    const salePrice = saleInput === "" ? null : Number(saleInput);
+
+    if(cat === 'دسته جدید'){
         cat = prompt('نام دسته‌بندی جدید را وارد کن:') || '';
+    }
 
-    if (!name || !cat || !Number.isFinite(price) || price < 0) {
+    if(!name || !cat || !Number.isFinite(price) || price < 0){
         alert('نام، دسته‌بندی و قیمت معتبر وارد کن.');
         return;
     }
 
-    if (!Number.isInteger(sortOrder) || sortOrder < 1) {
+    if(!Number.isInteger(sortOrder) || sortOrder < 1){
         alert('اولویت باید یک عدد صحیح بزرگ‌تر از صفر باشد.');
         return;
     }
 
-    try {
+    if(discountEnabled){
+        if(
+            saleInput === "" ||
+            !Number.isFinite(salePrice) ||
+            salePrice < 0 ||
+            salePrice >= price
+        ){
+            alert('قیمت تخفیف باید وارد شود و از قیمت اصلی کمتر باشد.');
+            return;
+        }
+    }
+
+    try{
         status('در حال ذخیره...');
 
         const image_url = await uploadSelectedImage();
@@ -870,6 +1203,7 @@ async function saveProduct() {
             name,
             category:cat,
             price,
+            sale_price:discountEnabled ? salePrice : null,
             description:document.getElementById('pDesc').value.trim(),
             image_url,
             is_available:document.getElementById('pAvailable').checked,
@@ -878,25 +1212,26 @@ async function saveProduct() {
 
         const id = document.getElementById('editId').value;
 
-        let result = id ?
+        const result = id ?
             await db.from('products').update(row).eq('id',id) :
             await db.from('products').insert(row);
 
-        if (result.error) throw result.error;
+        if(result.error) throw result.error;
 
         resetForm();
         await loadProducts();
         status('محصول با موفقیت ذخیره شد.');
 
-    } catch (e) {
+    }catch(e){
+        console.error(e);
         alert('خطا در ذخیره: ' + e.message);
         status('ذخیره انجام نشد.');
     }
 }
 
-function editProduct(id) {
-    let p = products.find(x => x.id === id);
-    if (!p) return;
+function editProduct(id){
+    const p = products.find(x => String(x.id) === String(id));
+    if(!p) return;
 
     document.getElementById('editId').value = p.id;
     document.getElementById('pName').value = p.name;
@@ -907,43 +1242,54 @@ function editProduct(id) {
     document.getElementById('pOrder').value = p.sort_order ?? 100;
     document.getElementById('pAvailable').checked = p.is_available !== false;
 
+    const sale = getSalePrice(p);
+
+    document.getElementById('pDiscountEnabled').checked = sale !== null;
+    document.getElementById('pSalePrice').value = sale !== null ? sale : "";
+
+    toggleDiscountFields();
+
+    if(sale !== null) previewDiscount();
+
     document.getElementById('pName').focus();
 }
 
-async function deleteProduct(id) {
-    if (!currentUser || !confirm('این محصول حذف شود؟')) return;
+async function deleteProduct(id){
+    if(!currentUser || !confirm('این محصول حذف شود؟')) return;
 
     const {error} = await db.from('products').delete().eq('id',id);
 
-    if (error) {
+    if(error){
         alert('خطا: ' + error.message);
         return;
     }
 
     await loadProducts();
+    resetForm();
 }
 
-function renderAdmin() {
-    let el = document.getElementById('adminList');
-    if (!el || !currentUser) return;
+function renderAdmin(){
+    const el = document.getElementById('adminList');
+    if(!el || !currentUser) return;
 
-    let adminProducts = [...products].sort((a,b) =>
+    const adminProducts = [...products].sort((a,b) =>
         Number(a.sort_order ?? 100) - Number(b.sort_order ?? 100)
     );
 
     el.innerHTML =
-        '<b>محصولات ثبت‌شده (' + products.length + ')</b>' +
+        '<b>محصولات نمایش‌داده‌شده (' + products.length + ')</b>' +
         adminProducts.map(p => `
             <div class="admin-row">
                 <span>
-                    ${esc(p.name)} — ${money(p.price)}
+                    ${esc(p.name)} — ${money(getSalePrice(p) ?? p.price)} تومان
+                    ${getSalePrice(p) !== null ? '<br><small style="color:#a33">دارای تخفیف</small>' : ''}
                     <br>
                     <small style="color:#8b7134">
                         اولویت نمایش: ${Number(p.sort_order ?? 100)}
                     </small>
                 </span>
-                <button class="secondary tiny" onclick="editProduct('${p.id}')">ویرایش</button>
-                <button class="danger tiny" onclick="deleteProduct('${p.id}')">حذف</button>
+                <button class="secondary tiny" onclick="editProduct('${esc(p.id)}')">ویرایش</button>
+                <button class="danger tiny" onclick="deleteProduct('${esc(p.id)}')">حذف</button>
             </div>
         `).join('');
 }
