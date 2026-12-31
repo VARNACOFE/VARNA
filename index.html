@@ -359,10 +359,79 @@ color:white;
 <h1>منوی ما</h1>
 </div>
 
-<div class="menu-actions">
-<button onclick="openReviewSheet()">ثبت نظر</button>
-<button onclick="openReservationSheet()">رزرو میز</button>
-</div>
+<nav class="varna-contact-bar" aria-label="راه‌های ارتباطی VARNA">
+
+  <div class="varna-contact-actions">
+
+    <button
+      type="button"
+      class="varna-contact-btn varna-book-btn"
+      onclick="openReservationSheet()">
+      رزرو میز
+    </button>
+
+    <button
+      type="button"
+      class="varna-contact-btn varna-review-btn"
+      onclick="openReviewSheet()">
+      ثبت نظر
+    </button>
+
+  </div>
+
+  <div class="varna-contact-icons">
+
+    <!-- تماس تلفنی -->
+    <a
+      href="tel:+982634402431"
+      class="varna-contact-icon"
+      aria-label="تماس با کافه"
+      title="تماس">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>
+      </svg>
+
+    </a>
+
+    <!-- اینستاگرام -->
+    <a
+      href="https://instagram.com/YOUR_USERNAME"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="varna-contact-icon"
+      aria-label="اینستاگرام"
+      title="اینستاگرام">
+
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.8" r=".8"
+          fill="currentColor"
+          stroke="none"/>
+      </svg>
+
+    </a>
+
+    <!-- موقعیت کافه روی نقشه -->
+    <a
+      href="https://maps.app.goo.gl/zvypVQaPS1X2Hv7t6"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="varna-contact-icon"
+      aria-label="مسیریابی به کافه"
+      title="مسیریابی">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </svg>
+
+    </a>
+
+  </div>
+
+</nav>
 
 <div class="menu-search">
 <span class="search-icon">⌕</span>
