@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123c2e">
+<meta name="theme-color" content="#111111">
 <title>VARNA | We make happiness</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +13,16 @@
 
 <style>
 :root{
-    --g:#123c2e;
-    --g2:#1b4c39;
-    --g3:#0b291f;
-    --y:#f2ce52;
-    --cream:#f6f1df;
-    --muted:#e1d8b9;
-    --gold:#c8a94b;
-    --danger:#e36b65;
+    --g:#111111;
+    --g2:#202020;
+    --g3:#080808;
+    --y:#b51f35;
+    --cream:#f1f1f1;
+    --muted:#c5c5c5;
+    --gold:#777777;
+    --danger:#c62828;
+    --red-light:#e04455;
+    --gray:#999999;
 }
 
 *{box-sizing:border-box}
@@ -39,11 +41,11 @@ button,input,select{font-family:inherit}
 
 header{
     background:
-        radial-gradient(ellipse at top,#286044 0%,transparent 65%),
-        linear-gradient(145deg,#091f18,#123c2e 65%,#1b4c39);
+        radial-gradient(ellipse at top,#353535 0%,transparent 65%),
+        linear-gradient(145deg,#080808,#171717 65%,#252525);
     padding:36px 16px 27px;
     text-align:center;
-    border-bottom:1px solid #f2ce5255;
+    border-bottom:1px solid #b51f3555;
     position:relative;
     overflow:hidden;
 }
@@ -55,7 +57,7 @@ header:after{
     left:10%;
     right:10%;
     height:1px;
-    background:linear-gradient(90deg,transparent,var(--y),transparent);
+    background:linear-gradient(90deg,transparent,#b51f35,transparent);
 }
 
 .brand-logo{
@@ -64,11 +66,11 @@ header:after{
     object-fit:contain;
     display:block;
     margin:0 auto 10px;
-    filter:drop-shadow(0 5px 15px #0005);
+    filter:drop-shadow(0 5px 15px #0008);
 }
 
 .tag{
-    color:#f6e6a3;
+    color:#e7b6bd;
     font:italic 14px Georgia,serif;
     margin-top:7px;
     letter-spacing:1px;
@@ -76,7 +78,7 @@ header:after{
 
 .kicker{
     font-size:11px;
-    color:#d8c68a;
+    color:#aaa;
     margin-top:18px;
     letter-spacing:1px;
 }
@@ -97,14 +99,14 @@ main{
 h1{
     font-size:20px;
     font-weight:800;
-    color:var(--cream);
+    color:#f1f1f1;
     margin:0;
 }
 
 .admin{
     border:1px solid var(--y);
-    background:#f2ce5210;
-    color:var(--y);
+    background:#b51f3512;
+    color:#f07888;
     border-radius:30px;
     padding:10px 17px;
     font-size:11px;
@@ -114,7 +116,7 @@ h1{
 
 .admin:hover{
     background:var(--y);
-    color:var(--g);
+    color:white;
 }
 
 .categories{
@@ -127,7 +129,7 @@ h1{
     position:sticky;
     top:0;
     z-index:4;
-    background:var(--g);
+    background:#111111;
 }
 
 .categories::-webkit-scrollbar{display:none}
@@ -135,9 +137,9 @@ h1{
 .categories button{
     white-space:nowrap;
     flex-shrink:0;
-    border:1px solid #d9b94466;
-    background:#ffffff08;
-    color:var(--cream);
+    border:1px solid #77777766;
+    background:#242424;
+    color:#eeeeee;
     border-radius:30px;
     padding:10px 18px;
     font-size:12px;
@@ -147,17 +149,17 @@ h1{
 }
 
 .categories button.active{
-    background:var(--y);
-    color:var(--g);
-    border-color:var(--y);
+    background:#a71930;
+    color:white;
+    border-color:#c52b43;
     font-weight:800;
-    box-shadow:0 4px 14px #f2ce5230;
+    box-shadow:0 4px 14px #b51f3540;
 }
 
 .heading{
     font-size:14px;
     font-weight:700;
-    color:var(--y);
+    color:#e04455;
     margin:18px 2px 15px;
     display:flex;
     align-items:center;
@@ -168,7 +170,7 @@ h1{
     content:"";
     height:1px;
     flex:1;
-    background:linear-gradient(90deg,transparent,#f2ce5266);
+    background:linear-gradient(90deg,transparent,#b51f3566);
 }
 
 .items{display:block}
@@ -180,9 +182,9 @@ h1{
     margin-bottom:25px;
     padding:15px;
     border-radius:20px;
-    background:linear-gradient(145deg,#1b4c39,#174331);
-    border:1px solid #c8a94b45;
-    box-shadow:0 7px 20px rgba(0,0,0,.20);
+    background:linear-gradient(145deg,#252525,#191919);
+    border:1px solid #77777750;
+    box-shadow:0 7px 22px rgba(0,0,0,.35);
     overflow:hidden;
 }
 
@@ -190,12 +192,14 @@ h1{
     margin:0 0 12px;
     padding:10px 12px;
     border-radius:12px;
-    background:linear-gradient(110deg,#24553d,#1b4c39);
-    box-shadow:0 3px 9px rgba(0,0,0,.12);
+    background:linear-gradient(110deg,#303030,#222222);
+    border-right:3px solid #b51f35;
+    box-shadow:0 3px 9px rgba(0,0,0,.2);
+    color:#f06b7c;
 }
 
 .menu-category .heading:after{
-    background:linear-gradient(90deg,transparent,#f2ce5270);
+    background:linear-gradient(90deg,transparent,#b51f3570);
 }
 
 .category-items{
@@ -204,18 +208,17 @@ h1{
     gap:0;
     padding:0 12px;
     border-radius:12px;
-    background:rgba(11,41,31,.35);
+    background:rgba(0,0,0,.25);
 }
 
 .item{
-    border-bottom:1px solid #f2ce5230;
+    border-bottom:1px solid #77777730;
     padding:13px 0;
     cursor:pointer;
     transition:background .2s;
 }
 
 .item:last-child{border-bottom:0}
-
 .item:active{background:#ffffff08}
 
 .m-tap-row{
@@ -233,7 +236,7 @@ h1{
     flex-shrink:0;
     border-radius:12px;
     object-fit:cover;
-    background:#ffffff0b;
+    background:#333;
 }
 
 .m-info{
@@ -256,7 +259,7 @@ h1{
     font-size:14px;
     font-weight:700;
     line-height:1.9;
-    color:var(--cream);
+    color:#f1f1f1;
     min-width:0;
     margin:0;
 }
@@ -274,26 +277,26 @@ h1{
 
 .m-old-price{
     font-size:10px;
-    color:#c8c0aa;
+    color:#999;
     text-decoration:line-through;
     font-weight:500;
 }
 
 .m-amount{
-    color:var(--y);
+    color:#e04455;
     font-size:13px;
     font-weight:800;
 }
 
 .m-unit{
-    color:#d7cfae;
+    color:#aaa;
     font-size:10px;
     font-weight:500;
 }
 
 .m-desc{
     font-size:10px;
-    color:#d7d2bd;
+    color:#bdbdbd;
     line-height:1.9;
     overflow-wrap:anywhere;
 }
@@ -305,25 +308,25 @@ h1{
     border-radius:30px;
     padding:2px 9px;
     font-size:10px;
-    color:#ff9b95;
-    background:#e36b6517;
-    border:1px solid #e36b654d;
+    color:#ff8997;
+    background:#b51f3520;
+    border:1px solid #b51f3570;
     margin-top:2px;
 }
 
 .empty{
-    border:1px dashed #eac64c88;
+    border:1px dashed #b51f3588;
     border-radius:15px;
     padding:30px 15px;
     text-align:center;
-    color:#e8dcae;
+    color:#ccc;
     font-size:12px;
-    background:#ffffff08;
+    background:#222;
 }
 
 footer{
     text-align:center;
-    color:#d6c47e;
+    color:#999;
     font-size:10px;
     padding:30px 10px;
     letter-spacing:1px;
@@ -336,10 +339,10 @@ footer{
     position:fixed;
     inset:0;
     z-index:20;
-    background:#0009;
+    background:#000c;
     align-items:flex-end;
     justify-content:center;
-    backdrop-filter:blur(3px);
+    backdrop-filter:blur(4px);
 }
 
 .product-overlay.show{display:flex}
@@ -349,13 +352,13 @@ footer{
     max-width:550px;
     max-height:90vh;
     overflow-y:auto;
-    background:#173b2e;
-    border:1px solid #f2ce5240;
+    background:#1c1c1c;
+    border:1px solid #b51f3560;
     border-radius:22px 22px 0 0;
     padding:18px 18px 30px;
     position:relative;
     animation:sheetUp .28s ease;
-    box-shadow:0 -10px 50px #0005;
+    box-shadow:0 -10px 50px #0009;
 }
 
 @keyframes sheetUp{
@@ -372,7 +375,7 @@ footer{
     height:34px;
     border:0;
     border-radius:50%;
-    background:#0009;
+    background:#000b;
     color:white;
     font-size:22px;
     cursor:pointer;
@@ -398,12 +401,12 @@ footer{
 .product-detail-name{
     font-size:17px;
     font-weight:800;
-    color:var(--cream);
+    color:white;
     margin:0;
 }
 
 .product-detail-desc{
-    color:#d7d2bd;
+    color:#bbb;
     font-size:12px;
     line-height:2.2;
     margin-top:12px;
@@ -415,7 +418,7 @@ footer{
     display:none;
     position:fixed;
     inset:0;
-    background:#06140fd9;
+    background:#000e;
     z-index:30;
     padding:12px;
     overflow:auto;
@@ -427,11 +430,12 @@ footer{
 .panel{
     max-width:550px;
     margin:20px auto;
-    background:var(--cream);
-    color:#173b2e;
+    background:#1c1c1c;
+    color:#f1f1f1;
+    border:1px solid #555;
     border-radius:19px;
     padding:19px;
-    box-shadow:0 15px 60px #0005;
+    box-shadow:0 15px 60px #0009;
 }
 
 .panel-head{
@@ -444,12 +448,13 @@ footer{
     font-size:17px;
     margin:0;
     font-weight:800;
+    color:white;
 }
 
 .close{
     border:0;
-    background:#e5dec8;
-    color:#173b2e;
+    background:#333;
+    color:white;
     border-radius:50%;
     width:34px;
     height:34px;
@@ -458,13 +463,14 @@ footer{
 }
 
 .note{
-    background:#eee5c9;
+    background:#292929;
+    border:1px solid #444;
     border-radius:10px;
     padding:12px;
     font-size:10px;
     line-height:2;
     margin:14px 0;
-    color:#5b543d;
+    color:#ccc;
 }
 
 .field{
@@ -473,27 +479,29 @@ footer{
     margin:11px 0;
 }
 
-label{font-size:11px}
+label{font-size:11px;color:#ddd}
 
 input,select{
     width:100%;
     padding:11px;
-    border:1px solid #d7ceb1;
+    border:1px solid #555;
     border-radius:9px;
-    background:#fffdf5;
-    color:#173b2e;
+    background:#292929;
+    color:#f1f1f1;
     font-size:12px;
     outline:none;
 }
 
 input:focus,select:focus{
-    border-color:#a88b39;
-    box-shadow:0 0 0 3px #c8a94b20;
+    border-color:#c52b43;
+    box-shadow:0 0 0 3px #b51f3525;
 }
+
+input::placeholder{color:#888}
 
 input[type=checkbox]{
     width:auto;
-    accent-color:#173b2e;
+    accent-color:#b51f35;
 }
 
 .actions{
@@ -511,23 +519,25 @@ input[type=checkbox]{
 }
 
 .primary{
-    background:#173b2e;
-    color:#f2ce52;
+    background:#a71930;
+    color:white;
     flex:1;
 }
 
+.primary:hover{background:#c52b43}
+
 .secondary{
-    background:#e5dec8;
-    color:#173b2e;
+    background:#444;
+    color:white;
 }
 
 .danger{
-    background:#f2d8ce;
-    color:#8b3325;
+    background:#57232b;
+    color:#ffb4bd;
 }
 
 .admin-list{
-    border-top:1px solid #ddd2b4;
+    border-top:1px solid #444;
     margin-top:17px;
     padding-top:12px;
 }
@@ -536,7 +546,7 @@ input[type=checkbox]{
     display:flex;
     align-items:center;
     gap:6px;
-    border-bottom:1px solid #e5ddc8;
+    border-bottom:1px solid #383838;
     padding:9px 0;
     font-size:10px;
 }
@@ -554,11 +564,11 @@ input[type=checkbox]{
 .status{
     font-size:11px;
     margin:10px 0;
-    color:#6b5b32;
+    color:#e07887;
 }
 
 .login-box{
-    border:1px solid #d7ceb1;
+    border:1px solid #444;
     border-radius:10px;
     padding:13px;
     margin:12px 0;
@@ -572,8 +582,8 @@ input[type=checkbox]{
 }
 
 .discount-box{
-    background:#eee5c9;
-    border:1px solid #dfd1a7;
+    background:#292929;
+    border:1px solid #555;
     border-radius:12px;
     padding:12px;
     margin:12px 0;
@@ -583,7 +593,7 @@ input[type=checkbox]{
 
 .discount-preview{
     font-size:11px;
-    color:#8b3325;
+    color:#ff8997;
     line-height:2;
     min-height:20px;
 }
@@ -591,8 +601,8 @@ input[type=checkbox]{
 /* جستجوی پنل مدیریت */
 
 .admin-search-box{
-    background:#eee5c9;
-    border:1px solid #dfd1a7;
+    background:#252525;
+    border:1px solid #555;
     border-radius:12px;
     padding:12px;
     margin:12px 0;
@@ -601,31 +611,31 @@ input[type=checkbox]{
 .admin-search-box .field{margin:0}
 
 #adminSearch{
-    background:#fffdf5;
-    border:1px solid #c8a94b;
+    background:#151515;
+    border:1px solid #777;
     border-radius:12px;
     padding:13px;
     font-size:12px;
 }
 
 #adminSearch:focus{
-    border-color:#173b2e;
-    box-shadow:0 0 0 3px #c8a94b30;
+    border-color:#c52b43;
+    box-shadow:0 0 0 3px #b51f3525;
 }
 
 .search-result-count{
-    color:#75683f;
+    color:#aaa;
     font-size:10px;
     margin:8px 0;
 }
 
 .no-results{
-    background:#eee5c9;
+    background:#292929;
     padding:15px;
     border-radius:10px;
     font-size:11px;
     text-align:center;
-    color:#75683f;
+    color:#bbb;
     margin-top:10px;
 }
 
@@ -724,7 +734,6 @@ input[type=checkbox]{
 
             <div id="adminStatus" class="status"></div>
 
-            <!-- جستجوی محصولات -->
             <div class="admin-search-box">
                 <div class="field">
                     <label>جستجوی محصولات در پنل مدیریت</label>
@@ -780,7 +789,7 @@ input[type=checkbox]{
             <div class="field">
                 <label>اولویت نمایش</label>
                 <input id="pOrder" type="number" min="1" step="1" value="100">
-                <small style="font-size:10px;color:#6b5b32">
+                <small style="font-size:10px;color:#aaa">
                     عدد کمتر = نمایش بالاتر.
                 </small>
             </div>
@@ -1104,8 +1113,6 @@ function setupCategoryObserver(){
     sections.forEach(section => categoryObserver.observe(section));
 }
 
-/* دریافت تمام محصولات؛ محصولات ناموجود فقط در پنل مدیریت دیده می‌شوند */
-
 async function loadProducts(){
     const {data,error} = await db
         .from('products')
@@ -1359,8 +1366,6 @@ async function deleteProduct(id){
     resetForm();
 }
 
-/* جستجو و نمایش محصولات پنل مدیریت */
-
 function renderAdmin(){
     const el = document.getElementById('adminList');
     if(!el || !currentUser) return;
@@ -1398,22 +1403,22 @@ function renderAdmin(){
                 — ${money(getSalePrice(p) ?? p.price)} تومان
 
                 ${getSalePrice(p) !== null
-                    ? '<br><small style="color:#a33">دارای تخفیف</small>'
+                    ? '<br><small style="color:#ff8997">دارای تخفیف</small>'
                     : ''
                 }
 
                 <br>
-                <small style="color:#8b7134">
+                <small style="color:#aaa">
                     دسته: ${esc(p.category)}
                 </small>
 
                 <br>
-                <small style="color:#8b7134">
+                <small style="color:#aaa">
                     اولویت نمایش: ${Number(p.sort_order ?? 100)}
                 </small>
 
                 ${p.is_available === false
-                    ? '<br><small style="color:#b34a37">ناموجود</small>'
+                    ? '<br><small style="color:#ff8997">ناموجود</small>'
                     : ''
                 }
             </span>
