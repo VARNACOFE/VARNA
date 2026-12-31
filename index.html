@@ -38,6 +38,93 @@ body{
 
 button,input,select{font-family:inherit}
 
+/* =========================
+   VARNA LOADING SCREEN
+========================= */
+
+#loading-screen{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    background:#111111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    direction:rtl;
+    opacity:1;
+    visibility:visible;
+    transition:opacity .45s ease,visibility .45s ease;
+}
+
+#loading-screen.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.loading-content{
+    width:100%;
+    max-width:320px;
+    padding:25px;
+    text-align:center;
+}
+
+.loading-title{
+    color:#ffffff;
+    font-family:'Vazirmatn',Tahoma,sans-serif;
+    font-size:34px;
+    font-weight:900;
+    letter-spacing:5px;
+}
+
+.loading-subtitle{
+    color:#b5b5b5;
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-top:7px;
+}
+
+.loading-bar{
+    width:100%;
+    height:3px;
+    background:#333333;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:35px;
+    direction:ltr;
+}
+
+.loading-progress{
+    width:40%;
+    height:100%;
+    background:#741426;
+    border-radius:20px;
+    animation:varnaLoading 1.2s ease-in-out infinite;
+}
+
+@keyframes varnaLoading{
+    0%{transform:translateX(-150%)}
+    100%{transform:translateX(350%)}
+}
+
+.loading-text{
+    color:#d58b98;
+    font-size:13px;
+    margin-top:22px;
+}
+
+.loading-hint{
+    color:#777777;
+    font-size:11px;
+    margin-top:9px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
 header{
     background:
         radial-gradient(ellipse at top,#353535 0%,transparent 65%),
@@ -117,7 +204,7 @@ h1{
     color:white;
 }
 
-/* جستجوی منوی مشتری */
+/* SEARCH */
 
 .menu-search{
     display:flex;
@@ -372,8 +459,6 @@ h1{
     margin-top:2px;
 }
 
-/* دسته‌بندی کنار محصول در جستجو */
-
 .search-category{
     display:inline-flex;
     align-self:flex-start;
@@ -405,7 +490,7 @@ footer{
     letter-spacing:1px;
 }
 
-/* جزئیات محصول */
+/* PRODUCT DETAILS */
 
 .product-overlay{
     display:none;
@@ -485,7 +570,7 @@ footer{
     margin-top:12px;
 }
 
-/* پنل مدیریت */
+/* ADMIN */
 
 .modal{
     display:none;
@@ -671,8 +756,6 @@ input[type=checkbox]{
     min-height:20px;
 }
 
-/* جستجوی پنل مدیریت */
-
 .admin-search-box{
     background:#252525;
     border:1px solid #555;
@@ -739,6 +822,21 @@ input[type=checkbox]{
 
 <body>
 
+<!-- VARNA LOADING -->
+<div id="loading-screen">
+    <div class="loading-content">
+        <div class="loading-title">VARNA</div>
+        <div class="loading-subtitle">WE MAKE HAPPINESS</div>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <div class="loading-text">در حال آماده‌سازی منوی شما...</div>
+        <div class="loading-hint">لطفاً چند لحظه صبر کنید</div>
+    </div>
+</div>
+
 <header>
     <img class="brand-logo" src="assets/logo.png" alt="VARNA Logo" onerror="this.style.display='none'">
     <div class="tag">We make happiness</div>
@@ -772,8 +870,7 @@ input[type=checkbox]{
     <footer>assisted by ro_oko</footer>
 </main>
 
-<!-- جزئیات محصول -->
-
+<!-- PRODUCT DETAILS -->
 <div class="product-overlay" id="productOverlay" onclick="closeProduct(event)">
     <div class="product-sheet" id="productSheet">
         <button class="product-close" onclick="closeProduct()">×</button>
@@ -781,8 +878,7 @@ input[type=checkbox]{
     </div>
 </div>
 
-<!-- پنل مدیریت -->
-
+<!-- ADMIN PANEL -->
 <div class="modal" id="modal">
     <div class="panel">
 
@@ -876,9 +972,7 @@ input[type=checkbox]{
             <div class="field">
                 <label>اولویت نمایش</label>
                 <input id="pOrder" type="number" min="1" step="1" value="100">
-                <small style="font-size:10px;color:#aaa">
-                    عدد کمتر = نمایش بالاتر.
-                </small>
+                <small style="font-size:10px;color:#aaa">عدد کمتر = نمایش بالاتر.</small>
             </div>
 
             <div class="field">
@@ -942,6 +1036,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 
 const money = n => Number(n || 0).toLocaleString("fa-IR");
 
+/* بستن لودینگ */
+function hideLoading(){
+    const loading = document.getElementById("loading-screen");
+    if(loading){
+        loading.classList.add("hide");
+    }
+}
+
 function normalizeText(value){
     return String(value ?? "")
         .toLocaleLowerCase("fa")
@@ -1002,7 +1104,6 @@ function discountBadge(p){
 }
 
 /* ساخت کارت محصول */
-
 function productCard(p, showCategory=false){
     return `
         <article class="item" onclick="openProduct('${esc(p.id)}')">
@@ -1039,7 +1140,6 @@ function productCard(p, showCategory=false){
 }
 
 /* نمایش منوی عادی */
-
 function renderCategoriesMenu(){
     const cats = categories();
     const visible = publicProducts();
@@ -1076,7 +1176,6 @@ function renderCategoriesMenu(){
 }
 
 /* جستجوی منوی مشتری */
-
 function searchMenu(){
     const input = document.getElementById("menuSearch");
     const query = normalizeText(input.value);
@@ -1132,7 +1231,6 @@ function clearMenuSearch(){
 }
 
 /* رندر کلی */
-
 function render(){
     const cats = categories();
     const categoryNav = document.getElementById("categories");
@@ -1178,7 +1276,6 @@ function render(){
 }
 
 /* باز کردن جزئیات محصول */
-
 function openProduct(id){
     const p = products.find(x => String(x.id) === String(id));
     if(!p || p.is_available === false) return;
@@ -1228,7 +1325,6 @@ document.addEventListener("keydown",e => {
 });
 
 /* انتخاب دسته */
-
 function choose(c){
     const index = categories().indexOf(c);
     if(index < 0) return;
@@ -1244,7 +1340,6 @@ function choose(c){
 }
 
 /* اسکرول خودکار دسته‌ها */
-
 function setupCategoryObserver(){
     if(categoryObserver){
         categoryObserver.disconnect();
@@ -1302,32 +1397,42 @@ function setupCategoryObserver(){
 }
 
 /* دریافت محصولات از دیتابیس */
-
 async function loadProducts(){
-    const {data,error} = await db
-        .from('products')
-        .select('*')
-        .order('sort_order',{ascending:true})
-        .order('created_at',{ascending:true});
+    try{
+        const {data,error} = await db
+            .from('products')
+            .select('*')
+            .order('sort_order',{ascending:true})
+            .order('created_at',{ascending:true});
 
-    if(error){
-        console.error(error);
+        if(error){
+            console.error(error);
+            document.getElementById('items').innerHTML =
+                '<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
+            return;
+        }
+
+        products = data || [];
+
+        if(!categories().includes(active)){
+            active = categories()[0] || "";
+        }
+
+        render();
+
+    }catch(error){
+        console.error("خطا در بارگذاری منو:",error);
+
         document.getElementById('items').innerHTML =
-            '<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
-        return;
+            '<div class="empty">ارتباط با سرور برقرار نشد. لطفاً اتصال اینترنت را بررسی کنید و صفحه را دوباره بارگذاری کنید.</div>';
+
+    }finally{
+        /* در هر حالت، لودینگ بسته می‌شود */
+        hideLoading();
     }
-
-    products = data || [];
-
-    if(!categories().includes(active)){
-        active = categories()[0] || "";
-    }
-
-    render();
 }
 
 /* پنل مدیریت */
-
 async function openAdmin(){
     document.getElementById("modal").classList.add("show");
 
@@ -1373,7 +1478,6 @@ async function logoutAdmin(){
 }
 
 /* تخفیف */
-
 function toggleDiscountFields(){
     const enabled = document.getElementById('pDiscountEnabled').checked;
 
@@ -1405,7 +1509,6 @@ function previewDiscount(){
 }
 
 /* فرم محصول */
-
 function resetForm(){
     ["editId","pName","pPrice","pDesc","pImage","pFile","pSalePrice"].forEach(id => {
         document.getElementById(id).value = "";
@@ -1419,7 +1522,6 @@ function resetForm(){
 }
 
 /* آپلود عکس */
-
 async function uploadSelectedImage(){
     const file = document.getElementById('pFile').files[0];
 
@@ -1446,7 +1548,6 @@ async function uploadSelectedImage(){
 }
 
 /* ذخیره محصول */
-
 async function saveProduct(){
     if(!currentUser){
         alert('ابتدا وارد حساب مدیر شوید.');
@@ -1524,7 +1625,6 @@ async function saveProduct(){
 }
 
 /* ویرایش محصول */
-
 function editProduct(id){
     const p = products.find(x => String(x.id) === String(id));
     if(!p) return;
@@ -1555,7 +1655,6 @@ function editProduct(id){
 }
 
 /* حذف محصول */
-
 async function deleteProduct(id){
     if(!currentUser || !confirm('این محصول حذف شود؟')) return;
 
@@ -1571,7 +1670,6 @@ async function deleteProduct(id){
 }
 
 /* جستجوی پنل مدیریت */
-
 function renderAdmin(){
     const el = document.getElementById('adminList');
     if(!el || !currentUser) return;
@@ -1643,12 +1741,17 @@ function renderAdmin(){
 }
 
 /* وضعیت ورود مدیر */
+function status(message){
+    const el = document.getElementById('adminStatus');
+    if(el) el.textContent = message;
+}
 
 db.auth.onAuthStateChange((_event,session) => {
     currentUser = session?.user || null;
     showAdminState();
 });
 
+/* شروع بارگذاری منو */
 loadProducts();
 </script>
 
