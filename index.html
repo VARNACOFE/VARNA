@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -80,6 +79,21 @@ h1{font-size:20px;font-weight:800;margin:0}
 .m-discount,.search-category{display:inline-flex;align-self:flex-start;width:max-content;border-radius:30px;padding:3px 9px;font-size:10px;color:#d58b98;background:#74142622;border:1px solid #74142680}
 .empty{border:1px dashed #74142688;border-radius:15px;padding:30px 15px;text-align:center;color:#ccc;font-size:12px;background:#222}
 footer{text-align:center;color:#999;font-size:10px;padding:30px 10px;letter-spacing:1px}
+
+/* ADMIN BUTTON AT BOTTOM */
+.admin-bottom{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-top:35px;
+padding:22px 0;
+border-top:1px solid #ffffff15;
+}
+.admin-bottom .admin{
+padding:12px 35px;
+font-size:12px;
+min-width:170px;
+}
 
 /* PRODUCT DETAIL */
 .product-overlay{display:none;position:fixed;inset:0;z-index:20;background:#000c;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
@@ -293,6 +307,7 @@ body.sheet-open{overflow:hidden}
 .quick-btn{padding:12px 9px;font-size:10px}
 .page-heading{align-items:flex-start}
 }
+
 .menu-actions{
 display:flex;
 justify-content:flex-start;
@@ -339,22 +354,30 @@ color:white;
 </header>
 
 <main>
+
 <div class="top">
 <h1>منوی ما</h1>
-<button class="admin" onclick="openAdmin()">مدیریت منو</button>
 </div>
+
 <div class="menu-actions">
 <button onclick="openReviewSheet()">ثبت نظر</button>
 <button onclick="openReservationSheet()">رزرو میز</button>
 </div>
+
 <div class="menu-search">
 <span class="search-icon">⌕</span>
 <input id="menuSearch" type="search" placeholder="جستجوی قهوه، نوشیدنی و ..." oninput="searchMenu()" autocomplete="off">
 <button id="clearSearch" onclick="clearMenuSearch()" type="button">×</button>
 </div>
+
 <nav class="categories" id="categories"></nav>
 <div class="heading" id="sectionTitle">منوی محصولات</div>
 <section class="items" id="items"></section>
+
+<div class="admin-bottom">
+<button class="admin" onclick="openAdmin()">مدیریت منو</button>
+</div>
+
 <footer>assisted by ro_oko</footer>
 </main>
 
