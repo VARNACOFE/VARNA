@@ -25,9 +25,7 @@
 
 *{box-sizing:border-box}
 
-html{
-    scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
     margin:0;
@@ -37,9 +35,7 @@ body{
     -webkit-font-smoothing:antialiased;
 }
 
-button,input,select{
-    font-family:inherit;
-}
+button,input,select{font-family:inherit}
 
 header{
     background:
@@ -177,27 +173,45 @@ h1{
 
 .items{display:block}
 
+/* کارت مستقل دسته‌بندی */
+
 .menu-category{
     scroll-margin-top:85px;
-    margin-bottom:35px;
+    margin:0 0 22px;
+    padding:14px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#1b4c39,#143a2c);
+    border:1px solid rgba(200,169,75,.18);
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+    overflow:hidden;
+}
+
+.menu-category .heading{
+    margin:2px 0 12px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:rgba(11,41,31,.45);
 }
 
 .category-items{
     display:flex;
     flex-direction:column;
     gap:0;
+    padding:0 12px;
+    border-radius:13px;
+    background:rgba(11,41,31,.25);
 }
 
 .item{
-    border-bottom:1px solid #f2ce5225;
+    border-bottom:1px solid rgba(242,206,82,.18);
     padding:13px 0;
     cursor:pointer;
     transition:background .2s;
 }
 
-.item:active{
-    background:#ffffff08;
-}
+.item:last-child{border-bottom:none}
+
+.item:active{background:#ffffff08}
 
 .m-tap-row{
     display:flex;
@@ -322,9 +336,7 @@ footer{
     backdrop-filter:blur(3px);
 }
 
-.product-overlay.show{
-    display:flex;
-}
+.product-overlay.show{display:flex}
 
 .product-sheet{
     width:100%;
@@ -391,9 +403,7 @@ footer{
     margin-top:12px;
 }
 
-.product-detail-discount{
-    margin-top:10px;
-}
+.product-detail-discount{margin-top:10px}
 
 /* پنل مدیریت */
 
@@ -565,15 +575,51 @@ input[type=checkbox]{
     margin:12px 0;
 }
 
-.discount-box .field{
-    margin:8px 0;
-}
+.discount-box .field{margin:8px 0}
 
 .discount-preview{
     font-size:11px;
     color:#8b3325;
     line-height:2;
     min-height:20px;
+}
+
+/* جست‌وجوی پنل مدیریت */
+
+.admin-search-wrap{
+    margin:14px 0 10px;
+}
+
+#adminSearch{
+    width:100%;
+    padding:12px 15px;
+    border:1px solid #d7ceb1;
+    border-radius:12px;
+    background:#fffdf5;
+    color:#173b2e;
+    font-family:inherit;
+    font-size:12px;
+    outline:none;
+}
+
+#adminSearch:focus{
+    border-color:#a88b39;
+    box-shadow:0 0 0 3px #c8a94b20;
+}
+
+#adminSearch::placeholder{color:#958b70}
+
+.admin-search-count{
+    font-size:10px;
+    color:#82744f;
+    margin:7px 3px 0;
+}
+
+.admin-no-results{
+    padding:18px 10px;
+    text-align:center;
+    color:#82744f;
+    font-size:11px;
 }
 
 @media(max-width:420px){
@@ -740,6 +786,17 @@ input[type=checkbox]{
                 <button class="secondary" onclick="resetForm()">فرم جدید</button>
             </div>
 
+            <!-- جست‌وجوی محصولات مدیریت -->
+            <div class="admin-search-wrap">
+                <input
+                    id="adminSearch"
+                    type="search"
+                    placeholder="جست‌وجوی نام محصول، دسته‌بندی یا توضیحات..."
+                    autocomplete="off"
+                >
+                <div id="adminSearchCount" class="admin-search-count"></div>
+            </div>
+
             <div class="admin-list" id="adminList"></div>
         </div>
     </div>
@@ -769,6 +826,15 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 const money = n => Number(n || 0).toLocaleString("fa-IR");
+
+function normalizeSearch(value){
+    return String(value || "")
+        .toLowerCase()
+        .replace(/ي/g,"ی")
+        .replace(/ك/g,"ک")
+        .replace(/\s+/g," ")
+        .trim();
+}
 
 function getSalePrice(p){
     const sale = Number(p.sale_price);
@@ -1268,20 +1334,54 @@ async function deleteProduct(id){
     resetForm();
 }
 
+/* نمایش و جست‌وجوی محصولات پنل مدیریت */
+
 function renderAdmin(){
     const el = document.getElementById('adminList');
     if(!el || !currentUser) return;
 
-    const adminProducts = [...products].sort((a,b) =>
-        Number(a.sort_order ?? 100) - Number(b.sort_order ?? 100)
-    );
+    const searchInput = document.getElementById('adminSearch');
+    const searchTerm = normalizeSearch(searchInput?.value || "");
+
+    const adminProducts = [...products]
+        .sort((a,b) =>
+            Number(a.sort_order ?? 100) - Number(b.sort_order ?? 100)
+        )
+        .filter(p => {
+            const searchableText = normalizeSearch(
+                `${p.name || ""} ${p.category || ""} ${p.description || ""}`
+            );
+
+            return searchableText.includes(searchTerm);
+        });
+
+    const countEl = document.getElementById('adminSearchCount');
+
+    if(countEl){
+        countEl.textContent = searchTerm
+            ? `${adminProducts.length.toLocaleString('fa-IR')} محصول پیدا شد`
+            : `تعداد محصولات: ${products.length.toLocaleString('fa-IR')}`;
+    }
+
+    if(adminProducts.length === 0){
+        el.innerHTML = `
+            <div class="admin-no-results">
+                محصولی با این عبارت پیدا نشد.
+            </div>
+        `;
+        return;
+    }
 
     el.innerHTML =
-        '<b>محصولات نمایش‌داده‌شده (' + products.length + ')</b>' +
+        '<b>محصولات (' + adminProducts.length + ')</b>' +
         adminProducts.map(p => `
             <div class="admin-row">
                 <span>
                     ${esc(p.name)} — ${money(getSalePrice(p) ?? p.price)} تومان
+                    <br>
+                    <small style="color:#82744f">
+                        دسته: ${esc(p.category || "بدون دسته")}
+                    </small>
                     ${getSalePrice(p) !== null ? '<br><small style="color:#a33">دارای تخفیف</small>' : ''}
                     <br>
                     <small style="color:#8b7134">
@@ -1293,6 +1393,12 @@ function renderAdmin(){
             </div>
         `).join('');
 }
+
+/* جست‌وجو با هر بار تایپ */
+
+document.getElementById('adminSearch').addEventListener('input',function(){
+    renderAdmin();
+});
 
 db.auth.onAuthStateChange((_event,session) => {
     currentUser = session?.user || null;
