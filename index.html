@@ -1,93 +1,957 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123c2e"><title>Ravna | We make happiness</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c2e">
+<title>RAVNA | We make happiness</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--g:#123c2e;--g2:#1b4c39;--y:#f2ce52;--cream:#f6f1df;--muted:#e1d8b9}
-*{box-sizing:border-box}body{margin:0;background:var(--g);color:var(--y);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(145deg,#0c2c22,#1b513d);padding:30px 16px 25px;text-align:center;border-bottom:1px solid #f2ce5244}
-.brand{font:700 46px Georgia,serif;letter-spacing:5px}.tag{font:italic 14px Georgia,serif;margin-top:7px}.kicker{font-size:11px;color:#f6e6a3;margin-top:15px}
-main{max-width:900px;margin:auto;padding:20px 14px 75px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font-size:19px;margin:0}.admin{border:1px solid var(--y);background:transparent;color:var(--y);border-radius:22px;padding:9px 14px;font:12px Tahoma;cursor:pointer}
-.categories{display:flex;gap:8px;overflow:auto;padding:19px 0 13px;scrollbar-width:none}
-.categories button{white-space:nowrap;border:1px solid #d9b94488;background:transparent;color:var(--y);border-radius:22px;padding:9px 14px;font:12px Tahoma;cursor:pointer}
-.categories button.active{background:var(--y);color:var(--g);font-weight:bold}
-.heading{font-size:13px;color:#f8e7a1;margin:14px 2px}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.item{background:var(--g2);border:1px solid #eac64c44;border-radius:14px;overflow:hidden}
-.photo{height:118px;background:#244f3d;display:flex;align-items:center;justify-content:center;color:#e8d78d;font-size:11px}
-.photo img{width:100%;height:100%;object-fit:cover}.info{padding:11px}.info h3{font-size:13px;margin:0 0 7px;color:var(--y)}
-.desc{font-size:10px;color:#e0d9bd;line-height:1.8;min-height:12px}.price{font-weight:bold;color:var(--y);font-size:12px;margin-top:9px}
-.empty{grid-column:1/-1;border:1px dashed #eac64c88;border-radius:13px;padding:25px;text-align:center;color:#e8dcae;font-size:12px}
-footer{text-align:center;color:#d6c47e;font-size:10px;padding:25px}
-.modal{display:none;position:fixed;inset:0;background:#06140fc9;z-index:5;padding:12px;overflow:auto}.modal.show{display:block}
-.panel{max-width:550px;margin:20px auto;background:var(--cream);color:#173b2e;border-radius:17px;padding:17px}
-.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:17px;margin:0}.close{border:0;border-radius:50%;width:32px;height:32px;cursor:pointer}
-.note{background:#eee5c9;border-radius:9px;padding:10px;font-size:10px;line-height:1.9;margin:12px 0;color:#5b543d}
-.field{display:grid;gap:6px;margin:9px 0}label{font-size:11px}input,select{width:100%;padding:10px;border:1px solid #d7ceb1;border-radius:8px;background:#fffdf5;font:12px Tahoma}
-.actions{display:flex;gap:8px;margin-top:11px}.primary,.secondary,.danger{border:0;border-radius:9px;padding:10px 12px;font:12px Tahoma;cursor:pointer}
-.primary{background:#173b2e;color:#f2ce52;flex:1}.secondary{background:#e5dec8;color:#173b2e}.danger{background:#f2d8ce;color:#8b3325}
-.admin-list{border-top:1px solid #ddd2b4;margin-top:16px;padding-top:10px}.admin-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid #e5ddc8;padding:8px 0;font-size:10px}.admin-row span{flex:1}.tiny{font-size:10px;padding:7px}
-@media(min-width:620px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:145px}}
-.field input[type=file]{padding:8px}.status{font-size:11px;margin:10px 0;color:#6b5b32}.login-box{border:1px solid #d7ceb1;border-radius:10px;padding:12px;margin:12px 0}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+:root{
+ --g:#123c2e;
+ --g2:#1b4c39;
+ --g3:#0b291f;
+ --y:#f2ce52;
+ --cream:#f6f1df;
+ --muted:#e1d8b9;
+ --gold:#c8a94b;
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:var(--g);
+ color:var(--cream);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ -webkit-font-smoothing:antialiased;
+}
+
+button,input,select{
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+}
+
+header{
+ background:
+ radial-gradient(ellipse at top,#286044 0%,transparent 65%),
+ linear-gradient(145deg,#091f18,#123c2e 65%,#1b4c39);
+ padding:36px 16px 27px;
+ text-align:center;
+ border-bottom:1px solid #f2ce5255;
+ position:relative;
+ overflow:hidden;
+}
+
+header:after{
+ content:"";
+ position:absolute;
+ bottom:0;
+ left:10%;
+ right:10%;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--y),transparent);
+}
+
+.brand-logo{
+ width:125px;
+ height:125px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 10px;
+ filter:drop-shadow(0 5px 15px #0005);
+}
+
+.brand{
+ color:var(--y);
+ font-family:Georgia,serif;
+ font-size:42px;
+ font-weight:bold;
+ letter-spacing:7px;
+}
+
+.tag{
+ color:#f6e6a3;
+ font:italic 14px Georgia,serif;
+ margin-top:7px;
+ letter-spacing:1px;
+}
+
+.kicker{
+ font-size:11px;
+ color:#d8c68a;
+ margin-top:18px;
+ letter-spacing:1px;
+}
+
+main{
+ max-width:950px;
+ margin:auto;
+ padding:25px 15px 70px;
+}
+
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+h1{
+ font-size:20px;
+ font-weight:800;
+ color:var(--cream);
+ margin:0;
+}
+
+.admin{
+ border:1px solid var(--y);
+ background:#f2ce5210;
+ color:var(--y);
+ border-radius:30px;
+ padding:10px 17px;
+ font-size:11px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.admin:hover{
+ background:var(--y);
+ color:var(--g);
+}
+
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:22px 0 15px;
+ scrollbar-width:none;
+ scroll-behavior:smooth;
+}
+
+.categories::-webkit-scrollbar{display:none}
+
+.categories button{
+ white-space:nowrap;
+ border:1px solid #d9b94466;
+ background:#ffffff08;
+ color:var(--cream);
+ border-radius:30px;
+ padding:10px 18px;
+ font-size:12px;
+ font-weight:600;
+ cursor:pointer;
+ transition:.22s;
+}
+
+.categories button.active{
+ background:var(--y);
+ color:var(--g);
+ border-color:var(--y);
+ font-weight:800;
+ box-shadow:0 4px 14px #f2ce5230;
+}
+
+.heading{
+ font-size:14px;
+ font-weight:700;
+ color:var(--y);
+ margin:18px 2px 15px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.heading:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(90deg,transparent,#f2ce5266);
+}
+
+.items{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+}
+
+.item{
+ background:linear-gradient(145deg,#20533e,#153b2d);
+ border:1px solid #eac64c40;
+ border-radius:17px;
+ overflow:hidden;
+ transition:transform .2s,border-color .2s,box-shadow .2s;
+ box-shadow:0 5px 15px #061a1240;
+}
+
+.item:active{
+ transform:scale(.985);
+}
+
+.photo{
+ height:135px;
+ background:linear-gradient(145deg,#28563f,#173b2c);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#e8d78d;
+ font-size:11px;
+ overflow:hidden;
+ position:relative;
+}
+
+.photo img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .35s;
+}
+
+.item:hover .photo img{
+ transform:scale(1.04);
+}
+
+.info{
+ padding:13px;
+}
+
+.info h3{
+ font-size:13px;
+ font-weight:800;
+ margin:0 0 8px;
+ color:var(--cream);
+ line-height:1.9;
+}
+
+.desc{
+ font-size:10px;
+ color:#d7d2bd;
+ line-height:2;
+ min-height:12px;
+}
+
+.price{
+ font-weight:800;
+ color:var(--y);
+ font-size:13px;
+ margin-top:11px;
+ padding-top:9px;
+ border-top:1px solid #f2ce5220;
+}
+
+.empty{
+ grid-column:1/-1;
+ border:1px dashed #eac64c88;
+ border-radius:15px;
+ padding:30px 15px;
+ text-align:center;
+ color:#e8dcae;
+ font-size:12px;
+ background:#ffffff08;
+}
+
+footer{
+ text-align:center;
+ color:#d6c47e;
+ font-size:10px;
+ padding:30px 10px;
+ letter-spacing:1px;
+}
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#06140fd9;
+ z-index:5;
+ padding:12px;
+ overflow:auto;
+ backdrop-filter:blur(5px);
+}
+
+.modal.show{display:block}
+
+.panel{
+ max-width:550px;
+ margin:20px auto;
+ background:var(--cream);
+ color:#173b2e;
+ border-radius:19px;
+ padding:19px;
+ box-shadow:0 15px 60px #0005;
+}
+
+.panel-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.panel h2{
+ font-size:17px;
+ margin:0;
+ font-weight:800;
+}
+
+.close{
+ border:0;
+ background:#e5dec8;
+ color:#173b2e;
+ border-radius:50%;
+ width:34px;
+ height:34px;
+ font-size:20px;
+ cursor:pointer;
+}
+
+.note{
+ background:#eee5c9;
+ border-radius:10px;
+ padding:12px;
+ font-size:10px;
+ line-height:2;
+ margin:14px 0;
+ color:#5b543d;
+}
+
+.field{
+ display:grid;
+ gap:7px;
+ margin:11px 0;
+}
+
+label{font-size:11px}
+
+input,select{
+ width:100%;
+ padding:11px;
+ border:1px solid #d7ceb1;
+ border-radius:9px;
+ background:#fffdf5;
+ color:#173b2e;
+ font-size:12px;
+ outline:none;
+}
+
+input:focus,select:focus{
+ border-color:#a88b39;
+ box-shadow:0 0 0 3px #c8a94b20;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ margin-top:13px;
+}
+
+.primary,.secondary,.danger{
+ border:0;
+ border-radius:9px;
+ padding:11px 13px;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.primary{
+ background:#173b2e;
+ color:#f2ce52;
+ flex:1;
+}
+
+.secondary{
+ background:#e5dec8;
+ color:#173b2e;
+}
+
+.danger{
+ background:#f2d8ce;
+ color:#8b3325;
+}
+
+.admin-list{
+ border-top:1px solid #ddd2b4;
+ margin-top:17px;
+ padding-top:12px;
+}
+
+.admin-row{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ border-bottom:1px solid #e5ddc8;
+ padding:9px 0;
+ font-size:10px;
+}
+
+.admin-row span{flex:1}
+
+.tiny{
+ font-size:10px;
+ padding:7px 9px;
+}
+
+.field input[type=file]{
+ padding:8px;
+}
+
+.status{
+ font-size:11px;
+ margin:10px 0;
+ color:#6b5b32;
+}
+
+.login-box{
+ border:1px solid #d7ceb1;
+ border-radius:10px;
+ padding:13px;
+ margin:12px 0;
+}
+
+.admin-tools{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:10px 0;
+}
+
+@media(min-width:620px){
+ .items{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+ }
+ .photo{height:165px}
+ .brand-logo{width:145px;height:145px}
+ main{padding-top:30px}
+}
+
+@media(max-width:380px){
+ .items{gap:9px}
+ .info{padding:10px}
+ .info h3{font-size:12px}
+ .photo{height:115px}
+ .brand-logo{width:105px;height:105px}
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
 <body>
-<header><div class="brand">RAVNA</div><div class="tag">We make happiness</div><div class="kicker">منوی دیجیتال کافه</div></header>
-<main><div class="top"><h1>منوی ما</h1><button class="admin" onclick="openAdmin()">مدیریت منو</button></div>
-<nav class="categories" id="categories"></nav><div class="heading" id="sectionTitle">همه محصولات</div>
-<section class="items" id="items"></section><footer>RAVNA · لحظه‌های خوش‌طعم</footer></main>
-<div class="modal" id="modal"><div class="panel">
-<div class="panel-head"><h2>مدیریت محصولات Ravna</h2><button class="close" onclick="closeAdmin()">×</button></div>
-<div class="note">برای مدیریت، با ایمیل و رمز مدیر وارد شو. مشتری‌ها فقط منو را می‌بینند. اطلاعات محصولات در دیتابیس آنلاین ذخیره می‌شود.</div>
-<div id="loginBox" class="login-box">
- <div class="field"><label>ایمیل مدیر</label><input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر"></div>
- <div class="field"><label>رمز عبور</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
- <button class="primary" onclick="loginAdmin()">ورود مدیر</button>
+
+<header>
+ <img class="brand-logo" src="assets/logo.png" alt="RAVNA Logo"
+ onerror="this.style.display='none'">
+ <div class="tag">We make happiness</div>
+ <div class="kicker">منوی دیجیتال کافه</div>
+</header>
+
+<main>
+ <div class="top">
+  <h1>منوی ما</h1>
+  <button class="admin" onclick="openAdmin()">مدیریت منو</button>
+ </div>
+
+ <nav class="categories" id="categories"></nav>
+
+ <div class="heading" id="sectionTitle">منوی محصولات</div>
+
+ <section class="items" id="items"></section>
+
+ <footer>RAVNA · لحظه‌های خوش‌طعم</footer>
+</main>
+
+<div class="modal" id="modal">
+ <div class="panel">
+
+  <div class="panel-head">
+   <h2>مدیریت محصولات Ravna</h2>
+   <button class="close" onclick="closeAdmin()">×</button>
+  </div>
+
+  <div class="note">
+   برای مدیریت، با ایمیل و رمز مدیر وارد شو.
+   مشتری‌ها فقط منو را می‌بینند.
+   اطلاعات محصولات در دیتابیس آنلاین ذخیره می‌شود.
+  </div>
+
+  <div id="loginBox" class="login-box">
+   <div class="field">
+    <label>ایمیل مدیر</label>
+    <input id="adminEmail" type="email" autocomplete="username" placeholder="ایمیل حساب مدیر">
+   </div>
+
+   <div class="field">
+    <label>رمز عبور</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور">
+   </div>
+
+   <button class="primary" onclick="loginAdmin()">ورود مدیر</button>
+  </div>
+
+  <div id="manageBox" style="display:none">
+
+   <div class="admin-tools">
+    <button class="secondary tiny" onclick="logoutAdmin()">خروج از حساب</button>
+    <button class="secondary tiny" onclick="importInitialProducts()">انتقال ۶۳ محصول اولیه به دیتابیس (فقط یک‌بار)</button>
+   </div>
+
+   <div id="adminStatus" class="status"></div>
+
+   <input id="editId" type="hidden">
+
+   <div class="field">
+    <label>نام محصول</label>
+    <input id="pName" placeholder="نام محصول">
+   </div>
+
+   <div class="field">
+    <label>دسته‌بندی</label>
+    <select id="pCategory"></select>
+   </div>
+
+   <div class="field">
+    <label>قیمت (تومان)</label>
+    <input id="pPrice" type="number" min="0">
+   </div>
+
+   <div class="field">
+    <label>توضیح</label>
+    <input id="pDesc" placeholder="اختیاری">
+   </div>
+
+   <div class="field">
+    <label>لینک عکس (اختیاری)</label>
+    <input id="pImage" type="url" placeholder="https://...">
+   </div>
+
+   <div class="field">
+    <label>یا انتخاب عکس از دستگاه</label>
+    <input id="pFile" type="file" accept="image/jpeg,image/png,image/webp">
+   </div>
+
+   <div class="field">
+    <label>
+     <input id="pAvailable" type="checkbox" checked style="width:auto">
+     محصول موجود است
+    </label>
+   </div>
+
+   <div class="actions">
+    <button class="primary" onclick="saveProduct()">ذخیره محصول</button>
+    <button class="secondary" onclick="resetForm()">فرم جدید</button>
+   </div>
+
+   <div class="admin-list" id="adminList"></div>
+
+  </div>
+ </div>
 </div>
-<div id="manageBox" style="display:none">
- <div class="admin-tools"><button class="secondary tiny" onclick="logoutAdmin()">خروج از حساب</button><button class="secondary tiny" onclick="importInitialProducts()">انتقال ۶۳ محصول اولیه به دیتابیس (فقط یک‌بار)</button></div>
- <div id="adminStatus" class="status"></div>
- <input id="editId" type="hidden">
-<div class="field"><label>نام محصول</label><input id="pName" placeholder="نام محصول"></div>
-<div class="field"><label>دسته‌بندی</label><select id="pCategory"></select></div>
-<div class="field"><label>قیمت (تومان)</label><input id="pPrice" type="number" min="0"></div>
-<div class="field"><label>توضیح</label><input id="pDesc" placeholder="اختیاری"></div>
-<div class="field"><label>لینک عکس (اختیاری)</label><input id="pImage" type="url" placeholder="https://..."></div><div class="field"><label>یا انتخاب عکس از دستگاه</label><input id="pFile" type="file" accept="image/jpeg,image/png,image/webp"></div><div class="field"><label><input id="pAvailable" type="checkbox" checked style="width:auto"> محصول موجود است</label></div>
-<div class="actions"><button class="primary" onclick="saveProduct()">ذخیره محصول</button><button class="secondary" onclick="resetForm()">فرم جدید</button></div>
-<div class="admin-list" id="adminList"></div>
-</div></div></div>
-<script>
-const initial=[{"id": 1, "name": "اسپرسو اسپشیال", "category": "بار اسپرسو", "price": 255000, "desc": "", "image": ""}, {"id": 2, "name": "اسپرسو کامرشیال", "category": "بار اسپرسو", "price": 165000, "desc": "", "image": ""}, {"id": 3, "name": "آمریکانو", "category": "بار اسپرسو", "price": 185000, "desc": "", "image": ""}, {"id": 4, "name": "کاپوچینو", "category": "بار اسپرسو", "price": 265000, "desc": "", "image": ""}, {"id": 5, "name": "لاته", "category": "بار اسپرسو", "price": 295000, "desc": "", "image": ""}, {"id": 6, "name": "لاته با سیروپ", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 7, "name": "موکا", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 8, "name": "کارامل ماکیاتو", "category": "بار اسپرسو", "price": 315000, "desc": "", "image": ""}, {"id": 9, "name": "آفوگاتو", "category": "بار اسپرسو", "price": 325000, "desc": "", "image": ""}, {"id": 10, "name": "هات چاکلت", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 11, "name": "هات پینات", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 12, "name": "هات مارشمالو", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 13, "name": "هات چی‌پف", "category": "بار گرم", "price": 325000, "desc": "", "image": ""}, {"id": 14, "name": "هات پسته", "category": "بار گرم", "price": 365000, "desc": "", "image": ""}, {"id": 15, "name": "شیر بیسکوییت", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 16, "name": "چای ماسالا", "category": "بار گرم", "price": 285000, "desc": "", "image": ""}, {"id": 17, "name": "ماچا لاته", "category": "ماچا و اسپیرولینا", "price": 335000, "desc": "", "image": ""}, {"id": 18, "name": "آیس لاته ماچا", "category": "ماچا و اسپیرولینا", "price": 345000, "desc": "", "image": ""}, {"id": 19, "name": "آیس ماچا با سیروپ", "category": "ماچا و اسپیرولینا", "price": 355000, "desc": "", "image": ""}, {"id": 20, "name": "اسپیرولینا لاته", "category": "ماچا و اسپیرولینا", "price": 335000, "desc": "", "image": ""}, {"id": 21, "name": "آیس اسپیرولینا لاته", "category": "ماچا و اسپیرولینا", "price": 355000, "desc": "", "image": ""}, {"id": 22, "name": "آیس اسپیرولینا با سیروپ", "category": "ماچا و اسپیرولینا", "price": 375000, "desc": "", "image": ""}, {"id": 23, "name": "آیس لاته", "category": "بار سرد", "price": 305000, "desc": "", "image": ""}, {"id": 24, "name": "آیس لاته با سیروپ", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 25, "name": "آیس کارامل ماکیاتو", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 26, "name": "آیس موکا", "category": "بار سرد", "price": 325000, "desc": "", "image": ""}, {"id": 27, "name": "آیس آمریکانو", "category": "بار سرد", "price": 205000, "desc": "", "image": ""}, {"id": 28, "name": "آیس آمریکانو اورنج", "category": "بار سرد", "price": 225000, "desc": "", "image": ""}, {"id": 29, "name": "آیس آمریکانو لمون", "category": "بار سرد", "price": 225000, "desc": "", "image": ""}, {"id": 30, "name": "شیک نوتلا", "category": "بار شیک", "price": 380000, "desc": "", "image": ""}, {"id": 31, "name": "شیک کره بیسکوییت", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 32, "name": "شیک کهکشانی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 33, "name": "شیک وانیل", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 34, "name": "شیک پسته", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 35, "name": "شیک بادام‌زمینی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 36, "name": "شیک توت‌فرنگی", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 37, "name": "شیک اسپرسو", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 38, "name": "شیک پروتئین", "category": "بار شیک", "price": 400000, "desc": "", "image": ""}, {"id": 39, "name": "شیک لوتوس", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 40, "name": "شیک اورئو", "category": "بار شیک", "price": 385000, "desc": "", "image": ""}, {"id": 41, "name": "شیک ترش", "category": "بار شیک", "price": 360000, "desc": "", "image": ""}, {"id": 42, "name": "پنینی هات‌داگ", "category": "پنینی و غذا", "price": 465000, "desc": "", "image": ""}, {"id": 43, "name": "پنینی چیکن", "category": "پنینی و غذا", "price": 495000, "desc": "", "image": ""}, {"id": 44, "name": "پنینی رست‌بیف", "category": "پنینی و غذا", "price": 550000, "desc": "", "image": ""}, {"id": 45, "name": "سیب‌زمینی سرخ‌کرده", "category": "پنینی و غذا", "price": 285000, "desc": "", "image": ""}, {"id": 46, "name": "سیب‌زمینی با سس دیپ", "category": "پنینی و غذا", "price": 335000, "desc": "", "image": ""}, {"id": 47, "name": "سیب‌زمینی مخصوص وارنا", "category": "پنینی و غذا", "price": 550000, "desc": "", "image": ""}, {"id": 48, "name": "چیزکیک", "category": "کیک و دسر", "price": 225000, "desc": "", "image": ""}, {"id": 49, "name": "چیزکیک سن سباستین", "category": "کیک و دسر", "price": 255000, "desc": "", "image": ""}, {"id": 50, "name": "چیزکیک اورئو", "category": "کیک و دسر", "price": 275000, "desc": "", "image": ""}, {"id": 51, "name": "رول نیویورکی", "category": "کیک و دسر", "price": 300000, "desc": "", "image": ""}, {"id": 52, "name": "کروسان", "category": "کیک و دسر", "price": 200000, "desc": "", "image": ""}, {"id": 53, "name": "تیرامیسو", "category": "کیک و دسر", "price": 280000, "desc": "", "image": ""}, {"id": 54, "name": "دنیش کرم‌دار", "category": "کیک و دسر", "price": 280000, "desc": "", "image": ""}, {"id": 55, "name": "تارت توت‌فرنگی", "category": "کیک و دسر", "price": 305000, "desc": "", "image": ""}, {"id": 56, "name": "تارت نوتلا گردو", "category": "کیک و دسر", "price": 295000, "desc": "", "image": ""}, {"id": 57, "name": "کاپ‌کیک بزرگ", "category": "کیک و دسر", "price": 350000, "desc": "", "image": ""}, {"id": 58, "name": "کاپ‌کیک کوچک", "category": "کیک و دسر", "price": 300000, "desc": "", "image": ""}, {"id": 59, "name": "کیک خیس شکلاتی (اسلایسی)", "category": "کیک و دسر", "price": 185000, "desc": "", "image": ""}, {"id": 60, "name": "دجاوو", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 61, "name": "لاو", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 62, "name": "آدامس دارچین", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}, {"id": 63, "name": "هندوانه یخ", "category": "قلیان عربی", "price": 280000, "desc": "", "image": ""}];
+
+<script>const initial=[
+{"id":1,"name":"اسپرسو اسپشیال","category":"بار اسپرسو","price":255000,"desc":"","image":""},
+{"id":2,"name":"اسپرسو کامرشیال","category":"بار اسپرسو","price":165000,"desc":"","image":""},
+{"id":3,"name":"آمریکانو","category":"بار اسپرسو","price":185000,"desc":"","image":""},
+{"id":4,"name":"کاپوچینو","category":"بار اسپرسو","price":265000,"desc":"","image":""},
+{"id":5,"name":"لاته","category":"بار اسپرسو","price":295000,"desc":"","image":""},
+{"id":6,"name":"لاته با سیروپ","category":"بار اسپرسو","price":315000,"desc":"","image":""},
+{"id":7,"name":"موکا","category":"بار اسپرسو","price":315000,"desc":"","image":""},
+{"id":8,"name":"کارامل ماکیاتو","category":"بار اسپرسو","price":315000,"desc":"","image":""},
+{"id":9,"name":"آفوگاتو","category":"بار اسپرسو","price":325000,"desc":"","image":""},
+{"id":10,"name":"هات چاکلت","category":"بار گرم","price":285000,"desc":"","image":""},
+{"id":11,"name":"هات پینات","category":"بار گرم","price":325000,"desc":"","image":""},
+{"id":12,"name":"هات مارشمالو","category":"بار گرم","price":325000,"desc":"","image":""},
+{"id":13,"name":"هات چی‌پف","category":"بار گرم","price":325000,"desc":"","image":""},
+{"id":14,"name":"هات پسته","category":"بار گرم","price":365000,"desc":"","image":""},
+{"id":15,"name":"شیر بیسکوییت","category":"بار گرم","price":285000,"desc":"","image":""},
+{"id":16,"name":"چای ماسالا","category":"بار گرم","price":285000,"desc":"","image":""},
+{"id":17,"name":"ماچا لاته","category":"ماچا و اسپیرولینا","price":335000,"desc":"","image":""},
+{"id":18,"name":"آیس لاته ماچا","category":"ماچا و اسپیرولینا","price":345000,"desc":"","image":""},
+{"id":19,"name":"آیس ماچا با سیروپ","category":"ماچا و اسپیرولینا","price":355000,"desc":"","image":""},
+{"id":20,"name":"اسپیرولینا لاته","category":"ماچا و اسپیرولینا","price":335000,"desc":"","image":""},
+{"id":21,"name":"آیس اسپیرولینا لاته","category":"ماچا و اسپیرولینا","price":355000,"desc":"","image":""},
+{"id":22,"name":"آیس اسپیرولینا با سیروپ","category":"ماچا و اسپیرولینا","price":375000,"desc":"","image":""},
+{"id":23,"name":"آیس لاته","category":"بار سرد","price":305000,"desc":"","image":""},
+{"id":24,"name":"آیس لاته با سیروپ","category":"بار سرد","price":325000,"desc":"","image":""},
+{"id":25,"name":"آیس کارامل ماکیاتو","category":"بار سرد","price":325000,"desc":"","image":""},
+{"id":26,"name":"آیس موکا","category":"بار سرد","price":325000,"desc":"","image":""},
+{"id":27,"name":"آیس آمریکانو","category":"بار سرد","price":205000,"desc":"","image":""},
+{"id":28,"name":"آیس آمریکانو اورنج","category":"بار سرد","price":225000,"desc":"","image":""},
+{"id":29,"name":"آیس آمریکانو لمون","category":"بار سرد","price":225000,"desc":"","image":""},
+{"id":30,"name":"شیک نوتلا","category":"بار شیک","price":380000,"desc":"","image":""},
+{"id":31,"name":"شیک کره بیسکوییت","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":32,"name":"شیک کهکشانی","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":33,"name":"شیک وانیل","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":34,"name":"شیک پسته","category":"بار شیک","price":385000,"desc":"","image":""},
+{"id":35,"name":"شیک بادام‌زمینی","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":36,"name":"شیک توت‌فرنگی","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":37,"name":"شیک اسپرسو","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":38,"name":"شیک پروتئین","category":"بار شیک","price":400000,"desc":"","image":""},
+{"id":39,"name":"شیک لوتوس","category":"بار شیک","price":385000,"desc":"","image":""},
+{"id":40,"name":"شیک اورئو","category":"بار شیک","price":385000,"desc":"","image":""},
+{"id":41,"name":"شیک ترش","category":"بار شیک","price":360000,"desc":"","image":""},
+{"id":42,"name":"پنینی هات‌داگ","category":"پنینی و غذا","price":465000,"desc":"","image":""},
+{"id":43,"name":"پنینی چیکن","category":"پنینی و غذا","price":495000,"desc":"","image":""},
+{"id":44,"name":"پنینی رست‌بیف","category":"پنینی و غذا","price":550000,"desc":"","image":""},
+{"id":45,"name":"سیب‌زمینی سرخ‌کرده","category":"پنینی و غذا","price":285000,"desc":"","image":""},
+{"id":46,"name":"سیب‌زمینی با سس دیپ","category":"پنینی و غذا","price":335000,"desc":"","image":""},
+{"id":47,"name":"سیب‌زمینی مخصوص وارنا","category":"پنینی و غذا","price":550000,"desc":"","image":""},
+{"id":48,"name":"چیزکیک","category":"کیک و دسر","price":225000,"desc":"","image":""},
+{"id":49,"name":"چیزکیک سن سباستین","category":"کیک و دسر","price":255000,"desc":"","image":""},
+{"id":50,"name":"چیزکیک اورئو","category":"کیک و دسر","price":275000,"desc":"","image":""},
+{"id":51,"name":"رول نیویورکی","category":"کیک و دسر","price":300000,"desc":"","image":""},
+{"id":52,"name":"کروسان","category":"کیک و دسر","price":200000,"desc":"","image":""},
+{"id":53,"name":"تیرامیسو","category":"کیک و دسر","price":280000,"desc":"","image":""},
+{"id":54,"name":"دنیش کرم‌دار","category":"کیک و دسر","price":280000,"desc":"","image":""},
+{"id":55,"name":"تارت توت‌فرنگی","category":"کیک و دسر","price":305000,"desc":"","image":""},
+{"id":56,"name":"تارت نوتلا گردو","category":"کیک و دسر","price":295000,"desc":"","image":""},
+{"id":57,"name":"کاپ‌کیک بزرگ","category":"کیک و دسر","price":350000,"desc":"","image":""},
+{"id":58,"name":"کاپ‌کیک کوچک","category":"کیک و دسر","price":300000,"desc":"","image":""},
+{"id":59,"name":"کیک خیس شکلاتی (اسلایسی)","category":"کیک و دسر","price":185000,"desc":"","image":""},
+{"id":60,"name":"دجاوو","category":"قلیان عربی","price":280000,"desc":"","image":""},
+{"id":61,"name":"لاو","category":"قلیان عربی","price":280000,"desc":"","image":""},
+{"id":62,"name":"آدامس دارچین","category":"قلیان عربی","price":280000,"desc":"","image":""},
+{"id":63,"name":"هندوانه یخ","category":"قلیان عربی","price":280000,"desc":"","image":""}
+];
+
 const SUPABASE_URL="https://fzqvbzjqpwopjwdkqevs.supabase.co";
 const SUPABASE_KEY="sb_publishable_FXey6QnBEMCOryKNkeEcgg_5oKhcxrO";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let products=[]; let active=""; let currentUser=null;
-const categories=()=>[...new Set(products.map(p=>p.category).filter(Boolean))];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[c]));
+
+let products=[];
+let active="";
+let currentUser=null;
+
+const categories=()=>[
+ ...new Set(products.map(p=>p.category).filter(Boolean))
+];
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+}[c]));
+
 const money=n=>Number(n||0).toLocaleString("fa-IR")+" تومان";
-function status(t){document.getElementById('adminStatus').textContent=t||''}
+
+function status(t){
+ document.getElementById('adminStatus').textContent=t||'';
+}
+
 function render(){
- document.getElementById("categories").innerHTML=categories().map(c=>`<button class="${c===active?'active':''}" onclick="choose('${esc(c)}')">${esc(c)}</button>`).join("");
- document.getElementById("sectionTitle").textContent=active;
+
+ document.getElementById("categories").innerHTML=
+ categories().map(c=>
+ `<button class="${c===active?'active':''}" onclick="choose('${esc(c)}')">${esc(c)}</button>`
+ ).join("");
+
+ document.getElementById("sectionTitle").textContent=active||"منوی محصولات";
+
  let list=products.filter(p=>p.category===active);
- document.getElementById("items").innerHTML=list.length?list.map(p=>`<article class="item"><div class="photo">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`:"تصویر محصول"}</div><div class="info"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||'')}</div><div class="price">${money(p.price)}</div></div></article>`).join(""):'<div class="empty">محصولی در این دسته نیست.</div>';
- document.getElementById("pCategory").innerHTML=[...new Set([...categories().filter(c=>c!=="همه"),"دسته جدید"])].map(c=>`<option>${esc(c)}</option>`).join("");
+
+ document.getElementById("items").innerHTML=
+ list.length?
+ list.map(p=>`
+ <article class="item">
+  <div class="photo">
+   ${p.image_url?
+    `<img src="${esc(p.image_url)}" alt="${esc(p.name)}"
+    onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`
+    :"تصویر محصول"}
+  </div>
+  <div class="info">
+   <h3>${esc(p.name)}</h3>
+   <div class="desc">${esc(p.description||'')}</div>
+   <div class="price">${money(p.price)}</div>
+  </div>
+ </article>
+ `).join("")
+ :'<div class="empty">محصولی در این دسته نیست.</div>';
+
+ document.getElementById("pCategory").innerHTML=[
+  ...new Set([...categories(),"دسته جدید"])
+ ].map(c=>`<option>${esc(c)}</option>`).join("");
+
  renderAdmin();
 }
-function choose(c){active=c;render()}
-async function loadProducts(){const {data,error}=await db.from('products').select('*').eq('is_available',true).order('created_at',{ascending:true});if(error){console.error(error);document.getElementById('items').innerHTML='<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';return}products=data||[]; active=categories()[0]||""; render()}
-async function openAdmin(){document.getElementById("modal").classList.add("show");const {data}=await db.auth.getSession();currentUser=data.session?.user||null;showAdminState()}
-function closeAdmin(){document.getElementById("modal").classList.remove("show")}
-function showAdminState(){document.getElementById('loginBox').style.display=currentUser?'none':'block';document.getElementById('manageBox').style.display=currentUser?'block':'none';if(currentUser){status('وارد شده‌اید: '+currentUser.email);renderAdmin()}}
-async function loginAdmin(){const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;const {data,error}=await db.auth.signInWithPassword({email,password});if(error){alert('ورود ناموفق: '+error.message);return}currentUser=data.user;showAdminState()}
-async function logoutAdmin(){await db.auth.signOut();currentUser=null;showAdminState()}
-function resetForm(){["editId","pName","pPrice","pDesc","pImage","pFile"].forEach(id=>document.getElementById(id).value="");document.getElementById('pAvailable').checked=true}
-async function uploadSelectedImage(){const file=document.getElementById('pFile').files[0];if(!file)return document.getElementById('pImage').value.trim();if(file.size>5*1024*1024)throw new Error('عکس باید کمتر از ۵ مگابایت باشد.');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=Date.now()+'-'+safe;const {error}=await db.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return db.storage.from('product-images').getPublicUrl(path).data.publicUrl}
-async function saveProduct(){if(!currentUser){alert('ابتدا وارد حساب مدیر شوید.');return}let name=document.getElementById('pName').value.trim(),price=Number(document.getElementById('pPrice').value),cat=document.getElementById('pCategory').value;if(cat==='دسته جدید')cat=prompt('نام دسته‌بندی جدید را وارد کن:')||'';if(!name||!cat||!Number.isFinite(price)||price<0){alert('نام، دسته‌بندی و قیمت معتبر وارد کن.');return}try{status('در حال ذخیره...');const image_url=await uploadSelectedImage();const row={name,category:cat,price,description:document.getElementById('pDesc').value.trim(),image_url,is_available:document.getElementById('pAvailable').checked};const id=document.getElementById('editId').value;let result=id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row);if(result.error)throw result.error;resetForm();await loadProducts();status('محصول با موفقیت ذخیره شد.')}catch(e){alert('خطا در ذخیره: '+e.message);status('ذخیره انجام نشد.')}}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById('editId').value=p.id;document.getElementById('pName').value=p.name;document.getElementById('pCategory').value=p.category;document.getElementById('pPrice').value=p.price;document.getElementById('pDesc').value=p.description||'';document.getElementById('pImage').value=p.image_url||'';document.getElementById('pAvailable').checked=p.is_available!==false;document.getElementById('pName').focus()}
-async function deleteProduct(id){if(!currentUser||!confirm('این محصول حذف شود؟'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){alert('خطا: '+error.message);return}await loadProducts()}
-function renderAdmin(){let el=document.getElementById('adminList');if(!el||!currentUser)return;el.innerHTML='<b>محصولات ثبت‌شده ('+products.length+')</b>'+products.map(p=>`<div class="admin-row"><span>${esc(p.name)} — ${money(p.price)}</span><button class="secondary tiny" onclick="editProduct('${p.id}')">ویرایش</button><button class="danger tiny" onclick="deleteProduct('${p.id}')">حذف</button></div>`).join('')}
-async function importInitialProducts(){if(!currentUser)return;const {count,error}=await db.from('products').select('*',{count:'exact',head:true});if(error){alert(error.message);return}if(count>0){alert('جدول خالی نیست؛ برای جلوگیری از ثبت تکراری، انتقال انجام نشد.');return}const rows=initial.map(p=>({name:p.name,category:p.category,price:p.price,description:p.desc||'',image_url:p.image||'',is_available:true}));const {error:insertError}=await db.from('products').insert(rows);if(insertError){alert('خطا در انتقال: '+insertError.message);return}alert('۶۳ محصول اولیه منتقل شدند. قیمت‌ها را با منوی اصلی تطبیق بده.');await loadProducts()}
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;showAdminState()});
+
+function choose(c){
+ active=c;
+ render();
+}
+
+async function loadProducts(){
+
+ const {data,error}=await db
+ .from('products')
+ .select('*')
+ .eq('is_available',true)
+ .order('created_at',{ascending:true});
+
+ if(error){
+  console.error(error);
+  document.getElementById('items').innerHTML=
+  '<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
+  return;
+ }
+
+ products=data||[];
+
+ if(!categories().includes(active)){
+  active=categories()[0]||"";
+ }
+
+ render();
+}
+
+async function openAdmin(){
+
+ document.getElementById("modal").classList.add("show");
+
+ const {data}=await db.auth.getSession();
+
+ currentUser=data.session?.user||null;
+
+ showAdminState();
+}
+
+function closeAdmin(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+function showAdminState(){
+
+ document.getElementById('loginBox').style.display=currentUser?'none':'block';
+
+ document.getElementById('manageBox').style.display=currentUser?'block':'none';
+
+ if(currentUser){
+  status('وارد شده‌اید: '+currentUser.email);
+  renderAdmin();
+ }
+}
+
+async function loginAdmin(){
+
+ const email=document.getElementById('adminEmail').value.trim();
+
+ const password=document.getElementById('adminPassword').value;
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  alert('ورود ناموفق: '+error.message);
+  return;
+ }
+
+ currentUser=data.user;
+
+ showAdminState();
+}
+
+async function logoutAdmin(){
+
+ await db.auth.signOut();
+
+ currentUser=null;
+
+ showAdminState();
+}
+
+function resetForm(){
+
+ ["editId","pName","pPrice","pDesc","pImage","pFile"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById('pAvailable').checked=true;
+}
+
+async function uploadSelectedImage(){
+
+ const file=document.getElementById('pFile').files[0];
+
+ if(!file)return document.getElementById('pImage').value.trim();
+
+ if(file.size>5*1024*1024)
+  throw new Error('عکس باید کمتر از ۵ مگابایت باشد.');
+
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type))
+  throw new Error('فرمت عکس باید JPG، PNG یا WEBP باشد.');
+
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+
+ const path=Date.now()+'-'+safe;
+
+ const {error}=await db.storage.from('product-images').upload(
+  path,file,{upsert:false,contentType:file.type}
+ );
+
+ if(error)throw error;
+
+ return db.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+}
+
+async function saveProduct(){
+
+ if(!currentUser){
+  alert('ابتدا وارد حساب مدیر شوید.');
+  return;
+ }
+
+ let name=document.getElementById('pName').value.trim();
+
+ let price=Number(document.getElementById('pPrice').value);
+
+ let cat=document.getElementById('pCategory').value;
+
+ if(cat==='دسته جدید')
+  cat=prompt('نام دسته‌بندی جدید را وارد کن:')||'';
+
+ if(!name||!cat||!Number.isFinite(price)||price<0){
+  alert('نام، دسته‌بندی و قیمت معتبر وارد کن.');
+  return;
+ }
+
+ try{
+
+  status('در حال ذخیره...');
+
+  const image_url=await uploadSelectedImage();
+
+  const row={
+   name,
+   category:cat,
+   price,
+   description:document.getElementById('pDesc').value.trim(),
+   image_url,
+   is_available:document.getElementById('pAvailable').checked
+  };
+
+  const id=document.getElementById('editId').value;
+
+  let result=id?
+   await db.from('products').update(row).eq('id',id):
+   await db.from('products').insert(row);
+
+  if(result.error)throw result.error;
+
+  resetForm();
+
+  await loadProducts();
+
+  status('محصول با موفقیت ذخیره شد.');
+
+ }catch(e){
+
+  alert('خطا در ذخیره: '+e.message);
+
+  status('ذخیره انجام نشد.');
+ }
+}
+
+function editProduct(id){
+
+ let p=products.find(x=>x.id===id);
+
+ if(!p)return;
+
+ document.getElementById('editId').value=p.id;
+ document.getElementById('pName').value=p.name;
+ document.getElementById('pCategory').value=p.category;
+ document.getElementById('pPrice').value=p.price;
+ document.getElementById('pDesc').value=p.description||'';
+ document.getElementById('pImage').value=p.image_url||'';
+ document.getElementById('pAvailable').checked=p.is_available!==false;
+
+ document.getElementById('pName').focus();
+}
+
+async function deleteProduct(id){
+
+ if(!currentUser||!confirm('این محصول حذف شود؟'))return;
+
+ const {error}=await db.from('products').delete().eq('id',id);
+
+ if(error){
+  alert('خطا: '+error.message);
+  return;
+ }
+
+ await loadProducts();
+}
+
+function renderAdmin(){
+
+ let el=document.getElementById('adminList');
+
+ if(!el||!currentUser)return;
+
+ el.innerHTML=
+ '<b>محصولات ثبت‌شده ('+products.length+')</b>'+
+ products.map(p=>`
+ <div class="admin-row">
+  <span>${esc(p.name)} — ${money(p.price)}</span>
+  <button class="secondary tiny" onclick="editProduct('${p.id}')">ویرایش</button>
+  <button class="danger tiny" onclick="deleteProduct('${p.id}')">حذف</button>
+ </div>
+ `).join('');
+}
+
+async function importInitialProducts(){
+
+ if(!currentUser)return;
+
+ const {count,error}=await db.from('products').select('*',{
+  count:'exact',head:true
+ });
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ if(count>0){
+  alert('جدول خالی نیست؛ برای جلوگیری از ثبت تکراری، انتقال انجام نشد.');
+  return;
+ }
+
+ const rows=initial.map(p=>({
+  name:p.name,
+  category:p.category,
+  price:p.price,
+  description:p.desc||'',
+  image_url:p.image||'',
+  is_available:true
+ }));
+
+ const {error:insertError}=await db.from('products').insert(rows);
+
+ if(insertError){
+  alert('خطا در انتقال: '+insertError.message);
+  return;
+ }
+
+ alert('۶۳ محصول اولیه منتقل شدند. قیمت‌ها را با منوی اصلی تطبیق بده.');
+
+ await loadProducts();
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+
+ currentUser=session?.user||null;
+
+ showAdminState();
+
+});
+
 loadProducts();
-</script></body></html>
+
+</script>
+</body>
+</html>
