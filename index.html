@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -22,6 +23,10 @@
 }
 
 * {box-sizing:border-box}
+
+html {
+    scroll-behavior:smooth;
+}
 
 body {
     margin:0;
@@ -122,12 +127,17 @@ h1 {
     padding:22px 0 15px;
     scrollbar-width:none;
     scroll-behavior:smooth;
+    position:sticky;
+    top:0;
+    z-index:4;
+    background:var(--g);
 }
 
 .categories::-webkit-scrollbar {display:none}
 
 .categories button {
     white-space:nowrap;
+    flex-shrink:0;
     border:1px solid #d9b94466;
     background:#ffffff08;
     color:var(--cream);
@@ -165,6 +175,15 @@ h1 {
 }
 
 .items {
+    display:block;
+}
+
+.menu-category {
+    scroll-margin-top:85px;
+    margin-bottom:35px;
+}
+
+.category-items {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:13px;
@@ -403,7 +422,7 @@ input:focus,select:focus {
 }
 
 @media(min-width:620px) {
-    .items {
+    .category-items {
         grid-template-columns:repeat(3,minmax(0,1fr));
         gap:17px;
     }
@@ -417,12 +436,13 @@ input:focus,select:focus {
 }
 
 @media(max-width:380px) {
-    .items {gap:9px}
+    .category-items {gap:9px}
     .info {padding:10px}
     .info h3 {font-size:12px}
+
     .photo {
-    height:115px;
-}
+        height:115px;
+    }
 
     .brand-logo {
         width:105px;
@@ -435,6 +455,7 @@ input:focus,select:focus {
 </head>
 
 <body>
+
 <header>
     <img class="brand-logo" src="assets/logo.png" alt="VARNA Logo" onerror="this.style.display='none'">
     <div class="tag">We make happiness</div>
@@ -448,13 +469,17 @@ input:focus,select:focus {
     </div>
 
     <nav class="categories" id="categories"></nav>
+
     <div class="heading" id="sectionTitle">منوی محصولات</div>
+
     <section class="items" id="items"></section>
+
     <footer>VARNA · لحظه‌های خوش‌طعم</footer>
 </main>
 
 <div class="modal" id="modal">
     <div class="panel">
+
         <div class="panel-head">
             <h2>مدیریت محصولات VARNA</h2>
             <button class="close" onclick="closeAdmin()">×</button>
@@ -482,11 +507,13 @@ input:focus,select:focus {
         </div>
 
         <div id="manageBox" style="display:none">
+
             <div class="admin-tools">
                 <button class="secondary tiny" onclick="logoutAdmin()">خروج از حساب</button>
             </div>
 
             <div id="adminStatus" class="status"></div>
+
             <input id="editId" type="hidden">
 
             <div class="field">
@@ -553,6 +580,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let products = [];
 let active = "";
 let currentUser = null;
+let categoryObserver = null;
 
 const categories = () => [
     ...new Set(products.map(p => p.category).filter(Boolean))
@@ -573,49 +601,140 @@ function status(t) {
 }
 
 function render() {
+    const cats = categories();
+
     document.getElementById("categories").innerHTML =
-        categories().map(c =>
-            `<button class="${c === active ? 'active' : ''}" onclick="choose('${esc(c)}')">${esc(c)}</button>`
+        cats.map((c, i) =>
+            `<button data-index="${i}" class="${c === active ? 'active' : ''}">${esc(c)}</button>`
         ).join("");
 
-    document.getElementById("sectionTitle").textContent = active || "منوی محصولات";
-
-    let list = products
-        .filter(p => p.category === active)
-        .sort((a,b) => {
-            const orderA = Number(a.sort_order ?? 100);
-            const orderB = Number(b.sort_order ?? 100);
-            return orderA - orderB || new Date(a.created_at) - new Date(b.created_at);
-        });
+    document.getElementById("sectionTitle").textContent = "منوی محصولات";
 
     document.getElementById("items").innerHTML =
-        list.length ?
-            list.map(p => `
-                <article class="item">
-                    <div class="photo">
-                        ${p.image_url ?
-                            `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`
-                            : "تصویر محصول"}
+        cats.map((c, i) => {
+            const list = products
+                .filter(p => p.category === c)
+                .sort((a,b) => {
+                    const orderA = Number(a.sort_order ?? 100);
+                    const orderB = Number(b.sort_order ?? 100);
+
+                    return orderA - orderB ||
+                        new Date(a.created_at) - new Date(b.created_at);
+                });
+
+            return `
+                <section class="menu-category" id="menu-section-${i}">
+                    <div class="heading">${esc(c)}</div>
+
+                    <div class="category-items">
+                        ${list.map(p => `
+                            <article class="item">
+                                <div class="photo">
+                                    ${p.image_url ?
+                                        `<img src="${esc(p.image_url)}"
+                                        alt="${esc(p.name)}"
+                                        onerror="this.remove();this.parentNode.textContent='تصویر موجود نیست'">`
+                                        : "تصویر محصول"}
+                                </div>
+
+                                <div class="info">
+                                    <h3>${esc(p.name)}</h3>
+                                    <div class="desc">${esc(p.description || '')}</div>
+                                    <div class="price">${money(p.price)}</div>
+                                </div>
+                            </article>
+                        `).join("")}
                     </div>
-                    <div class="info">
-                        <h3>${esc(p.name)}</h3>
-                        <div class="desc">${esc(p.description || '')}</div>
-                        <div class="price">${money(p.price)}</div>
-                    </div>
-                </article>
-            `).join("")
-            : '<div class="empty">محصولی در این دسته نیست.</div>';
+                </section>
+            `;
+        }).join("");
 
     document.getElementById("pCategory").innerHTML = [
-        ...new Set([...categories(), "دسته جدید"])
+        ...new Set([...cats, "دسته جدید"])
     ].map(c => `<option>${esc(c)}</option>`).join("");
 
+    document.querySelectorAll("#categories button").forEach(btn => {
+        btn.addEventListener("click", () => {
+            choose(cats[Number(btn.dataset.index)]);
+        });
+    });
+
+    setupCategoryObserver();
     renderAdmin();
 }
 
 function choose(c) {
-    active = c;
-    render();
+    const index = categories().indexOf(c);
+
+    if (index < 0) return;
+
+    const section = document.getElementById(`menu-section-${index}`);
+
+    if (section) {
+        section.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+    }
+}
+
+function setupCategoryObserver() {
+    if (categoryObserver) {
+        categoryObserver.disconnect();
+    }
+
+    const sections = document.querySelectorAll(".menu-category");
+    const nav = document.getElementById("categories");
+
+    if (!sections.length) return;
+
+    categoryObserver = new IntersectionObserver(() => {
+        const marker = window.innerHeight * 0.30;
+        let currentIndex = 0;
+        let closestDistance = Infinity;
+
+        sections.forEach((section, index) => {
+            const rect = section.getBoundingClientRect();
+
+            if (rect.top <= marker && rect.bottom > marker) {
+                currentIndex = index;
+                closestDistance = 0;
+            } else if (closestDistance !== 0) {
+                const distance = Math.abs(rect.top - marker);
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    currentIndex = index;
+                }
+            }
+        });
+
+        const cats = categories();
+        active = cats[currentIndex] || "";
+
+        const buttons = nav.querySelectorAll("button");
+
+        buttons.forEach((btn, i) => {
+            const isActive = i === currentIndex;
+            btn.classList.toggle("active", isActive);
+
+            if (isActive) {
+                btn.scrollIntoView({
+                    behavior:"smooth",
+                    block:"nearest",
+                    inline:"center"
+                });
+            }
+        });
+
+    }, {
+        rootMargin:"-10% 0px -70% 0px",
+        threshold:0
+    });
+
+    sections.forEach(section => {
+        categoryObserver.observe(section);
+    });
 }
 
 async function loadProducts() {
@@ -819,7 +938,9 @@ function renderAdmin() {
                 <span>
                     ${esc(p.name)} — ${money(p.price)}
                     <br>
-                    <small style="color:#8b7134">اولویت نمایش: ${Number(p.sort_order ?? 100)}</small>
+                    <small style="color:#8b7134">
+                        اولویت نمایش: ${Number(p.sort_order ?? 100)}
+                    </small>
                 </span>
                 <button class="secondary tiny" onclick="editProduct('${p.id}')">ویرایش</button>
                 <button class="danger tiny" onclick="deleteProduct('${p.id}')">حذف</button>
@@ -834,5 +955,6 @@ db.auth.onAuthStateChange((_event,session) => {
 
 loadProducts();
 </script>
+
 </body>
 </html>
