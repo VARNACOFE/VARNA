@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -183,7 +182,8 @@ h1 {
 .item:active {transform:scale(.985)}
 
 .photo {
-    height:135px;
+    width:100%;
+    aspect-ratio:1 / 1;
     background:linear-gradient(145deg,#28563f,#173b2c);
     display:flex;
     align-items:center;
@@ -195,6 +195,7 @@ h1 {
 }
 
 .photo img {
+    display:block;
     width:100%;
     height:100%;
     object-fit:cover;
@@ -408,8 +409,6 @@ input:focus,select:focus {
         gap:17px;
     }
 
-    .photo {height:165px}
-
     .brand-logo {
         width:145px;
         height:145px;
@@ -422,7 +421,6 @@ input:focus,select:focus {
     .items {gap:9px}
     .info {padding:10px}
     .info h3 {font-size:12px}
-    .photo {height:115px}
 
     .brand-logo {
         width:105px;
@@ -464,6 +462,7 @@ input:focus,select:focus {
             برای مدیریت، با ایمیل و رمز مدیر وارد شو.
             مشتری‌ها فقط منو را می‌بینند.
             اطلاعات محصولات در دیتابیس آنلاین ذخیره می‌شود.
+            برای مرتب‌سازی محصولات، عدد اولویت را تغییر بده؛ عدد کمتر بالاتر نمایش داده می‌شود.
         </div>
 
         <div id="loginBox" class="login-box">
@@ -506,6 +505,14 @@ input:focus,select:focus {
             <div class="field">
                 <label>توضیح</label>
                 <input id="pDesc" placeholder="اختیاری">
+            </div>
+
+            <div class="field">
+                <label>اولویت نمایش</label>
+                <input id="pOrder" type="number" min="1" step="1" value="100">
+                <small style="font-size:10px;color:#6b5b32">
+                    عدد کمتر = نمایش بالاتر. مثلاً ۱ برای اولین محصول و ۱۰۰ برای محصولات پایین‌تر.
+                </small>
             </div>
 
             <div class="field">
@@ -571,7 +578,13 @@ function render() {
 
     document.getElementById("sectionTitle").textContent = active || "منوی محصولات";
 
-    let list = products.filter(p => p.category === active);
+    let list = products
+        .filter(p => p.category === active)
+        .sort((a,b) => {
+            const orderA = Number(a.sort_order ?? 100);
+            const orderB = Number(b.sort_order ?? 100);
+            return orderA - orderB || new Date(a.created_at) - new Date(b.created_at);
+        });
 
     document.getElementById("items").innerHTML =
         list.length ?
@@ -608,6 +621,7 @@ async function loadProducts() {
         .from('products')
         .select('*')
         .eq('is_available',true)
+        .order('sort_order',{ascending:true})
         .order('created_at',{ascending:true});
 
     if (error) {
@@ -675,6 +689,7 @@ function resetForm() {
         document.getElementById(id).value = "";
     });
 
+    document.getElementById('pOrder').value = 100;
     document.getElementById('pAvailable').checked = true;
 }
 
@@ -710,12 +725,18 @@ async function saveProduct() {
     let name = document.getElementById('pName').value.trim();
     let price = Number(document.getElementById('pPrice').value);
     let cat = document.getElementById('pCategory').value;
+    let sortOrder = Number(document.getElementById('pOrder').value);
 
     if (cat === 'دسته جدید')
         cat = prompt('نام دسته‌بندی جدید را وارد کن:') || '';
 
     if (!name || !cat || !Number.isFinite(price) || price < 0) {
         alert('نام، دسته‌بندی و قیمت معتبر وارد کن.');
+        return;
+    }
+
+    if (!Number.isInteger(sortOrder) || sortOrder < 1) {
+        alert('اولویت باید یک عدد صحیح بزرگ‌تر از صفر باشد.');
         return;
     }
 
@@ -730,7 +751,8 @@ async function saveProduct() {
             price,
             description:document.getElementById('pDesc').value.trim(),
             image_url,
-            is_available:document.getElementById('pAvailable').checked
+            is_available:document.getElementById('pAvailable').checked,
+            sort_order:sortOrder
         };
 
         const id = document.getElementById('editId').value;
@@ -761,6 +783,7 @@ function editProduct(id) {
     document.getElementById('pPrice').value = p.price;
     document.getElementById('pDesc').value = p.description || '';
     document.getElementById('pImage').value = p.image_url || '';
+    document.getElementById('pOrder').value = p.sort_order ?? 100;
     document.getElementById('pAvailable').checked = p.is_available !== false;
 
     document.getElementById('pName').focus();
@@ -783,11 +806,19 @@ function renderAdmin() {
     let el = document.getElementById('adminList');
     if (!el || !currentUser) return;
 
+    let adminProducts = [...products].sort((a,b) =>
+        Number(a.sort_order ?? 100) - Number(b.sort_order ?? 100)
+    );
+
     el.innerHTML =
         '<b>محصولات ثبت‌شده (' + products.length + ')</b>' +
-        products.map(p => `
+        adminProducts.map(p => `
             <div class="admin-row">
-                <span>${esc(p.name)} — ${money(p.price)}</span>
+                <span>
+                    ${esc(p.name)} — ${money(p.price)}
+                    <br>
+                    <small style="color:#8b7134">اولویت نمایش: ${Number(p.sort_order ?? 100)}</small>
+                </span>
                 <button class="secondary tiny" onclick="editProduct('${p.id}')">ویرایش</button>
                 <button class="danger tiny" onclick="deleteProduct('${p.id}')">حذف</button>
             </div>
