@@ -173,24 +173,29 @@ h1{
 
 .items{display:block}
 
-/* کارت مستقل دسته‌بندی */
+/* باکس مستقل دسته‌ها */
 
 .menu-category{
     scroll-margin-top:85px;
-    margin:0 0 22px;
-    padding:14px;
+    margin-bottom:25px;
+    padding:15px;
     border-radius:20px;
-    background:linear-gradient(145deg,#1b4c39,#143a2c);
-    border:1px solid rgba(200,169,75,.18);
-    box-shadow:0 8px 22px rgba(0,0,0,.25);
+    background:linear-gradient(145deg,#1b4c39,#174331);
+    border:1px solid #c8a94b45;
+    box-shadow:0 7px 20px rgba(0,0,0,.20);
     overflow:hidden;
 }
 
 .menu-category .heading{
-    margin:2px 0 12px;
+    margin:0 0 12px;
     padding:10px 12px;
     border-radius:12px;
-    background:rgba(11,41,31,.45);
+    background:linear-gradient(110deg,#24553d,#1b4c39);
+    box-shadow:0 3px 9px rgba(0,0,0,.12);
+}
+
+.menu-category .heading:after{
+    background:linear-gradient(90deg,transparent,#f2ce5270);
 }
 
 .category-items{
@@ -198,18 +203,18 @@ h1{
     flex-direction:column;
     gap:0;
     padding:0 12px;
-    border-radius:13px;
-    background:rgba(11,41,31,.25);
+    border-radius:12px;
+    background:rgba(11,41,31,.35);
 }
 
 .item{
-    border-bottom:1px solid rgba(242,206,82,.18);
+    border-bottom:1px solid #f2ce5230;
     padding:13px 0;
     cursor:pointer;
     transition:background .2s;
 }
 
-.item:last-child{border-bottom:none}
+.item:last-child{border-bottom:0}
 
 .item:active{background:#ffffff08}
 
@@ -253,6 +258,7 @@ h1{
     line-height:1.9;
     color:var(--cream);
     min-width:0;
+    margin:0;
 }
 
 .m-price{
@@ -402,8 +408,6 @@ footer{
     line-height:2.2;
     margin-top:12px;
 }
-
-.product-detail-discount{margin-top:10px}
 
 /* پنل مدیریت */
 
@@ -584,42 +588,45 @@ input[type=checkbox]{
     min-height:20px;
 }
 
-/* جست‌وجوی پنل مدیریت */
+/* جستجوی پنل مدیریت */
 
-.admin-search-wrap{
-    margin:14px 0 10px;
+.admin-search-box{
+    background:#eee5c9;
+    border:1px solid #dfd1a7;
+    border-radius:12px;
+    padding:12px;
+    margin:12px 0;
 }
 
+.admin-search-box .field{margin:0}
+
 #adminSearch{
-    width:100%;
-    padding:12px 15px;
-    border:1px solid #d7ceb1;
-    border-radius:12px;
     background:#fffdf5;
-    color:#173b2e;
-    font-family:inherit;
+    border:1px solid #c8a94b;
+    border-radius:12px;
+    padding:13px;
     font-size:12px;
-    outline:none;
 }
 
 #adminSearch:focus{
-    border-color:#a88b39;
-    box-shadow:0 0 0 3px #c8a94b20;
+    border-color:#173b2e;
+    box-shadow:0 0 0 3px #c8a94b30;
 }
 
-#adminSearch::placeholder{color:#958b70}
-
-.admin-search-count{
+.search-result-count{
+    color:#75683f;
     font-size:10px;
-    color:#82744f;
-    margin:7px 3px 0;
+    margin:8px 0;
 }
 
-.admin-no-results{
-    padding:18px 10px;
-    text-align:center;
-    color:#82744f;
+.no-results{
+    background:#eee5c9;
+    padding:15px;
+    border-radius:10px;
     font-size:11px;
+    text-align:center;
+    color:#75683f;
+    margin-top:10px;
 }
 
 @media(max-width:420px){
@@ -627,11 +634,12 @@ input[type=checkbox]{
         width:68px;
         height:68px;
     }
-
     .m-name{font-size:13px}
     .m-amount{font-size:12px}
     .m-price{font-size:11px}
     .m-title-line{gap:6px}
+    .menu-category{padding:11px}
+    .category-items{padding:0 9px}
 }
 
 @media(min-width:620px){
@@ -639,7 +647,6 @@ input[type=checkbox]{
         width:145px;
         height:145px;
     }
-
     main{padding-top:30px}
 }
 </style>
@@ -689,7 +696,7 @@ input[type=checkbox]{
 
         <div class="note">
             برای مدیریت، با ایمیل و رمز مدیر وارد شو.
-            مشتری‌ها فقط منو را می‌بینند.
+            مشتری‌ها فقط محصولات موجود را می‌بینند.
             اطلاعات محصولات در دیتابیس آنلاین ذخیره می‌شود.
             عدد اولویت کمتر یعنی نمایش بالاتر.
             برای تخفیف، قیمت اصلی و قیمت جدید را وارد کن.
@@ -716,6 +723,20 @@ input[type=checkbox]{
             </div>
 
             <div id="adminStatus" class="status"></div>
+
+            <!-- جستجوی محصولات -->
+            <div class="admin-search-box">
+                <div class="field">
+                    <label>جستجوی محصولات در پنل مدیریت</label>
+                    <input
+                        id="adminSearch"
+                        type="search"
+                        placeholder="نام محصول یا دسته‌بندی را بنویس..."
+                        oninput="renderAdmin()"
+                    >
+                </div>
+                <div class="search-result-count" id="searchResultCount"></div>
+            </div>
 
             <input id="editId" type="hidden">
 
@@ -786,18 +807,10 @@ input[type=checkbox]{
                 <button class="secondary" onclick="resetForm()">فرم جدید</button>
             </div>
 
-            <!-- جست‌وجوی محصولات مدیریت -->
-            <div class="admin-search-wrap">
-                <input
-                    id="adminSearch"
-                    type="search"
-                    placeholder="جست‌وجوی نام محصول، دسته‌بندی یا توضیحات..."
-                    autocomplete="off"
-                >
-                <div id="adminSearchCount" class="admin-search-count"></div>
+            <div class="admin-list">
+                <b id="adminListTitle">همه محصولات</b>
+                <div id="adminList"></div>
             </div>
-
-            <div class="admin-list" id="adminList"></div>
         </div>
     </div>
 </div>
@@ -813,7 +826,13 @@ let active = "";
 let currentUser = null;
 let categoryObserver = null;
 
+const publicProducts = () => products.filter(p => p.is_available !== false);
+
 const categories = () => [
+    ...new Set(publicProducts().map(p => p.category).filter(Boolean))
+];
+
+const allCategories = () => [
     ...new Set(products.map(p => p.category).filter(Boolean))
 ];
 
@@ -826,15 +845,6 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 const money = n => Number(n || 0).toLocaleString("fa-IR");
-
-function normalizeSearch(value){
-    return String(value || "")
-        .toLowerCase()
-        .replace(/ي/g,"ی")
-        .replace(/ك/g,"ک")
-        .replace(/\s+/g," ")
-        .trim();
-}
 
 function getSalePrice(p){
     const sale = Number(p.sale_price);
@@ -882,9 +892,7 @@ function priceHTML(p,large=false){
 
 function discountBadge(p){
     const percent = getDiscountPercent(p);
-
     if(!percent) return "";
-
     return `<span class="m-discount">${percent}٪ تخفیف</span>`;
 }
 
@@ -894,6 +902,7 @@ function status(t){
 
 function render(){
     const cats = categories();
+    const visible = publicProducts();
 
     document.getElementById("categories").innerHTML =
         cats.map((c,i) =>
@@ -902,59 +911,70 @@ function render(){
 
     document.getElementById("sectionTitle").textContent = "منوی محصولات";
 
-    document.getElementById("items").innerHTML =
-        cats.map((c,i) => {
-            const list = products
-                .filter(p => p.category === c)
-                .sort((a,b) => {
-                    const orderA = Number(a.sort_order ?? 100);
-                    const orderB = Number(b.sort_order ?? 100);
+    if(!visible.length){
+        document.getElementById("items").innerHTML =
+            '<div class="empty">فعلاً محصولی برای نمایش وجود ندارد.</div>';
+    }else{
+        document.getElementById("items").innerHTML =
+            cats.map((c,i) => {
+                const list = visible
+                    .filter(p => p.category === c)
+                    .sort((a,b) => {
+                        const orderA = Number(a.sort_order ?? 100);
+                        const orderB = Number(b.sort_order ?? 100);
+                        return orderA - orderB ||
+                            new Date(a.created_at) - new Date(b.created_at);
+                    });
 
-                    return orderA - orderB ||
-                        new Date(a.created_at) - new Date(b.created_at);
-                });
+                return `
+                    <section class="menu-category" id="menu-section-${i}">
+                        <div class="heading">${esc(c)}</div>
 
-            return `
-                <section class="menu-category" id="menu-section-${i}">
-                    <div class="heading">${esc(c)}</div>
-
-                    <div class="category-items">
-                        ${list.map(p => `
-                            <article class="item" onclick="openProduct('${esc(p.id)}')">
-                                <div class="m-tap-row">
-                                    ${p.image_url ? `
-                                        <img
-                                            class="m-thumb"
-                                            src="${esc(p.image_url)}"
-                                            alt="${esc(p.name)}"
-                                            loading="lazy"
-                                            onerror="this.remove()"
-                                        >
-                                    ` : ""}
-
-                                    <div class="m-info">
-                                        <div class="m-title-line">
-                                            <h3 class="m-name">${esc(p.name)}</h3>
-                                            <div class="m-price">${priceHTML(p)}</div>
-                                        </div>
-
-                                        ${getSalePrice(p) !== null ? discountBadge(p) : ""}
-
-                                        ${p.description ? `
-                                            <div class="m-desc">${esc(p.description)}</div>
+                        <div class="category-items">
+                            ${list.map(p => `
+                                <article class="item" onclick="openProduct('${esc(p.id)}')">
+                                    <div class="m-tap-row">
+                                        ${p.image_url ? `
+                                            <img
+                                                class="m-thumb"
+                                                src="${esc(p.image_url)}"
+                                                alt="${esc(p.name)}"
+                                                loading="lazy"
+                                                onerror="this.remove()"
+                                            >
                                         ` : ""}
-                                    </div>
-                                </div>
-                            </article>
-                        `).join("")}
-                    </div>
-                </section>
-            `;
-        }).join("");
 
-    document.getElementById("pCategory").innerHTML = [
-        ...new Set([...cats,"دسته جدید"])
-    ].map(c => `<option>${esc(c)}</option>`).join("");
+                                        <div class="m-info">
+                                            <div class="m-title-line">
+                                                <h3 class="m-name">${esc(p.name)}</h3>
+                                                <div class="m-price">${priceHTML(p)}</div>
+                                            </div>
+
+                                            ${getSalePrice(p) !== null ? discountBadge(p) : ""}
+
+                                            ${p.description ? `
+                                                <div class="m-desc">${esc(p.description)}</div>
+                                            ` : ""}
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join("")}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+    }
+
+    const categorySelect = document.getElementById("pCategory");
+    const previousCategory = categorySelect.value;
+
+    categorySelect.innerHTML = [
+        ...new Set([...allCategories(),"دسته جدید"])
+    ].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+    if([...categorySelect.options].some(o => o.value === previousCategory)){
+        categorySelect.value = previousCategory;
+    }
 
     document.querySelectorAll("#categories button").forEach(btn => {
         btn.addEventListener("click",() => {
@@ -968,7 +988,7 @@ function render(){
 
 function openProduct(id){
     const p = products.find(x => String(x.id) === String(id));
-    if(!p) return;
+    if(!p || p.is_available === false) return;
 
     const sale = getSalePrice(p);
 
@@ -1084,11 +1104,12 @@ function setupCategoryObserver(){
     sections.forEach(section => categoryObserver.observe(section));
 }
 
+/* دریافت تمام محصولات؛ محصولات ناموجود فقط در پنل مدیریت دیده می‌شوند */
+
 async function loadProducts(){
     const {data,error} = await db
         .from('products')
         .select('*')
-        .eq('is_available',true)
         .order('sort_order',{ascending:true})
         .order('created_at',{ascending:true});
 
@@ -1318,6 +1339,10 @@ function editProduct(id){
     if(sale !== null) previewDiscount();
 
     document.getElementById('pName').focus();
+    document.getElementById('pName').scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
 }
 
 async function deleteProduct(id){
@@ -1334,71 +1359,77 @@ async function deleteProduct(id){
     resetForm();
 }
 
-/* نمایش و جست‌وجوی محصولات پنل مدیریت */
+/* جستجو و نمایش محصولات پنل مدیریت */
 
 function renderAdmin(){
     const el = document.getElementById('adminList');
     if(!el || !currentUser) return;
 
     const searchInput = document.getElementById('adminSearch');
-    const searchTerm = normalizeSearch(searchInput?.value || "");
+    const query = (searchInput?.value || '').trim().toLocaleLowerCase('fa');
 
     const adminProducts = [...products]
+        .filter(p => {
+            const name = String(p.name || '').toLocaleLowerCase('fa');
+            const category = String(p.category || '').toLocaleLowerCase('fa');
+
+            return name.includes(query) || category.includes(query);
+        })
         .sort((a,b) =>
             Number(a.sort_order ?? 100) - Number(b.sort_order ?? 100)
-        )
-        .filter(p => {
-            const searchableText = normalizeSearch(
-                `${p.name || ""} ${p.category || ""} ${p.description || ""}`
-            );
+        );
 
-            return searchableText.includes(searchTerm);
-        });
+    document.getElementById('adminListTitle').textContent =
+        query ? 'نتایج جستجو' : 'همه محصولات';
 
-    const countEl = document.getElementById('adminSearchCount');
+    document.getElementById('searchResultCount').textContent =
+        `${adminProducts.length} محصول پیدا شد. از ${products.length} محصول ثبت‌شده`;
 
-    if(countEl){
-        countEl.textContent = searchTerm
-            ? `${adminProducts.length.toLocaleString('fa-IR')} محصول پیدا شد`
-            : `تعداد محصولات: ${products.length.toLocaleString('fa-IR')}`;
-    }
-
-    if(adminProducts.length === 0){
-        el.innerHTML = `
-            <div class="admin-no-results">
-                محصولی با این عبارت پیدا نشد.
-            </div>
-        `;
+    if(!adminProducts.length){
+        el.innerHTML =
+            '<div class="no-results">محصولی با این نام یا دسته‌بندی پیدا نشد.</div>';
         return;
     }
 
-    el.innerHTML =
-        '<b>محصولات (' + adminProducts.length + ')</b>' +
-        adminProducts.map(p => `
-            <div class="admin-row">
-                <span>
-                    ${esc(p.name)} — ${money(getSalePrice(p) ?? p.price)} تومان
-                    <br>
-                    <small style="color:#82744f">
-                        دسته: ${esc(p.category || "بدون دسته")}
-                    </small>
-                    ${getSalePrice(p) !== null ? '<br><small style="color:#a33">دارای تخفیف</small>' : ''}
-                    <br>
-                    <small style="color:#8b7134">
-                        اولویت نمایش: ${Number(p.sort_order ?? 100)}
-                    </small>
-                </span>
-                <button class="secondary tiny" onclick="editProduct('${esc(p.id)}')">ویرایش</button>
-                <button class="danger tiny" onclick="deleteProduct('${esc(p.id)}')">حذف</button>
-            </div>
-        `).join('');
+    el.innerHTML = adminProducts.map(p => `
+        <div class="admin-row">
+            <span>
+                <b>${esc(p.name)}</b>
+                — ${money(getSalePrice(p) ?? p.price)} تومان
+
+                ${getSalePrice(p) !== null
+                    ? '<br><small style="color:#a33">دارای تخفیف</small>'
+                    : ''
+                }
+
+                <br>
+                <small style="color:#8b7134">
+                    دسته: ${esc(p.category)}
+                </small>
+
+                <br>
+                <small style="color:#8b7134">
+                    اولویت نمایش: ${Number(p.sort_order ?? 100)}
+                </small>
+
+                ${p.is_available === false
+                    ? '<br><small style="color:#b34a37">ناموجود</small>'
+                    : ''
+                }
+            </span>
+
+            <button class="secondary tiny"
+                onclick="editProduct('${esc(p.id)}')">
+                ویرایش
+            </button>
+
+            <button class="danger tiny"
+                onclick="deleteProduct('${esc(p.id)}')">
+                حذف
+            </button>
+        </div>
+    `).join('');
 }
-
-/* جست‌وجو با هر بار تایپ */
-
-document.getElementById('adminSearch').addEventListener('input',function(){
-    renderAdmin();
-});
 
 db.auth.onAuthStateChange((_event,session) => {
     currentUser = session?.user || null;
