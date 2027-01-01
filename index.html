@@ -1355,7 +1355,13 @@ return `<section class="admin-category-group"><div class="admin-category-heading
 ${list.map(p=>`<div class="admin-product">
 ${p.image_url?`<img class="admin-product-img" src="${esc(p.image_url)}" alt="" onerror="this.outerHTML='<div class=&quot;admin-product-placeholder&quot;>☕</div>'">`:`<div class="admin-product-placeholder">☕</div>`}
 <div class="admin-product-info"><div class="admin-product-name">${esc(p.name)}</div><div class="admin-product-meta"><span>اولویت: ${Number(p.sort_order??100)}</span>${getSalePrice(p)!==null?'<span>تخفیف‌دار</span>':""}</div><div class="admin-product-price">${money(getSalePrice(p)??p.price)} تومان</div></div>
-<div class="product-actions"><button class="icon-btn" title="ویرایش" onclick="editProduct('${esc(p.id)}')">✎</button><button class="icon-btn delete" title="حذف" onclick="deleteProduct('${esc(p.id)}')">×</button></div>
+<div class="product-actions">
+<button class="icon-btn" title="${p.is_available===false?'موجود کردن':'ناموجود کردن'}" onclick="event.stopPropagation();toggleProductAvailability('${esc(p.id)}')">
+${p.is_available===false?'✕':'✓'}
+</button>
+<button class="icon-btn" title="ویرایش" onclick="editProduct('${esc(p.id)}')">✎</button>
+<button class="icon-btn delete" title="حذف" onclick="deleteProduct('${esc(p.id)}')">×</button>
+</div>
 </div>`).join("")}</section>`;
 }).join("");
 }
