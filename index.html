@@ -778,7 +778,12 @@ setTimeout(()=>document.getElementById("loading-screen")?.classList.add("hide"),
 }
 
 const publicProducts=()=>products;
-const categories=()=>[...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))];
+let categoryRows=[];
+
+const categories=()=>[
+...categoryRows.map(c=>String(c.name||"").trim()).filter(Boolean),
+...new Set(products.map(p=>String(p.category||"").trim()).filter(Boolean))
+].filter((c,i,a)=>a.indexOf(c)===i);
 const allCategories=()=>categories();
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -909,15 +914,36 @@ sections.forEach(section=>categoryObserver.observe(section));
 /* DATA */
 async function loadProducts(){
 try{
-const {data,error}=await db.from("products").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
-if(error)throw error;
+const {data:categoryData,error:categoryError}=await db
+.from("categories")
+.select("*")
+.order("sort_order",{ascending:true})
+.order("created_at",{ascending:true});
+
+if(categoryError) throw categoryError;
+
+categoryRows=categoryData||[];
+
+const {data,error}=await db
+.from("products")
+.select("*")
+.order("sort_order",{ascending:true})
+.order("created_at",{ascending:true});
+
+if(error) throw error;
+
 products=data||[];
-if(!categories().includes(active))active=categories()[0]||"";
-render();hideLoading();
+
+if(!categories().includes(active)) active=categories()[0]||"";
+
+render();
+hideLoading();
+
 }catch(error){
 console.error(error);
 document.getElementById("items").innerHTML='<div class="empty">خطا در دریافت منو. اتصال دیتابیس را بررسی کنید.</div>';
-setStatus("خطا در دریافت اطلاعات: "+error.message);hideLoading();
+setStatus("خطا در دریافت اطلاعات: "+error.message);
+hideLoading();
 }
 }
 
