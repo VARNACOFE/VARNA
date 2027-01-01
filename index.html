@@ -352,6 +352,21 @@ font-weight:600;
 background:#741426;
 color:white;
 }
+
+.availability-badge{
+display:inline-block;
+margin-top:7px;
+padding:4px 10px;
+border-radius:20px;
+background:#3a2525;
+color:#ff7777;
+font-size:11px;
+font-weight:700;
+}
+
+.item.unavailable{
+opacity:.58;
+}
 </style>
   
 <script type="application/ld+json">
@@ -793,13 +808,21 @@ const percent=getDiscountPercent(p);
 return percent?`<span class="m-discount">${percent}٪ تخفیف</span>`:"";
 }
 function productCard(p,showCategory=false){
-return `<article class="item" onclick="openProduct('${esc(p.id)}')"><div class="m-tap-row">
+return `<article class="item ${p.is_available===false?'unavailable':''}" onclick="openProduct('${esc(p.id)}')">
+<div class="m-tap-row">
 ${p.image_url?`<img class="m-thumb" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:""}
-<div class="m-info"><div class="m-title-line"><h3 class="m-name">${esc(p.name)}</h3><div class="m-price">${priceHTML(p)}</div></div>
+<div class="m-info">
+<div class="m-title-line">
+<h3 class="m-name">${esc(p.name)}</h3>
+<div class="m-price">${priceHTML(p)}</div>
+</div>
+${p.is_available===false?'<span class="availability-badge">ناموجود</span>':""}
 ${showCategory?`<span class="search-category">${esc(p.category||"بدون دسته‌بندی")}</span>`:""}
 ${getSalePrice(p)!==null?discountBadge(p):""}
 ${p.description?`<div class="m-desc">${esc(p.description)}</div>`:""}
-</div></div></article>`;
+</div>
+</div>
+</article>`;
 }
 
 /* CATEGORY SELECTS */
