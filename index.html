@@ -1333,6 +1333,26 @@ if(error){alert("خطا در حذف: "+error.message);setStatus("حذف انجا
 if(String(document.getElementById("editId").value)===String(id))resetForm();
 await loadProducts();setStatus("محصول حذف شد.");
 }
+async function toggleProductAvailability(id){
+  const product = products.find(p => String(p.id) === String(id));
+  if(!product) return;
+
+  const newStatus = product.is_available === false;
+
+  const { error } = await db
+    .from("products")
+    .update({ is_available: newStatus })
+    .eq("id", id);
+
+  if(error){
+    alert("تغییر وضعیت انجام نشد: " + error.message);
+    return;
+  }
+
+  product.is_available = newStatus;
+  renderAdmin();
+  render();
+}
 
 /* ADMIN PRODUCT LIST */
 function renderAdmin(){
