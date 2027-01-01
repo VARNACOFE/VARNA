@@ -621,6 +621,25 @@ color:white;
 <div id="productsStatus" class="status"></div>
 </div>
 
+<!-- CATEGORIES MANAGEMENT -->
+<div class="admin-view" id="view-categories">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">CATEGORY MANAGEMENT</div>
+      <h2>مدیریت دسته‌بندی‌ها</h2>
+      <p>ترتیب و نام دسته‌بندی‌های منو را مدیریت کن.</p>
+    </div>
+    <button class="app-btn primary" onclick="addCategory()">＋ افزودن دسته‌بندی</button>
+  </div>
+
+  <div id="categoriesAdminList"></div>
+  <div id="categoriesStatus" class="status"></div>
+
+  <button class="app-btn primary" onclick="saveCategoryOrder()">
+    ذخیره ترتیب دسته‌بندی‌ها
+  </button>
+</div>
+
 <!-- REVIEWS -->
 <div class="admin-view" id="view-reviews">
 <div class="page-heading">
