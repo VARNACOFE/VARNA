@@ -367,6 +367,26 @@ font-weight:700;
 .item.unavailable{
 opacity:.58;
 }
+
+.product-availability{
+display:inline-block;
+margin-top:12px;
+padding:7px 13px;
+border-radius:20px;
+font-size:12px;
+font-weight:700;
+}
+
+.product-availability.available{
+background:#1d3328;
+color:#75d69b;
+}
+
+.product-availability.unavailable{
+background:#3a2525;
+color:#ff7777;
+}
+
 </style>
   
 <script type="application/ld+json">
@@ -717,6 +737,29 @@ opacity:.58;
 </div>
 </div>
 <div class="editor-card">
+<div class="editor-section-title">
+<span>۲</span> زمان‌بندی عرضه محصول
+</div>
+
+<div class="form-grid">
+<div class="field">
+<label>ساعت شروع عرضه</label>
+<input id="pAvailableFrom" type="time">
+</div>
+
+<div class="field">
+<label>ساعت پایان عرضه</label>
+<input id="pAvailableUntil" type="time">
+</div>
+
+<div class="field full">
+<small>
+اگر هر دو ساعت خالی باشند، محصول در تمام ساعات قابل عرضه است.
+</small>
+</div>
+</div>
+</div>
+<div class="editor-card">
 <div class="editor-section-title"><span>۲</span> قیمت‌گذاری و تخفیف</div>
 <div class="discount-editor">
 <label class="check-row"><input id="pDiscountEnabled" type="checkbox" onchange="toggleDiscountFields()"> فعال‌کردن تخفیف برای این محصول</label>
@@ -813,7 +856,9 @@ const percent=getDiscountPercent(p);
 return percent?`<span class="m-discount">${percent}٪ تخفیف</span>`:"";
 }
 function productCard(p,showCategory=false){
-return `<article class="item ${p.is_available===false?'unavailable':''}" onclick="openProduct('${esc(p.id)}')">
+const orderable=isProductOrderable(p);
+
+return `<article class="item ${orderable?'':'unavailable'}" onclick="openProduct('${esc(p.id)}')">
 <div class="m-tap-row">
 ${p.image_url?`<img class="m-thumb" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">`:""}
 <div class="m-info">
@@ -821,7 +866,7 @@ ${p.image_url?`<img class="m-thumb" src="${esc(p.image_url)}" alt="${esc(p.name)
 <h3 class="m-name">${esc(p.name)}</h3>
 <div class="m-price">${priceHTML(p)}</div>
 </div>
-${p.is_available===false?'<span class="availability-badge">ناموجود</span>':""}
+${!orderable?`<span class="availability-badge">${p.is_available===false?'ناموجود':'خارج از ساعت عرضه'}</span>`:""}
 ${showCategory?`<span class="search-category">${esc(p.category||"بدون دسته‌بندی")}</span>`:""}
 ${getSalePrice(p)!==null?discountBadge(p):""}
 ${p.description?`<div class="m-desc">${esc(p.description)}</div>`:""}
@@ -875,11 +920,59 @@ else{categoryNav.style.display="flex";document.getElementById("clearSearch").sty
 updateDashboard();
 renderAdmin();
 }
-function openProduct(id){
-const p=products.find(x=>String(x.id)===String(id));if(!p)return;
-document.getElementById("productDetailContent").innerHTML=`${p.image_url?`<img class="product-large-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove()">`:""}${getSalePrice(p)!==null?discountBadge(p):""}<div class="product-detail-head"><h2 class="product-detail-name">${esc(p.name)}</h2><div class="m-price">${priceHTML(p,true)}</div></div>${p.description?`<div class="product-detail-desc">${esc(p.description)}</div>`:""}`;
-document.getElementById("productOverlay").classList.add("show");document.body.style.overflow="hidden";
+function isProductInSchedule(p){
+  if(!p.available_from && !p.available_until) return true;
+
+  if(!p.available_from || !p.available_until) return false;
+
+  const parts=new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Asia/Tehran",
+    hour:"2-digit",
+    minute:"2-digit",
+    hourCycle:"h23"
+  }).formatToParts(new Date());
+
+  const hour=Number(parts.find(x=>x.type==="hour").value);
+  const minute=Number(parts.find(x=>x.type==="minute").value);
+
+  const now=hour*60+minute;
+  const start=Number(p.available_from.slice(0,2))*60+Number(p.available_from.slice(3,5));
+  const end=Number(p.available_until.slice(0,2))*60+Number(p.available_until.slice(3,5));
+
+  return start<end
+    ? now>=start && now<end
+    : now>=start || now<end;
 }
+
+function isProductOrderable(p){
+  return p.is_available!==false && isProductInSchedule(p);
+}
+
+function openProduct(id){
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return;
+
+const orderable=isProductOrderable(p);
+
+const statusHTML=orderable
+?`<div class="product-availability available">✓ موجود و قابل عرضه</div>`
+:`<div class="product-availability unavailable">${p.is_available===false?'✕ این محصول ناموجود است':'◷ در حال حاضر خارج از ساعت عرضه است'}</div>`;
+
+document.getElementById("productDetailContent").innerHTML=`
+${p.image_url?`<img class="product-large-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" onerror="this.remove()">`:""}
+${getSalePrice(p)!==null?discountBadge(p):""}
+<div class="product-detail-head">
+<h2 class="product-detail-name">${esc(p.name)}</h2>
+<div class="m-price">${priceHTML(p,true)}</div>
+</div>
+${statusHTML}
+${p.description?`<div class="product-detail-desc">${esc(p.description)}</div>`:""}
+`;
+
+document.getElementById("productOverlay").classList.add("show");
+document.body.style.overflow="hidden";
+}
+
 function closeProduct(event){
 if(event&&event.target!==document.getElementById("productOverlay"))return;
 document.getElementById("productOverlay").classList.remove("show");document.body.style.overflow="";
@@ -1340,6 +1433,18 @@ if(!currentUser){alert("ابتدا وارد حساب مدیر شوید.");return
 const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value);
 let cat=document.getElementById("pCategory").value;
 const sortOrder=Number(document.getElementById("pOrder").value);
+const availableFrom=document.getElementById("pAvailableFrom").value||null;
+const availableUntil=document.getElementById("pAvailableUntil").value||null;
+
+if((availableFrom&&!availableUntil)||(!availableFrom&&availableUntil)){
+alert("برای زمان‌بندی باید ساعت شروع و پایان را هر دو وارد کنی.");
+return;
+}
+
+if(availableFrom===availableUntil&&availableFrom!==null){
+alert("ساعت شروع و پایان نمی‌توانند یکسان باشند.");
+return;
+}
 const discountEnabled=document.getElementById("pDiscountEnabled").checked;
 const saleInput=document.getElementById("pSalePrice").value.trim(),salePrice=saleInput===""?null:Number(saleInput);
 if(cat==="__new_category__")cat=(prompt("نام دسته‌بندی جدید را وارد کن:")||"").trim();
@@ -1350,8 +1455,21 @@ const saveButton=document.getElementById("saveButton");
 saveButton.disabled=true;saveButton.textContent="در حال ذخیره...";setStatus("در حال ذخیره اطلاعات محصول...");
 try{
 const image_url=await uploadSelectedImage();
-const row={name,category:cat,price,sale_price:discountEnabled?salePrice:null,description:document.getElementById("pDesc").value.trim(),image_url,is_available:true,sort_order:sortOrder};
 const id=document.getElementById("editId").value;
+const oldProduct=products.find(p=>String(p.id)===String(id));
+
+const row={
+name,
+category:cat,
+price,
+sale_price:discountEnabled?salePrice:null,
+description:document.getElementById("pDesc").value.trim(),
+image_url,
+is_available:oldProduct?oldProduct.is_available!==false:true,
+sort_order:sortOrder,
+available_from:availableFrom,
+available_until:availableUntil
+};
 const result=id?await db.from("products").update(row).eq("id",id):await db.from("products").insert(row);
 if(result.error)throw result.error;
 resetForm();await loadProducts();setStatus("محصول با موفقیت ذخیره شد.");switchAdminView("products");
@@ -1369,6 +1487,8 @@ document.getElementById("pPrice").value=p.price;
 document.getElementById("pDesc").value=p.description||"";
 document.getElementById("pImage").value=p.image_url||"";
 document.getElementById("pOrder").value=p.sort_order??100;
+document.getElementById("pAvailableFrom").value=p.available_from||"";
+document.getElementById("pAvailableUntil").value=p.available_until||"";
 const sale=getSalePrice(p);
 document.getElementById("pDiscountEnabled").checked=sale!==null;
 document.getElementById("pSalePrice").value=sale!==null?sale:"";
