@@ -547,6 +547,10 @@ color:white;
 <div class="sidebar-label">منوی اصلی</div>
 <button class="nav-btn active" data-view="dashboard" onclick="switchAdminView('dashboard')"><span class="nav-icon">▦</span> داشبورد</button>
 <button class="nav-btn" data-view="products" onclick="switchAdminView('products')"><span class="nav-icon">☷</span> محصولات</button>
+<button class="nav-btn" data-view="categories" onclick="switchAdminView('categories')">
+  <span class="nav-icon">☰</span>
+  مدیریت دسته‌بندی‌ها
+</button>
 <button class="nav-btn" data-view="reviews" onclick="switchAdminView('reviews')"><span class="nav-icon">☆</span> نظرات مشتریان</button>
 <button class="nav-btn" data-view="reservations" onclick="switchAdminView('reservations')"><span class="nav-icon">▣</span> رزروها</button>
 <button class="nav-btn" data-view="editor" onclick="newProduct()"><span class="nav-icon">＋</span> افزودن محصول</button>
@@ -1013,6 +1017,185 @@ message.textContent="ثبت نشد. لطفاً دوباره تلاش کنید.";
 send.disabled=false;send.textContent="درخواست رزرو";
 }
 });
+/* CATEGORY MANAGEMENT */
+
+let adminCategories = [];
+
+async function loadAdminCategories(){
+  const list = document.getElementById("categoriesAdminList");
+  if(!list) return;
+
+  list.innerHTML = '<div class="empty-admin">در حال دریافت دسته‌بندی‌ها...</div>';
+
+  const {data,error} = await db
+    .from("categories")
+    .select("*")
+    .order("sort_order",{ascending:true})
+    .order("id",{ascending:true});
+
+  if(error){
+    console.error(error);
+    list.innerHTML = '<div class="empty-admin">دریافت دسته‌بندی‌ها ناموفق بود.</div>';
+    document.getElementById("categoriesStatus").textContent = error.message;
+    return;
+  }
+
+  adminCategories = data || [];
+  renderAdminCategories();
+}
+
+function renderAdminCategories(){
+  const list = document.getElementById("categoriesAdminList");
+  if(!list) return;
+
+  if(!adminCategories.length){
+    list.innerHTML = '<div class="empty-admin">هنوز دسته‌بندی‌ای ثبت نشده است.</div>';
+    return;
+  }
+
+  list.innerHTML = adminCategories.map((cat,index)=>`
+    <div class="admin-product" style="margin-bottom:10px">
+      <div class="admin-product-info">
+        <div class="admin-product-name">${index+1}. ${esc(cat.name)}</div>
+        <div class="admin-product-meta">اولویت نمایش: ${index+1}</div>
+      </div>
+      <div class="product-actions">
+        <button class="icon-btn" title="بالا" onclick="moveCategory(${index},-1)" ${index===0?'disabled':''}>↑</button>
+        <button class="icon-btn" title="پایین" onclick="moveCategory(${index},1)" ${index===adminCategories.length-1?'disabled':''}>↓</button>
+        <button class="icon-btn" title="ویرایش" onclick="renameCategory(${index})">✎</button>
+        <button class="icon-btn delete" title="حذف" onclick="removeCategory(${index})">×</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function moveCategory(index,direction){
+  const target=index+direction;
+  if(target<0||target>=adminCategories.length)return;
+
+  [adminCategories[index],adminCategories[target]] =
+  [adminCategories[target],adminCategories[index]];
+
+  renderAdminCategories();
+}
+
+async function addCategory(){
+  const name=(prompt("نام دسته‌بندی جدید را وارد کن:")||"").trim();
+  if(!name)return;
+
+  if(adminCategories.some(c=>normalizeText(c.name)===normalizeText(name))){
+    alert("این دسته‌بندی از قبل وجود دارد.");
+    return;
+  }
+
+  const {data,error}=await db.from("categories")
+    .insert({name,sort_order:adminCategories.length+1})
+    .select()
+    .single();
+
+  if(error){
+    alert("افزودن دسته‌بندی ناموفق بود: "+error.message);
+    return;
+  }
+
+  adminCategories.push(data);
+  renderAdminCategories();
+  await syncCategoryChanges();
+}
+
+async function renameCategory(index){
+  const cat=adminCategories[index];
+  const newName=(prompt("نام جدید دسته‌بندی:",cat.name)||"").trim();
+
+  if(!newName||newName===cat.name)return;
+
+  if(adminCategories.some((c,i)=>i!==index&&normalizeText(c.name)===normalizeText(newName))){
+    alert("این نام قبلاً استفاده شده است.");
+    return;
+  }
+
+  const oldName=cat.name;
+
+  const {error:productError}=await db.from("products")
+    .update({category:newName})
+    .eq("category",oldName);
+
+  if(productError){
+    alert("تغییر نام محصولات ناموفق بود: "+productError.message);
+    return;
+  }
+
+  const {error}=await db.from("categories")
+    .update({name:newName})
+    .eq("id",cat.id);
+
+  if(error){
+    alert("تغییر نام دسته‌بندی ناموفق بود: "+error.message);
+    await db.from("products").update({category:oldName}).eq("category",newName);
+    return;
+  }
+
+  adminCategories[index].name=newName;
+  renderAdminCategories();
+  await loadProducts();
+}
+
+async function removeCategory(index){
+  const cat=adminCategories[index];
+
+  if(!confirm(`دسته‌بندی «${cat.name}» حذف شود؟ محصولات آن حذف نمی‌شوند.`))return;
+
+  const {data:usedProducts,error:checkError}=await db
+    .from("products")
+    .select("id")
+    .eq("category",cat.name)
+    .limit(1);
+
+  if(checkError){
+    alert("بررسی محصولات ناموفق بود: "+checkError.message);
+    return;
+  }
+
+  if(usedProducts?.length){
+    alert("این دسته‌بندی محصول دارد. ابتدا محصولاتش را به دسته‌بندی دیگری منتقل کن.");
+    return;
+  }
+
+  const {error}=await db.from("categories").delete().eq("id",cat.id);
+
+  if(error){
+    alert("حذف ناموفق بود: "+error.message);
+    return;
+  }
+
+  adminCategories.splice(index,1);
+  renderAdminCategories();
+  await syncCategoryChanges();
+}
+
+async function saveCategoryOrder(){
+  await syncCategoryChanges();
+}
+
+async function syncCategoryChanges(){
+  const status=document.getElementById("categoriesStatus");
+  status.textContent="در حال ذخیره ترتیب...";
+
+  for(let i=0;i<adminCategories.length;i++){
+    const {error}=await db.from("categories")
+      .update({sort_order:i+1})
+      .eq("id",adminCategories[i].id);
+
+    if(error){
+      status.textContent="ذخیره ناموفق بود: "+error.message;
+      return;
+    }
+  }
+
+  status.textContent="ترتیب دسته‌بندی‌ها با موفقیت ذخیره شد.";
+  await loadProducts();
+  renderAdminCategories();
+}
 
 /* ADMIN NAVIGATION */
 function switchAdminView(view){
@@ -1022,6 +1205,7 @@ document.querySelectorAll(".nav-btn[data-view]").forEach(btn=>btn.classList.togg
 if(view==="products")renderAdmin();
 if(view==="dashboard")updateDashboard();
 if(view==="reviews")loadReviews();
+if(view==="categories")loadAdminCategories();
 if(view==="reservations")loadReservations();
 document.querySelector(".admin-main")?.scrollTo({top:0,behavior:"smooth"});
 window.scrollTo({top:0,behavior:"smooth"});
